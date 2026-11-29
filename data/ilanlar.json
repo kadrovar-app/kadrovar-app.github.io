@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sonKontrol": "2026-11-27T16:50:00+03:00",
+    "sonKontrol": "2026-11-29T14:50:00+03:00",
     "sonrakiKontrol": "2026-11-30T08:47:00+03:00",
     "kontrolSikligi": "hafta içi her gün 08.47 ve 16.47",
     "kaynaklar": [
@@ -50,6 +50,892 @@
     "kaynakIlkesi": "Her ilan resmî ilan metnine bağlanır; bilgiler resmî metinden kontrol edilir. Aracı siteler yalnız tarama için kullanılabilir, kaynak olarak gösterilmez."
   },
   "ilanlar": [
+    {
+      "kurum": "Gelir İdaresi Başkanlığı",
+      "kurumKisa": "GİB",
+      "kurumTuru": "Bakanlık bağlı kuruluşu",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "takvim": [
+        {
+          "tarih": "2026-12-09T17:00:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2026-12-21T09:00:00+03:00",
+          "olay": "Sözlü sınav (Ankara)"
+        }
+      ],
+      "id": "gib-avukat-22",
+      "ikon": "scale",
+      "baslik": "Sözleşmeli avukat",
+      "kadroSayisi": 22,
+      "posterAlt": "avukat",
+      "tur": "kpssli",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3"
+        ],
+        "taban": 70,
+        "yil": "2026 KPSS",
+        "aciklama": "2026 KPSS P3 en az 70; her görev yerinin 3 katı aday sözlü sınava çağrılır."
+      },
+      "yas": {
+        "aciklama": "1 Ocak 2026 itibarıyla 35 yaşını doldurmamış olmak (1 Ocak 1991 ve sonrası doğumlular).",
+        "kurallar": [
+          {
+            "ogrenim": "lisans",
+            "enErken": "1991-01-01",
+            "metin": "1 Ocak 1991 ve sonrası doğumlular"
+          }
+        ]
+      },
+      "bolumTags": [
+        "b:hukuk"
+      ],
+      "bolumAciklama": "Hukuk fakültesi mezunları.",
+      "sartlar": [
+        "Son başvuru günü itibarıyla avukatlık ruhsatnamesine sahip olmak."
+      ],
+      "dagilim": [
+        "Avukat, taşra teşkilatı: 22"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-02T09:00:00+03:00",
+        "bitis": "2026-12-09T17:00:00+03:00",
+        "yontem": "e-Devlet'te \"Gelir İdaresi Başkanlığı – Kariyer Kapısı Kamu İşe Alım\" hizmeti ya da Kariyer Kapısı üzerinden; en fazla 5 görev yeri tercih edilebilir.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=d6665f54-0008-46c3-b9c5-a8eb809e7c42"
+      },
+      "secim": "Sözlü sınav, 21 Aralık 2026, Ankara.",
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Hukuk fakültesi"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 P3 en az 70"
+        },
+        {
+          "e": "Yaş",
+          "d": "35 altı"
+        },
+        {
+          "e": "Başvuru",
+          "d": "2–9 Aralık"
+        }
+      ],
+      "belgeler": [
+        [
+          "avukatlik"
+        ]
+      ],
+      "iller": [
+        "*"
+      ],
+      "eklenme": "2026-11-29",
+      "resmi": {
+        "baslik": "Gelir İdaresi Başkanlığı - Sözleşmeli Avukat",
+        "yayin": "Kariyer Kapısı",
+        "tarih": "2026-11-29",
+        "ilanNo": "ILN00003021",
+        "metinUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=d6665f54-0008-46c3-b9c5-a8eb809e7c42",
+        "basvuruUrl": "https://www.turkiye.gov.tr/gelir-idaresi-kariyer-kapisi-kamu-ise-alim",
+        "ekler": [
+          {
+            "ad": "Resmî Gazete ilanı, 29 Kasım 2026",
+            "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-5.pdf"
+          },
+          {
+            "ad": "GİB duyuruları",
+            "url": "https://www.gib.gov.tr"
+          }
+        ],
+        "kontrol": "2026-11-29"
+      },
+      "resmiLink": "https://kariyerkapisi.gov.tr/IlanDetay?i=d6665f54-0008-46c3-b9c5-a8eb809e7c42",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=d6665f54-0008-46c3-b9c5-a8eb809e7c42"
+        },
+        {
+          "ad": "Başvuru sayfası",
+          "url": "https://www.turkiye.gov.tr/gelir-idaresi-kariyer-kapisi-kamu-ise-alim"
+        },
+        {
+          "ad": "Resmî Gazete ilanı, 29 Kasım 2026",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-5.pdf"
+        },
+        {
+          "ad": "GİB duyuruları",
+          "url": "https://www.gib.gov.tr"
+        }
+      ]
+    },
+    {
+      "kurum": "Gelir İdaresi Başkanlığı",
+      "kurumKisa": "GİB",
+      "kurumTuru": "Bakanlık bağlı kuruluşu",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "takvim": [
+        {
+          "tarih": "2026-12-09T17:00:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2026-12-22T09:00:00+03:00",
+          "olay": "Sözlü sınav: koruma ve güvenlik"
+        },
+        {
+          "tarih": "2026-12-23T09:00:00+03:00",
+          "olay": "Sözlü sınav: tekniker"
+        },
+        {
+          "tarih": "2026-12-28T09:00:00+03:00",
+          "olay": "Sözlü sınav: şoför (28–29 Aralık)"
+        }
+      ],
+      "id": "gib-onlisans-71",
+      "ikon": "tool",
+      "baslik": "Sözleşmeli tekniker, şoför ve koruma-güvenlik görevlisi",
+      "kadroSayisi": 71,
+      "posterAlt": "tekniker, şoför, güvenlik",
+      "tur": "kpssli",
+      "ogrenim": [
+        "onlisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P93"
+        ],
+        "taban": 70,
+        "yil": "2026 KPSS",
+        "aciklama": "2026 KPSS P93 en az 70; her görev yerinin 3 katı aday sözlü sınava çağrılır."
+      },
+      "yas": {
+        "aciklama": "1 Ocak 2026 itibarıyla 35 yaşını doldurmamış olmak (1 Ocak 1991 ve sonrası doğumlular).",
+        "kurallar": [
+          {
+            "ogrenim": "onlisans",
+            "enErken": "1991-01-01",
+            "metin": "1 Ocak 1991 ve sonrası doğumlular"
+          }
+        ]
+      },
+      "bolumTags": [],
+      "bolumAciklama": "Her pozisyon belirli önlisans programlarına açık: tekniker için elektrik, inşaat, iklimlendirme, tesisat ve bilgisayar programları; şoför için otobüs şoförlüğü/kaptanlığı; koruma-güvenlik için özel güvenlik ve koruma, savunma ve güvenlik programları.",
+      "sartlar": [
+        "Şoför: geçerli D sınıfı sürücü belgesi.",
+        "Koruma ve güvenlik görevlisi: geçerli özel güvenlik kimlik kartı ve 5188 sayılı Kanun'un 10. maddesindeki şartlar.",
+        "Yalnız bir pozisyona başvurulabilir; en fazla 5 görev yeri tercihi."
+      ],
+      "dagilim": [
+        "Tekniker (elektrik, inşaat, iklimlendirme, tesisat, bilgisayar): 23",
+        "Destek personeli (şoför): 27",
+        "Koruma ve güvenlik görevlisi: 21"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-02T09:00:00+03:00",
+        "bitis": "2026-12-09T17:00:00+03:00",
+        "yontem": "e-Devlet'te \"Gelir İdaresi Başkanlığı – Kariyer Kapısı Kamu İşe Alım\" hizmeti ya da Kariyer Kapısı üzerinden; en fazla 5 görev yeri tercih edilebilir.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505"
+      },
+      "secim": "Sözlü sınav, Ankara: güvenlik 22 Aralık, tekniker 23 Aralık, şoför 28–29 Aralık 2026.",
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Önlisans (belirli programlar)"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 P93 en az 70"
+        },
+        {
+          "e": "Yaş",
+          "d": "35 altı"
+        },
+        {
+          "e": "Başvuru",
+          "d": "2–9 Aralık"
+        }
+      ],
+      "iller": [
+        "*"
+      ],
+      "eklenme": "2026-11-29",
+      "resmi": {
+        "baslik": "Gelir İdaresi Başkanlığı - Sözleşmeli Tekniker / Şoför / Koruma ve Güvenlik Görevlisi",
+        "yayin": "Kariyer Kapısı",
+        "tarih": "2026-11-29",
+        "ilanNo": "ILN00003026",
+        "metinUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505",
+        "basvuruUrl": "https://www.turkiye.gov.tr/gelir-idaresi-kariyer-kapisi-kamu-ise-alim",
+        "ekler": [
+          {
+            "ad": "Kariyer Kapısı: şoför ilanı",
+            "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=26bdd65d-ebb3-4070-b9d4-2b8e46fa4fa4"
+          },
+          {
+            "ad": "Kariyer Kapısı: koruma ve güvenlik ilanı",
+            "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=a72d5bb6-a2c6-4ba9-b937-0057ef8fc0ea"
+          },
+          {
+            "ad": "Resmî Gazete ilanı, 29 Kasım 2026",
+            "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-5.pdf"
+          }
+        ],
+        "kontrol": "2026-11-29"
+      },
+      "resmiLink": "https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505"
+        },
+        {
+          "ad": "Başvuru sayfası",
+          "url": "https://www.turkiye.gov.tr/gelir-idaresi-kariyer-kapisi-kamu-ise-alim"
+        },
+        {
+          "ad": "Kariyer Kapısı: şoför ilanı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=26bdd65d-ebb3-4070-b9d4-2b8e46fa4fa4"
+        },
+        {
+          "ad": "Kariyer Kapısı: koruma ve güvenlik ilanı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=a72d5bb6-a2c6-4ba9-b937-0057ef8fc0ea"
+        },
+        {
+          "ad": "Resmî Gazete ilanı, 29 Kasım 2026",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-5.pdf"
+        }
+      ]
+    },
+    {
+      "kurum": "Gelir İdaresi Başkanlığı",
+      "kurumKisa": "GİB",
+      "kurumTuru": "Bakanlık bağlı kuruluşu",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "takvim": [
+        {
+          "tarih": "2026-12-09T17:00:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2026-12-24T09:00:00+03:00",
+          "olay": "Sözlü sınav (24–28 Aralık, Ankara)"
+        }
+      ],
+      "id": "gib-hizmetli-45",
+      "ikon": "building",
+      "baslik": "Sözleşmeli destek personeli (hizmetli)",
+      "kadroSayisi": 45,
+      "posterAlt": "hizmetli",
+      "tur": "kpssli",
+      "ogrenim": [
+        "ortaogretim"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P94"
+        ],
+        "taban": 70,
+        "yil": "2026 KPSS",
+        "aciklama": "2026 KPSS P94 en az 70; her görev yerinin 3 katı aday sözlü sınava çağrılır."
+      },
+      "yas": {
+        "aciklama": "1 Ocak 2026 itibarıyla 35 yaşını doldurmamış olmak (1 Ocak 1991 ve sonrası doğumlular).",
+        "kurallar": [
+          {
+            "ogrenim": "ortaogretim",
+            "enErken": "1991-01-01",
+            "metin": "1 Ocak 1991 ve sonrası doğumlular"
+          }
+        ]
+      },
+      "bolumTags": [],
+      "bolumAciklama": "Ortaöğretimin herhangi bir alanından mezun olanlar.",
+      "sartlar": [
+        "En fazla 5 görev yeri tercih edilebilir."
+      ],
+      "dagilim": [
+        "Destek personeli (hizmetli), merkez ve taşra: 45"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-02T09:00:00+03:00",
+        "bitis": "2026-12-09T17:00:00+03:00",
+        "yontem": "e-Devlet'te \"Gelir İdaresi Başkanlığı – Kariyer Kapısı Kamu İşe Alım\" hizmeti ya da Kariyer Kapısı üzerinden; en fazla 5 görev yeri tercih edilebilir.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=01a31fb6-9c44-4e45-9d17-f47f7ed2e8bd"
+      },
+      "secim": "Sözlü sınav, 24–28 Aralık 2026, Ankara.",
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lise"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 P94 en az 70"
+        },
+        {
+          "e": "Yaş",
+          "d": "35 altı"
+        },
+        {
+          "e": "Başvuru",
+          "d": "2–9 Aralık"
+        }
+      ],
+      "iller": [
+        "*"
+      ],
+      "eklenme": "2026-11-29",
+      "resmi": {
+        "baslik": "Gelir İdaresi Başkanlığı - Sözleşmeli Destek Personeli (Hizmetli)",
+        "yayin": "Kariyer Kapısı",
+        "tarih": "2026-11-29",
+        "ilanNo": "ILN00003023",
+        "metinUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=01a31fb6-9c44-4e45-9d17-f47f7ed2e8bd",
+        "basvuruUrl": "https://www.turkiye.gov.tr/gelir-idaresi-kariyer-kapisi-kamu-ise-alim",
+        "ekler": [
+          {
+            "ad": "Resmî Gazete ilanı, 29 Kasım 2026",
+            "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-5.pdf"
+          },
+          {
+            "ad": "GİB duyuruları",
+            "url": "https://www.gib.gov.tr"
+          }
+        ],
+        "kontrol": "2026-11-29"
+      },
+      "resmiLink": "https://kariyerkapisi.gov.tr/IlanDetay?i=01a31fb6-9c44-4e45-9d17-f47f7ed2e8bd",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=01a31fb6-9c44-4e45-9d17-f47f7ed2e8bd"
+        },
+        {
+          "ad": "Başvuru sayfası",
+          "url": "https://www.turkiye.gov.tr/gelir-idaresi-kariyer-kapisi-kamu-ise-alim"
+        },
+        {
+          "ad": "Resmî Gazete ilanı, 29 Kasım 2026",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-5.pdf"
+        },
+        {
+          "ad": "GİB duyuruları",
+          "url": "https://www.gib.gov.tr"
+        }
+      ]
+    },
+    {
+      "id": "hsk-personel-8",
+      "kurum": "Hâkimler ve Savcılar Kurulu",
+      "kurumKisa": "HSK",
+      "kurumTuru": "Anayasal kurul",
+      "ikon": "scale",
+      "baslik": "İstatistikçi ve veri hazırlama ve kontrol işletmeni (VHKİ)",
+      "kadroSayisi": 8,
+      "posterAlt": "memur",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/A kadrolu memur (9. derece)",
+      "ogrenim": [
+        "lisans",
+        "onlisans",
+        "ortaogretim"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3",
+          "P93",
+          "P94"
+        ],
+        "taban": 70,
+        "yil": "2026 KPSS",
+        "aciklama": "2026 KPSS'den lisans P3, önlisans P93, lise P94 en az 70 (istatistikçi için P3)."
+      },
+      "yas": {
+        "aciklama": "18 yaşını tamamlamış ve 1 Ocak 2026 itibarıyla 36 yaşından gün almamış olmak (1 Ocak 1991 ve sonrası doğumlular).",
+        "kurallar": [
+          {
+            "ogrenim": "lisans",
+            "enErken": "1991-01-01",
+            "enGec": "2008-12-18",
+            "metin": "1 Ocak 1991 ve sonrası doğumlu, 18 yaşını tamamlamış olanlar"
+          },
+          {
+            "ogrenim": "onlisans",
+            "enErken": "1991-01-01",
+            "enGec": "2008-12-18",
+            "metin": "1 Ocak 1991 ve sonrası doğumlu, 18 yaşını tamamlamış olanlar"
+          },
+          {
+            "ogrenim": "ortaogretim",
+            "enErken": "1991-01-01",
+            "enGec": "2008-12-18",
+            "metin": "1 Ocak 1991 ve sonrası doğumlu, 18 yaşını tamamlamış olanlar"
+          }
+        ]
+      },
+      "bolumTags": [],
+      "bolumAciklama": "İstatistikçi: fakültelerin ilgili bölümü. VHKİ: bilgisayar, adalet ya da ticaret bölümleri/programları veya en az lise mezunu olup MEB onaylı daktilo/bilgisayar sertifikası.",
+      "sartlar": [
+        "Yalnız bir kadroya başvurulabilir.",
+        "VHKİ için sertifika yolunda usulüne uygun sertifika veya kurs bitirme belgesi şart.",
+        "Güvenlik soruşturması ve arşiv araştırması olumlu olmak."
+      ],
+      "dagilim": [
+        "İstatistikçi: 1",
+        "Veri hazırlama ve kontrol işletmeni: 7"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-14T09:00:00+03:00",
+        "bitis": "2026-12-18T17:00:00+03:00",
+        "yontem": "Kariyer Kapısı üzerinden e-Devlet şifresiyle; şahsen, posta veya kargoyla kabul edilmez.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=23e7a18e-d4dc-4da0-b402-5048c419dd4f"
+      },
+      "secim": "KPSS puanına göre uygulamalı ve/veya sözlü yarışma sınavı; sözlü sınav 28 Ocak 2027, HSK binası (Ankara).",
+      "takvim": [
+        {
+          "tarih": "2026-12-14T09:00:00+03:00",
+          "olay": "Başvuru başlıyor"
+        },
+        {
+          "tarih": "2026-12-18T17:00:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2027-01-28T10:00:00+03:00",
+          "olay": "Sözlü sınav (HSK, Ankara)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lise, önlisans veya lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026, en az 70"
+        },
+        {
+          "e": "Yaş",
+          "d": "1991 ve sonrası doğumlu"
+        },
+        {
+          "e": "Başvuru",
+          "d": "14–18 Aralık"
+        }
+      ],
+      "iller": [
+        "Ankara"
+      ],
+      "eklenme": "2026-11-29",
+      "resmi": {
+        "baslik": "Hâkimler ve Savcılar Kurulu Başkanlığı - 8 Personel Alımı",
+        "yayin": "Kariyer Kapısı",
+        "tarih": "2026-11-29",
+        "ilanNo": "ILN00003003",
+        "metinUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=23e7a18e-d4dc-4da0-b402-5048c419dd4f",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=23e7a18e-d4dc-4da0-b402-5048c419dd4f",
+        "ekler": [
+          {
+            "ad": "Resmî Gazete ilanı, 29 Kasım 2026",
+            "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-4.pdf"
+          },
+          {
+            "ad": "HSK duyuruları",
+            "url": "https://www.hsk.gov.tr"
+          }
+        ],
+        "kontrol": "2026-11-29"
+      },
+      "resmiLink": "https://kariyerkapisi.gov.tr/IlanDetay?i=23e7a18e-d4dc-4da0-b402-5048c419dd4f",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=23e7a18e-d4dc-4da0-b402-5048c419dd4f"
+        },
+        {
+          "ad": "Başvuru sayfası",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=23e7a18e-d4dc-4da0-b402-5048c419dd4f"
+        },
+        {
+          "ad": "Resmî Gazete ilanı, 29 Kasım 2026",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-4.pdf"
+        },
+        {
+          "ad": "HSK duyuruları",
+          "url": "https://www.hsk.gov.tr"
+        }
+      ]
+    },
+    {
+      "id": "saglik-mufettis-yrd-35",
+      "kurum": "Sağlık Bakanlığı Teftiş Kurulu Başkanlığı",
+      "kurumKisa": "Sağlık Bak. Teftiş",
+      "kurumTuru": "Bakanlık",
+      "ikon": "search",
+      "baslik": "Müfettiş yardımcılığı giriş sınavı",
+      "kadroSayisi": 35,
+      "posterAlt": "müfettiş yardımcısı",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/A kadrolu memur (A grubu, yardımcılık kadrosu)",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [],
+        "taban": 80,
+        "yil": "son başvuru tarihinde geçerli KPSS (A grubu)",
+        "aciklama": "Mezun olunan alana göre ilandaki tabloda belirtilen KPSS puan türlerinin herhangi birinden en az 80."
+      },
+      "yas": {
+        "aciklama": "Sınavın yapıldığı yılın 1 Ocak'ı itibarıyla 35 yaşını doldurmamış olmak (1 Ocak 1992 ve sonrası doğumlular).",
+        "kurallar": [
+          {
+            "ogrenim": "lisans",
+            "enErken": "1992-01-01",
+            "metin": "1 Ocak 1992 ve sonrası doğumlular"
+          }
+        ]
+      },
+      "bolumTags": [
+        "iibf",
+        "b:hukuk"
+      ],
+      "bolumAciklama": "İktisadi ve idari bilimler, siyasal bilgiler, iktisat, işletme ve hukuk fakülteleri (en az 4 yıllık).",
+      "sartlar": [
+        "Adli sicil yönünden müfettişliğe engel hâli bulunmamak.",
+        "Yurdun her yerinde görev ve yolculuk yapmaya engel sağlık sorunu bulunmamak.",
+        "Birden fazla bölüm mezunu olanlar yalnız bir bölüm için başvurabilir."
+      ],
+      "dagilim": [
+        "Müfettiş yardımcısı: 35"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-21T00:00:00+03:00",
+        "bitis": "2026-12-31T23:59:00+03:00",
+        "yontem": "e-Devlet (Sağlık Bakanlığı Kariyer Kapısı Kamu İşe Alım) ya da Kariyer Kapısı üzerinden.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "secim": "Yarışma sınavı 18 Ocak – 12 Şubat 2027 arasında Ankara'da yapılacak.",
+      "takvim": [
+        {
+          "tarih": "2026-12-21T00:00:00+03:00",
+          "olay": "Başvuru başlıyor"
+        },
+        {
+          "tarih": "2026-12-31T23:59:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2027-01-18T09:00:00+03:00",
+          "olay": "Yarışma sınavı başlıyor (12 Şubat'a kadar, Ankara)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "İİBF, siyasal, iktisat, işletme, hukuk"
+        },
+        {
+          "e": "KPSS",
+          "d": "Alanına göre en az 80"
+        },
+        {
+          "e": "Yaş",
+          "d": "1992 ve sonrası doğumlu"
+        },
+        {
+          "e": "Başvuru",
+          "d": "21–31 Aralık"
+        }
+      ],
+      "iller": [
+        "*"
+      ],
+      "eklenme": "2026-11-29",
+      "resmi": {
+        "baslik": "Sağlık Bakanlığı Teftiş Kurulu Başkanlığından: Müfettiş Yardımcılığı Giriş Sınavı İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-11-28",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261128-4-10.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "ekler": [],
+        "kontrol": "2026-11-29"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261128-4-10.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Resmî Gazete",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261128-4-10.pdf"
+        },
+        {
+          "ad": "Başvuru sayfası",
+          "url": "https://kariyerkapisi.gov.tr/isealim"
+        }
+      ]
+    },
+    {
+      "id": "bursa-bb-zabita-90",
+      "kurum": "Bursa Büyükşehir Belediyesi",
+      "kurumKisa": "Bursa BB",
+      "kurumTuru": "Belediye",
+      "ikon": "shield",
+      "baslik": "Zabıta memuru alımı",
+      "kadroSayisi": 90,
+      "posterAlt": "zabıta memuru",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/A kadrolu memur (GİH, 10. derece)",
+      "ogrenim": [
+        "onlisans",
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P93",
+          "P3"
+        ],
+        "taban": 70,
+        "yil": "2026 KPSS",
+        "aciklama": "Önlisans kadroları için 2026 KPSS P93, lisans kadroları için P3 en az 70; her kadronun 5 katı aday sınava çağrılır."
+      },
+      "yas": {
+        "aciklama": "Sınavın yapıldığı tarihte (23 Ocak 2027) 30 yaşını doldurmamış olmak.",
+        "kurallar": [
+          {
+            "ogrenim": "onlisans",
+            "enErken": "1997-01-24",
+            "metin": "23 Ocak 2027'de 30 yaşını doldurmamış olanlar (24 Ocak 1997 ve sonrası doğumlular)"
+          },
+          {
+            "ogrenim": "lisans",
+            "enErken": "1997-01-24",
+            "metin": "23 Ocak 2027'de 30 yaşını doldurmamış olanlar (24 Ocak 1997 ve sonrası doğumlular)"
+          }
+        ]
+      },
+      "bolumTags": [],
+      "bolumAciklama": "Önlisans: herhangi bir program. Lisans: işletme, iktisat, kamu yönetimi, siyaset bilimi ve kamu yönetimi, maliye; ya da turizm rehberliği, turizm ve otel işletmeciliği, seyahat işletmeciliği, turizm işletmeciliği, İngilizce mütercim ve tercümanlık.",
+      "sartlar": [
+        "En az B sınıfı sürücü belgesi.",
+        "Erkeklerde en az 1,67 m, kadınlarda en az 1,60 m boy; boyun 1 metreyi aşan kısmı ile kilo arasındaki fark en fazla 10 kg.",
+        "Kadrolar cinsiyete göre ayrılmış: önlisans 45 (erkek); lisans İİBF 22 erkek, 13 kadın; lisans turizm/dil 5 erkek, 5 kadın.",
+        "Başvurular yalnız şahsen yapılır; yalnız bir kadroya başvurulabilir."
+      ],
+      "dagilim": [
+        "Önlisans (herhangi bir program), erkek: 45",
+        "Lisans (işletme, iktisat, kamu yönetimi, maliye), erkek: 22",
+        "Lisans (işletme, iktisat, kamu yönetimi, maliye), kadın: 13",
+        "Lisans (turizm, İngilizce mütercim-tercümanlık), kadın: 5",
+        "Lisans (turizm, İngilizce mütercim-tercümanlık), erkek: 5"
+      ],
+      "basvuru": {
+        "baslangic": "2027-01-04T08:00:00+03:00",
+        "bitis": "2027-01-08T17:00:00+03:00",
+        "yontem": "Şahsen: Bursa Büyükşehir Belediyesi Ana Hizmet Binası, Zafer Mah. Ankara Yolu Cad. No:1 D Blok Zemin Kat, Uludağ Eğitim Salonu (hafta içi 08.00–17.00). Posta ve elektronik başvuru kabul edilmez.",
+        "adres": "bursa.bel.tr",
+        "adresUrl": "https://www.bursa.bel.tr"
+      },
+      "secim": "Yazılı sınav 23 Ocak 2027 (Uludağ Üniversitesi İİBF, Görükle), uygulamalı sınav 25 Ocak 2027 (BUSKİ yerleşkesi spor tesisleri). Sınava girecekler 20 Ocak'ta bursa.bel.tr'de ilan edilir.",
+      "takvim": [
+        {
+          "tarih": "2027-01-04T08:00:00+03:00",
+          "olay": "Başvuru başlıyor (şahsen)"
+        },
+        {
+          "tarih": "2027-01-08T17:00:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2027-01-20T00:00:00+03:00",
+          "olay": "Sınava çağrılanlar ilan edilir"
+        },
+        {
+          "tarih": "2027-01-23T14:00:00+03:00",
+          "olay": "Yazılı sınav"
+        },
+        {
+          "tarih": "2027-01-25T09:00:00+03:00",
+          "olay": "Uygulamalı sınav"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Önlisans veya lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 P93/P3 en az 70"
+        },
+        {
+          "e": "Yaş",
+          "d": "30 altı"
+        },
+        {
+          "e": "Başvuru",
+          "d": "4–8 Ocak, şahsen"
+        }
+      ],
+      "belgeler": [
+        [
+          "ehliyet-b"
+        ]
+      ],
+      "iller": [
+        "Bursa"
+      ],
+      "eklenme": "2026-11-29",
+      "resmi": {
+        "baslik": "Bursa Büyükşehir Belediye Başkanlığından: İlk Defa Atanmak Üzere Zabıta Memuru Alım İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-11-29",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-7.pdf",
+        "basvuruUrl": "https://www.bursa.bel.tr",
+        "ekler": [],
+        "kontrol": "2026-11-29"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-7.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Resmî Gazete",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-7.pdf"
+        },
+        {
+          "ad": "Başvuru sayfası",
+          "url": "https://www.bursa.bel.tr"
+        }
+      ]
+    },
+    {
+      "id": "basyayla-bel-muhendis-1",
+      "kurum": "Başyayla Belediyesi (Karaman)",
+      "kurumKisa": "Başyayla Bld.",
+      "kurumTuru": "Belediye",
+      "ikon": "building",
+      "baslik": "Sözleşmeli inşaat mühendisi",
+      "kadroSayisi": 1,
+      "posterAlt": "mühendis",
+      "tur": "kpssli",
+      "statu": "5393 sayılı Kanun 49. madde tam zamanlı sözleşmeli personel",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3"
+        ],
+        "taban": 75,
+        "yil": "2026 KPSS",
+        "aciklama": "2026 KPSS P3 en az 75; pozisyonun 5 katı aday sözlü sınava çağrılır."
+      },
+      "yas": {
+        "aciklama": "657 sayılı Kanun'un 40. maddesindeki yaş şartı (18 yaşını tamamlamış olmak).",
+        "kurallar": [
+          {
+            "ogrenim": "lisans",
+            "enGec": "2009-01-08",
+            "metin": "18 yaşını tamamlamış olanlar"
+          }
+        ]
+      },
+      "bolumTags": [
+        "b:insaat-muh"
+      ],
+      "bolumAciklama": "Lisans düzeyinde inşaat mühendisliği mezunları.",
+      "sartlar": [
+        "En az B sınıfı sürücü belgesi."
+      ],
+      "dagilim": [
+        "Mühendis (inşaat): 1"
+      ],
+      "basvuru": {
+        "baslangic": "2027-01-06T09:00:00+03:00",
+        "bitis": "2027-01-08T17:00:00+03:00",
+        "yontem": "Şahsen Başyayla Belediyesi Yazı İşleri Müdürlüğü'ne ya da e-posta ile basyayla@basyayla.bel.tr adresine; başvuru formu basyayla.bel.tr'de.",
+        "adres": "basyayla.bel.tr",
+        "adresUrl": "https://www.basyayla.bel.tr"
+      },
+      "secim": "KPSS sıralamasına göre 5 katı aday sözlü sınava çağrılır; liste 12 Ocak 2027'de belediye sitesinde ilan edilir.",
+      "takvim": [
+        {
+          "tarih": "2027-01-06T09:00:00+03:00",
+          "olay": "Başvuru başlıyor"
+        },
+        {
+          "tarih": "2027-01-08T17:00:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2027-01-12T00:00:00+03:00",
+          "olay": "Sınava çağrılanlar ilan edilir"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "İnşaat mühendisliği"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 P3 en az 75"
+        },
+        {
+          "e": "Belge",
+          "d": "B ehliyet"
+        },
+        {
+          "e": "Başvuru",
+          "d": "6–8 Ocak"
+        }
+      ],
+      "belgeler": [
+        [
+          "ehliyet-b"
+        ]
+      ],
+      "iller": [
+        "Karaman"
+      ],
+      "eklenme": "2026-11-29",
+      "resmi": {
+        "baslik": "Karaman İli Başyayla Belediye Başkanlığından: İlk Defa Atanmak Üzere Sözleşmeli Personel Alım İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-11-29",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-8.pdf",
+        "basvuruUrl": "https://www.basyayla.bel.tr",
+        "ekler": [],
+        "kontrol": "2026-11-29"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-8.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Resmî Gazete",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-8.pdf"
+        },
+        {
+          "ad": "Başvuru sayfası",
+          "url": "https://www.basyayla.bel.tr"
+        }
+      ]
+    },
     {
       "id": "selcuk-uni-bilisim-2",
       "kurum": "Selçuk Üniversitesi",
