@@ -1065,7 +1065,6 @@ body { background:
         <button type="button" data-v="hepsi" aria-pressed="true">Tümü</button>
         <button type="button" data-v="kpssli" aria-pressed="false">KPSS'li</button>
         <button type="button" data-v="kpsssiz" aria-pressed="false">KPSS'siz</button>
-        <button type="button" data-v="isci" aria-pressed="false">İşçi</button>
       </div>
       <label class="gizli" for="f-ara">İlanlarda ara</label>
       <input type="search" id="f-ara" placeholder="Kurum, unvan veya şehir ara" enterkeyhint="search">
@@ -1533,7 +1532,7 @@ body { background:
   }
   /* ---------- Son başvuru radarı ---------- */
   // Merkez bugün; noktanın merkeze uzaklığı son başvuruya kalan gün, alanı kadro sayısı, rengi alım türü.
-  const TUR_SIRA = ['kpssli', 'kpsssiz', 'isci'];
+  const TUR_SIRA = ['kpssli', 'kpsssiz'];
   function radarSvg(acik) {
     const C = 160, R = 138, now = simdi();
     const kalanGun = il => { const b = tarih((il.basvuru || {}).bitis); return b ? Math.max(0, (b - now) / GUN) : 30; };
@@ -2594,7 +2593,7 @@ body { background:
   // Profiller cihazda (localStorage) tutulur; Claude içinde hesap açıksa kişinin kendi alanına da yazılır.
   const HESAP_ANAHTAR = 'kr-hesap-v1';
   const ROBOT_ALANLARI = ['duzey', 'puan', 'siralama', 'puanlar', 'dogum', 'bolum', 'belgeler', 'yds', 'ydsDil', 'esneklik', 'risk', 'temkin', 'ilgi'];
-  const TUM_TURLER = ['kpssli', 'kpsssiz', 'isci'];
+  const TUM_TURLER = ['kpssli', 'kpsssiz'];
   const bosKova = () => ({ favoriler: {}, kontrol: {} });
   function yeniProfil(taban) {
     return Object.assign({
@@ -3850,7 +3849,8 @@ body { background:
     S.bilinenGuid = null;
     const ilan = JSON.parse(ilanMetin), kadro = JSON.parse(kadroMetin);
     // İşçi ilanlarında yalnız kamu işçisi (sürekli/daimi kadro) gösterilir; geçici, mevsimlik, belirli süreli işler gösterilmez.
-    const kamuIscisiMi = il => il.tur !== 'isci' || !/geçici|belirli süreli|mevsimlik|kısmi süreli|proje/i.test(il.statu || '');
+    // Kullanıcı isteği (29 Kasım): yalnız memur ve sözleşmeli personel kadroları; işçi, ajans (iş sözleşmesi) ve proje personeli gösterilmez.
+    const kamuIscisiMi = il => il.tur !== 'isci' && !/işçi|ajans personeli|iş kanunu|iş sözleşmesi|proje bazlı/i.test(il.statu || '');
     S.meta = ilan.meta || {}; S.ilanlar = (ilan.ilanlar || []).filter(kamuIscisiMi);
     S.kadroMeta = kadro.meta || {}; S.kadrolar = kadro.kadrolar || [];
     // Verinin değişip değişmediğini anlamak için kısa imza
@@ -3982,7 +3982,7 @@ body { background:
     const c = S.canli;
     if (!c || !Array.isArray(c.ilanlar)) return [];
     if (!S.bilinenGuid) S.bilinenGuid = new Set((JSON.stringify(S.ilanlar).match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi) || []).map(x => x.toLowerCase()));
-    const disla = /görevde yükselme|unvan değişikliği|ünvan değişikliği|yurt dışı|yüksek lisans/i;
+    const disla = /görevde yükselme|unvan değişikliği|ünvan değişikliği|yurt dışı|yüksek lisans|işçi|kalkınma ajansı|proje (bazlı|personeli)/i;
     const t = Date.now();
     return c.ilanlar.filter(x => x && x.guid && !S.bilinenGuid.has(String(x.guid).toLowerCase()) && !disla.test(x.ilanBaslik || '') &&
       (!x.bitTarih || new Date(String(x.bitTarih).slice(0, 19) + '+03:00').getTime() > t));
