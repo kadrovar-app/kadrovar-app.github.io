@@ -1032,7 +1032,14 @@ body { background:
 .ar-brans-liste li.iyi { border-left-color: var(--ok); }
 .ar-brans-liste li.orta { border-left-color: var(--warn); }
 .ar-brans-liste li.zor { border-left-color: var(--crit); }
-.ar-brans-liste li.yok { border-left-color: var(--muted); }</style>
+.ar-brans-liste li.yok { border-left-color: var(--muted); }
+.etiket.yer { display: inline-flex; align-items: center; gap: 4px; font-weight: 650; color: #0E7A43; background: color-mix(in srgb, #1E9E52 13%, var(--paper)); }
+.etiket.yer svg { flex: none; }
+.yer-kutu { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0; padding: 12px 14px; border-radius: var(--r-m); border: 1px solid color-mix(in srgb, #1E9E52 35%, var(--rule)); background: linear-gradient(120deg, color-mix(in srgb, #1E9E52 12%, var(--sheet)), var(--sheet) 70%); }
+.yer-ikon { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex: none; color: #fff; background: linear-gradient(135deg, #1E9E52, #0A9E95); }
+.yer-kutu small { display: block; font-size: 12px; font-weight: 650; color: var(--ink-2); }
+.yer-kutu b { font-size: 17px; font-weight: 800; }
+.yer-kutu p { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }</style>
 </head>
 <body>
 <header class="ustbar">
@@ -1666,7 +1673,7 @@ body { background:
       const degilNot = e && e.seviye === 'degil' && !(yd && yd.durum === 'degil') && e.neden[0] ? '<span class="uyum-not">' + esc(e.neden[0]) + '</span>' : '';
       const fav = takipteMi(il);
       const yerler = il.iller || [];
-      const yerYazi = yerler.includes('*') ? 'Türkiye geneli' : yerler.length ? yerler.slice(0, 2).join(', ') + (yerler.length > 2 ? ' +' + (yerler.length - 2) : '') : '';
+      const yerYazi = yerler.includes('*') ? 'Türkiye geneli' : yerler.length ? yerler.slice(0, 2).join(', ') + (yerler.length > 2 ? ' +' + (yerler.length - 2) : '') : (il.yerNot ? 'Yer ilanda' : '');
       const ad = (il.kurumKisa || il.kurum) + ': ' + (il.kadroSayisi != null ? sayi(il.kadroSayisi) + ' ' : '') + unvan + ', ' + d.metin;
       return '<article class="ilan" role="listitem" data-id="' + esc(il.id) + '" style="--tur-renk:' + t.css + ';--tile:' + t.tile + '"' + (S.secili === il.id ? ' aria-current="true"' : '') + '>' +
         '<a class="ilan-link" href="#ilan-' + esc(il.id) + '" aria-label="' + esc(ad) + '"></a>' +
@@ -1675,7 +1682,7 @@ body { background:
         '<span class="pill ' + d.kod + '">' + esc(DURUM_PILL[d.kod]) + '</span>' + (yeniMi(il) || S.ziyaretYeni.has(il.id) ? '<span class="pill yeni">Yeni</span>' : '') + '</div>' +
         '<div class="ilan-baslik">' + sayiHtml + esc(unvan) + '</div>' +
         (uyum || yasCip ? '<div class="uyum-satir">' + uyum + yasCip + degilNot + (e && e.disaridaIl ? '<span class="uyum-not">Tercih ettiğin illerin dışında</span>' : '') + '</div>' : '') +
-        '<div class="etiketler"><span class="etiket">' + esc(ogrenimYaz(il.ogrenim)) + '</span><span class="etiket">' + esc(kpssYaz(il.kpss)) + '</span>' + (yerYazi ? '<span class="etiket yer">' + esc(yerYazi) + '</span>' : il.kurumTuru ? '<span class="etiket">' + esc(il.kurumTuru) + '</span>' : '') + '</div></div>' +
+        '<div class="etiketler"><span class="etiket">' + esc(ogrenimYaz(il.ogrenim)) + '</span><span class="etiket">' + esc(kpssYaz(il.kpss)) + '</span>' + (yerYazi ? '<span class="etiket yer">' + svgIkon('harita', 12) + esc(yerYazi) + '</span>' : il.kurumTuru ? '<span class="etiket">' + esc(il.kurumTuru) + '</span>' : '') + '</div></div>' +
         '<button type="button" class="yildiz" data-favori="' + esc(il.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Takipten çıkar' : 'Takibe al') + '">' + svgIkon(fav ? 'yildiz' : 'yildizBos', 22) + '</button>' +
         cetvel(il, d) + '</article>';
     }).join('');
@@ -1744,6 +1751,11 @@ body { background:
     }
     return '<section class="bolum"><h3>Kadro dağılımı</h3><ul>' + liste.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></section>';
   }
+  function yerKutuHtml(il) {
+    const y = il.iller || [];
+    const ana = y.includes('*') ? 'Türkiye geneli' : y.length ? y.join(', ') : 'İlanda belirtilmiş';
+    return '<section class="yer-kutu"><span class="yer-ikon" aria-hidden="true">' + svgIkon('harita', 20) + '</span><div><small>Alım yapılan yer</small><b>' + esc(ana) + '</b>' + (il.yerNot ? '<p>' + esc(il.yerNot) + '</p>' : '') + '</div></section>';
+  }
   function detayCiz(id) {
     const il = S.ilanlar.find(x => x.id === id);
     const el = $('#detay');
@@ -1758,6 +1770,7 @@ body { background:
       '<article class="detay-ic">' +
       '<header class="detay-bas"><div class="ust"><span class="tur-chip" style="--tur-renk:' + t.css + '">' + esc(t.uzun) + '</span><span class="pill ' + d.kod + '">' + esc(DURUM_PILL[d.kod]) + '</span><span>' + esc(d.metin) + '</span></div>' +
       '<h2>' + esc(il.kurum) + '</h2><p class="alt">' + (il.kadroSayisi != null ? '<b class="num">' + sayi(il.kadroSayisi) + '</b> ' : '') + esc(il.baslik) + '</p></header>' +
+      yerKutuHtml(il) +
       seninIcinHtml(il) +
       resmiIlanHtml(il) +
       duyuruHtml(il) +
@@ -1851,6 +1864,7 @@ body { background:
     const satir = [];
     satir.push('📢 ' + il.kurum + ': ' + (il.kadroSayisi != null ? sayi(il.kadroSayisi) + ' kişilik ' : '') + il.baslik.toLocaleLowerCase('tr'));
     satir.push('🗓️ Başvuru: ' + basvuruTarihYaz(b));
+    { const y = il.iller || []; satir.push('• Yer: ' + (y.includes('*') ? 'Türkiye geneli' : y.length ? y.join(', ') : 'ilanda')); }
     (il.kisa || []).forEach(k => { if (!/^Başvuru$/.test(k.e)) satir.push('• ' + k.e + ': ' + k.d); });
     if (b.adres) satir.push('📍 ' + (b.adresUrl || b.adres));
     satir.push('Ayrıntılar ve şartlar için resmi ilanı okuyun.');

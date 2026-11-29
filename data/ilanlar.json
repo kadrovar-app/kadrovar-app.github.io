@@ -175,7 +175,8 @@
           "ad": "GİB duyuruları",
           "url": "https://www.gib.gov.tr"
         }
-      ]
+      ],
+      "yerNot": "Gelir İdaresi taşra teşkilatı (vergi dairesi başkanlıkları). Görev yerleri ve kontenjanlar ilan ekindeki listede; en fazla 5 yer tercih edilir."
     },
     {
       "kurum": "Gelir İdaresi Başkanlığı",
@@ -315,7 +316,8 @@
           "ad": "Resmî Gazete ilanı, 29 Kasım 2026",
           "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-5.pdf"
         }
-      ]
+      ],
+      "yerNot": "Gelir İdaresi merkez (Ankara) ve taşra teşkilatı. Görev yerleri ilan ekindeki listede; en fazla 5 yer tercih edilir."
     },
     {
       "kurum": "Gelir İdaresi Başkanlığı",
@@ -435,7 +437,8 @@
           "ad": "GİB duyuruları",
           "url": "https://www.gib.gov.tr"
         }
-      ]
+      ],
+      "yerNot": "Gelir İdaresi merkez (Ankara) ve taşra teşkilatı. Görev yerleri ilan ekindeki listede; en fazla 5 yer tercih edilir."
     },
     {
       "id": "hsk-personel-8",
@@ -688,7 +691,8 @@
           "ad": "Başvuru sayfası",
           "url": "https://kariyerkapisi.gov.tr/isealim"
         }
-      ]
+      ],
+      "yerNot": "Merkezi Ankara; müfettişler yurdun her yerinde denetime gider."
     },
     {
       "id": "bursa-bb-zabita-90",
@@ -1549,7 +1553,8 @@
             "url": "https://personeltemin.msb.gov.tr/Genel/HVLDokuman/DosyaIndir?pDosyaNo=3961&pDokKayitNo=2841"
           }
         ]
-      }
+      },
+      "yerNot": "Kara, Hava ve Deniz Kuvvetleri; eğitimden sonra yurt genelindeki birliklere atanır."
     },
     {
       "id": "msb-bando-astsubay-2026",
@@ -1644,7 +1649,8 @@
             "url": "https://personeltemin.msb.gov.tr/Genel/HVLDokuman/DosyaIndir?pDosyaNo=3943&pDokKayitNo=2830"
           }
         ]
-      }
+      },
+      "yerNot": "Kara ve Deniz Kuvvetleri bandoları; eğitimden sonra yurt genelinde atanır."
     },
     {
       "id": "sayistay-bilisim-16",
@@ -1875,7 +1881,8 @@
           }
         ],
         "kontrol": "2026-11-23"
-      }
+      },
+      "yerNot": "Sahil Güvenlik Komutanlığı merkez (Ankara) ve taşra birlikleri; pozisyona göre değişir."
     },
     {
       "id": "btu-psikolog-1",
@@ -2467,7 +2474,8 @@
           }
         ],
         "kontrol": "2026-11-23"
-      }
+      },
+      "yerNot": "Adli Tıp Kurumu birimleri; il il dağılım ilanın Ek-1 tablosunda."
     },
     {
       "id": "yokak-uzman-5",
@@ -2692,7 +2700,8 @@
         "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261119-4-1.pdf",
         "basvuruUrl": "https://ais.osym.gov.tr",
         "kontrol": "2026-11-23"
-      }
+      },
+      "yerNot": "Eğitimden sonra yurt genelindeki ilçelere kaymakam olarak atanır."
     },
     {
       "id": "sgk-mufettis-50",
@@ -2806,7 +2815,8 @@
           }
         ],
         "kontrol": "2026-11-23"
-      }
+      },
+      "yerNot": "Merkezi Ankara; yurt genelinde denetim görevi."
     },
     {
       "id": "sgk-denetmen-100",
@@ -2911,7 +2921,8 @@
         "tarih": "2026-11-06",
         "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261106-4-9.pdf",
         "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim"
-      }
+      },
+      "yerNot": "SGK il müdürlükleri, Türkiye geneli."
     },
     {
       "id": "kdk-uzman-10",
@@ -3938,7 +3949,8 @@
           }
         ],
         "kontrol": "2026-11-23"
-      }
+      },
+      "yerNot": "81 il; kadrolar ve iller tercih kılavuzunda yer alacak."
     },
     {
       "id": "izmir-bb-zabita-90",
@@ -4348,7 +4360,8 @@
         "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261103-4-12.pdf",
         "basvuruUrl": "https://tga.gov.tr/kariyer",
         "kontrol": "2026-11-23"
-      }
+      },
+      "yerNot": "Dağılım ilanın Ek-1 tablosunda."
     },
     {
       "id": "akseki-muhendis-1",
@@ -5462,7 +5475,8 @@
           "url": "https://www.turkiye.gov.tr/icisleri-bakanligi-personel-sinav-basvurusu"
         }
       ],
-      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261123-4-1.pdf"
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261123-4-1.pdf",
+      "yerNot": "81 ilde valilik ve kaymakamlıklar (1.051) ile Ankara'daki Bakanlık merkezi (119)."
     },
     {
       "id": "jandarma-uzman-erbas-9000",
@@ -5581,7 +5595,8 @@
           "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=b40dd0e6-81b6-4871-ac2b-97d9fbd0bd70"
         }
       ],
-      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261123-4-2.pdf"
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261123-4-2.pdf",
+      "yerNot": "Yurt genelindeki jandarma birlikleri."
     },
     {
       "id": "turkak-koruma-3",
