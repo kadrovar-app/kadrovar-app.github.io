@@ -1040,7 +1040,18 @@ body { background:
 .yer-kutu small { display: block; font-size: 12px; font-weight: 650; color: var(--ink-2); }
 .yer-kutu b { font-size: 17px; font-weight: 800; }
 .yer-kutu p { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }
-.oto-duyuru { border-color: color-mix(in srgb, #E8720C 35%, var(--rule)); background: color-mix(in srgb, #E8720C 7%, var(--sheet)); }</style>
+.oto-duyuru { border-color: color-mix(in srgb, #E8720C 35%, var(--rule)); background: color-mix(in srgb, #E8720C 7%, var(--sheet)); }
+.ar-kart[data-r="kirmizi"], .ar-cip[data-r="kirmizi"] { --r: #D6334B; }
+.ar-duyuru-sec { display: flex; flex-wrap: wrap; gap: 6px; }
+.ar-duyuru-sec button { border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); padding: 7px 14px; border-radius: 99px; font: inherit; font-weight: 650; cursor: pointer; }
+.ar-duyuru-sec button[aria-pressed="true"] { background: var(--r); border-color: var(--r); color: #fff; }
+.ar-duyuru-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ar-duyuru-liste li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: var(--r-s); background: var(--sheet); border: 1px solid var(--rule); }
+.ar-duyuru-liste li div { display: grid; gap: 2px; min-width: 0; }
+.ar-duyuru-liste li span:not(.ar-dtur) { color: var(--ink-2); font-size: 13px; }
+.ar-dtur { flex: none; font-size: 12px; font-weight: 750; padding: 3px 9px; border-radius: 99px; color: #fff; background: #6B7280; }
+li[data-dtur="sonuc"] .ar-dtur { background: #1E9E52; } li[data-dtur="cagri"] .ar-dtur { background: #2F6BFF; }
+li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .ar-dtur { background: #7B3FE4; } li[data-dtur="iptal"] .ar-dtur { background: #D6334B; }</style>
 </head>
 <body>
 <header class="ustbar">
@@ -3588,7 +3599,7 @@ body { background:
   }
   const DONEM_AD = { d1: 'KPSS-2026/1', d2: 'KPSS-2025/2' };
   const sayi2 = x => (x == null || x === '' ? '–' : Number(x).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-  function bildirimTercih() { return Object.assign({ turler: TUM_TURLER.slice(), illerim: false, uygun: false, telefon: false, duyuru: true }, depoOku('kr-bildirim-v1') || {}); }
+  function bildirimTercih() { return Object.assign({ turler: TUM_TURLER.slice(), illerim: false, uygun: false, telefon: false, duyuru: true, sonucTum: false }, depoOku('kr-bildirim-v1') || {}); }
   function araclarCiz(odak) {
     const el = $('#araclar-ic'); if (!el) return;
     const p = aktifProfil();
@@ -3601,7 +3612,7 @@ body { background:
     const izinVar = typeof Notification !== 'undefined';
     el.innerHTML =
       '<div class="ar-bas"><h1>Araçlar</h1><p>Geçmiş yerleştirme puanları, puanınla nereye girebileceğin, net hesaplama ve bildirim ayarları tek yerde.</p>' +
-      '<nav class="ar-cipler" aria-label="Araçlar"><a href="#araclar-atlas" class="ar-cip" data-r="mavi">Taban puan atlası</a><a href="#araclar-puanim" class="ar-cip" data-r="mor">Bu puanla nereye?</a><a href="#araclar-hesap" class="ar-cip" data-r="turkuaz">Puan hesapla</a><a href="#araclar-brans" class="ar-cip" data-r="pembe">Branş sıralaması</a><a href="#araclar-bildirim" class="ar-cip" data-r="turuncu">Bildirim ve duyurular</a></nav></div>' +
+      '<nav class="ar-cipler" aria-label="Araçlar"><a href="#araclar-atlas" class="ar-cip" data-r="mavi">Taban puan atlası</a><a href="#araclar-puanim" class="ar-cip" data-r="mor">Bu puanla nereye?</a><a href="#araclar-hesap" class="ar-cip" data-r="turkuaz">Puan hesapla</a><a href="#araclar-duyuru" class="ar-cip" data-r="kirmizi">Sonuç ve duyurular</a><a href="#araclar-brans" class="ar-cip" data-r="pembe">Branş sıralaması</a><a href="#araclar-bildirim" class="ar-cip" data-r="turuncu">Bildirim ve duyurular</a></nav></div>' +
       // Atlas
       '<section class="kart ar-kart" id="ar-atlas" data-r="mavi"><h2>' + svgIkon('chart', 20) + 'Taban puan atlası</h2><p class="acik">Merkezi yerleştirmede unvan bazında kontenjan, en düşük (taban) ve en yüksek puan. ' + DONEM_AD.d1 + ' ve ' + DONEM_AD.d2 + ' dönemleri.</p>' +
       '<div class="ar-filtre"><label><span>Öğrenim</span>' + duzeySecim('ar-duzey') + '</label><label class="genis"><span>Unvan, kurum veya il ara</span><input id="ar-ara" type="search" value="' + esc(S.arac.ara) + '" placeholder="Örn. memur, VHKİ, Ankara"></label>' +
@@ -3622,14 +3633,18 @@ body { background:
       '<details class="ar-nasil"><summary>Sıralamamı nasıl öğrenirim?</summary><ol><li><a href="https://ais.osym.gov.tr" target="_blank" rel="noopener">ais.osym.gov.tr</a> adresine T.C. kimlik numaran ve aday şifrenle gir.</li><li>İlgili sınavın "Branş Bazında Sıralama" sayfasını aç.</li><li>Puan türünü (P3, P93, P94…) ve kendi eğitim alanını seç, "Hesapla"ya bas.</li><li>"Yerleştirilen adaylar sıralamaya dahil edilmesin" seçeneğini işaretlersen daha önce B grubu kadroya yerleşmiş adaylar sayılmaz; tercih için bu daha gerçekçidir.</li><li>Çıkan sırayı aşağıya ve profiline yaz.</li></ol><p class="yardim">ÖSYM\'ye göre bu sıra bilgilendirme amaçlıdır, belge niteliği taşımaz ve yerleştirmeyi etkilemez; eğitim bilgin e-Okul/YÖKSİS\'ten alınır.</p></details>' +
       '<div class="ar-filtre"><label><span>Öğrenim</span>' + duzeySecim('ar-b-duzey') + '</label><label><span>Branş sıran</span><input id="ar-brans-sira" inputmode="numeric" value="' + esc(S.arac.bransSira || '') + '" placeholder="Örn. 1250"></label></div>' +
       '<div id="ar-brans-sonuc"></div></section>' +
+      // Sonuç ve duyurular
+      '<section class="kart ar-kart" id="ar-duyuru" data-r="kirmizi"><h2>' + svgIkon('zil', 20) + 'Sonuç ve duyurular</h2><p class="acik">Alım yapan kurumların sınava çağrı, sonuç, itiraz ve belge teslimi duyuruları ile ÖSYM\'nin KPSS duyuruları.</p>' +
+      '<div class="ar-duyuru-sec" role="group" aria-label="Duyuru süzgeci">' + [['takip', 'Takip ettiklerim'], ['sonuc', 'Sonuçlar'], ['tum', 'Tümü']].map(([k, ad]) => '<button type="button" data-dsec="' + k + '" aria-pressed="' + ((S.arac.dsec || 'tum') === k) + '">' + ad + '</button>').join('') + '</div>' +
+      '<div id="ar-duyuru-liste"></div></section>' +
       // Bildirimler
       '<section class="kart ar-kart" id="ar-bildirim" data-r="turuncu"><h2>' + svgIkon('zil', 20) + 'Bildirim tercihleri</h2><p class="acik">Hangi yeni ilanlar için haber verelim? Uygulama açıldığında ve yenilendiğinde bu tercihe göre "yeni ilan" uyarısı çıkar.</p>' +
       '<div class="alan"><span class="etk">İlan türleri</span><div class="kabarcik-grup">' + TUM_TURLER.map(t => '<label class="kabarcik"><input type="checkbox" name="ar-b-tur" value="' + t + '"' + (bt.turler.includes(t) ? ' checked' : '') + '><span class="daire">✓</span>' + esc(TUR[t].uzun) + '</label>').join('') + '</div></div>' +
-      '<div class="alan"><div class="kabarcik-grup"><label class="kabarcik"><input type="checkbox" id="ar-b-iller"' + (bt.illerim ? ' checked' : '') + '><span class="daire">✓</span>Yalnız profilimdeki iller (ve Türkiye geneli)</label><label class="kabarcik"><input type="checkbox" id="ar-b-uygun"' + (bt.uygun ? ' checked' : '') + '><span class="daire">✓</span>Yalnız bana uygun görünenler</label><label class="kabarcik"><input type="checkbox" id="ar-b-duyuru"' + (bt.duyuru ? ' checked' : '') + '><span class="daire">✓</span>Takip ettiğim ilanların sınav ve sonuç duyuruları</label></div></div>' +
+      '<div class="alan"><div class="kabarcik-grup"><label class="kabarcik"><input type="checkbox" id="ar-b-iller"' + (bt.illerim ? ' checked' : '') + '><span class="daire">✓</span>Yalnız profilimdeki iller (ve Türkiye geneli)</label><label class="kabarcik"><input type="checkbox" id="ar-b-uygun"' + (bt.uygun ? ' checked' : '') + '><span class="daire">✓</span>Yalnız bana uygun görünenler</label><label class="kabarcik"><input type="checkbox" id="ar-b-duyuru"' + (bt.duyuru ? ' checked' : '') + '><span class="daire">✓</span>Takip ettiğim ilanların sınav ve sonuç duyuruları</label><label class="kabarcik"><input type="checkbox" id="ar-b-sonuc"' + (bt.sonucTum ? ' checked' : '') + '><span class="daire">✓</span>Bütün kurumların sonuç duyuruları</label></div></div>' +
       '<div class="ar-telefon"><div><b>Telefon bildirimi</b><p class="yardim" id="ar-b-durum">' + esc(telefonBildirimDurumu(bt)) + '</p></div>' + (izinVar ? '<button type="button" class="btn ' + (bt.telefon ? '' : 'ana') + '" id="ar-b-telefon">' + (bt.telefon ? 'Kapat' : 'Aç') + '</button>' : '') + '</div>' +
-      '<h3 class="ar-alt-baslik">Takip ettiğin ilanların duyuruları</h3><div id="ar-duyurular">' + takipDuyurulariHtml() + '</div></section>';
+      '</section>';
     araclarOlaylari();
-    atlasCiz(); puanimCiz(); hesapCiz(); bransCiz();
+    atlasCiz(); puanimCiz(); hesapCiz(); bransCiz(); duyuruListeCiz();
     if (odak) { const hedef = document.getElementById('ar-' + odak); if (hedef) setTimeout(() => hedef.scrollIntoView({ block: 'start' }), 30); }
   }
   function telefonBildirimDurumu(bt) {
@@ -3650,10 +3665,11 @@ body { background:
     const kaydet = () => {
       const bt = bildirimTercih();
       bt.turler = Array.from(document.querySelectorAll('input[name="ar-b-tur"]:checked')).map(i => i.value);
-      bt.illerim = $('#ar-b-iller').checked; bt.uygun = $('#ar-b-uygun').checked; bt.duyuru = $('#ar-b-duyuru').checked;
+      bt.illerim = $('#ar-b-iller').checked; bt.uygun = $('#ar-b-uygun').checked; bt.duyuru = $('#ar-b-duyuru').checked; bt.sonucTum = $('#ar-b-sonuc').checked;
       depoYaz('kr-bildirim-v1', bt); swDurumYaz();
     };
     document.querySelectorAll('#ar-bildirim input[type=checkbox]').forEach(i => i.addEventListener('change', () => { kaydet(); tost('Bildirim tercihin kaydedildi'); }));
+    document.querySelectorAll('[data-dsec]').forEach(b => b.addEventListener('click', () => { S.arac.dsec = b.dataset.dsec; document.querySelectorAll('[data-dsec]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); duyuruListeCiz(); }));
     const tb = $('#ar-b-telefon');
     if (tb) tb.addEventListener('click', async () => {
       const bt = bildirimTercih();
@@ -3744,6 +3760,35 @@ body { background:
     const kb = $('#ar-brans-kaydet');
     if (kb) kb.addEventListener('click', () => { const ap = aktifProfil(); if (!ap) return; ap.bransSira = String(sira); hesapKaydet(); profilDegisti(); tost('Branş sıran profiline kaydedildi'); bransCiz(); });
   }
+  const DUYURU_TUR = { sonuc: 'Sonuç', cagri: 'Sınava çağrı', itiraz: 'İtiraz', belge: 'Belge teslimi', iptal: 'İptal', diger: 'Duyuru' };
+  function duyuruTuru(d) {
+    if (d.tur && DUYURU_TUR[d.tur]) return d.tur;
+    const b = d.baslik || '';
+    if (/iptal/i.test(b)) return 'iptal';
+    if (/itiraz/i.test(b)) return 'itiraz';
+    if (/belge (teslim|kontrol)|evrak/i.test(b)) return 'belge';
+    if (/çağrı|çağrılan|sınava (girecek|girmeye)|giriş belgesi|aday listesi/i.test(b)) return 'cagri';
+    if (/sonuç|açıklandı|kazanan|asil|yedek|yerleştirme|başarı listesi/i.test(b)) return 'sonuc';
+    return 'diger';
+  }
+  // İlanlara bağlı duyurular + otomatik alınan ÖSYM/MSB duyuruları
+  function tumDuyurular() {
+    const list = [];
+    S.ilanlar.forEach(il => (il.duyurular || []).forEach(d => list.push({ il, d, kurum: il.kurumKisa || il.kurum, tarih: d.tarih, anahtar: duyuruAnahtar(il, d) })));
+    ((S.duyuruOto && S.duyuruOto.ogeler) || []).forEach(o => list.push({ il: null, d: { baslik: o.baslik, url: o.url, tarih: o.ilk }, kurum: o.kaynak, tarih: o.ilk, oto: true, anahtar: o.url }));
+    return list.sort((a, b) => String(b.tarih).localeCompare(String(a.tarih)));
+  }
+  function duyuruListeCiz() {
+    const kap = $('#ar-duyuru-liste'); if (!kap) return;
+    const sec = S.arac.dsec || 'tum', fav = kova().favoriler || {};
+    let list = tumDuyurular();
+    if (sec === 'takip') list = list.filter(x => x.il && fav[x.il.id]);
+    if (sec === 'sonuc') list = list.filter(x => ['sonuc', 'cagri', 'itiraz', 'belge'].includes(duyuruTuru(x.d)));
+    if (!list.length) { kap.innerHTML = '<p class="acik">' + (sec === 'takip' ? (Object.keys(fav).length ? 'Takip ettiğin ilanlar için henüz duyuru yok. Kurum sınav listesi, sonuç ya da belge teslimi duyurusu yayımlayınca burada görünür.' : 'Henüz takip ettiğin ilan yok. İlan sayfasındaki yıldızla takibe al; o ilanın duyuruları burada toplanır ve bildirim olarak gelir.') : 'Şu an gösterilecek duyuru yok.') + '</p>'; return; }
+    const tarihY = t => { const x = new Date(t); return isNaN(x) || x.getFullYear() < 2001 ? '' : gunAyKisa(x); };
+    kap.innerHTML = '<ul class="ar-duyuru-liste">' + list.slice(0, 40).map(x => { const tur = duyuruTuru(x.d); return '<li data-dtur="' + tur + '"><span class="ar-dtur">' + esc(DUYURU_TUR[tur]) + '</span><div><b>' + (x.d.url ? '<a href="' + esc(x.d.url) + '" target="_blank" rel="noopener">' + esc(x.d.baslik) + '</a>' : esc(x.d.baslik)) + '</b><span>' + esc(x.kurum) + (tarihY(x.tarih) ? ' · ' + esc(tarihY(x.tarih)) : '') + (x.il ? ' · <a href="#ilan-' + esc(x.il.id) + '">ilana git</a>' + (fav[x.il.id] ? ' · takipte' : '') : '') + '</span></div></li>'; }).join('') + '</ul>' +
+      '<p class="yardim">Kurum duyurularını resmî sitelerden her kontrolde ekliyorum; ÖSYM duyuruları günde üç kez kendiliğinden alınır. Bildirim almak için aşağıdaki tercihleri kullan.</p>';
+  }
   function duyuruHtml(il) {
     const d = (il.duyurular || []).slice().sort((a, b) => String(b.tarih).localeCompare(String(a.tarih)));
     if (!d.length) return '';
@@ -3785,15 +3830,18 @@ body { background:
     const fav = kova().favoriler || {};
     const gorulenD = depoOku('kr-gorulen-duyuru-v1');
     const tumD = []; S.ilanlar.forEach(il => (il.duyurular || []).forEach(d => tumD.push([il, d])));
-    const yeniD = Array.isArray(gorulenD) && bt.duyuru ? tumD.filter(([il, d]) => fav[il.id] && !gorulenD.includes(duyuruAnahtar(il, d))) : [];
-    depoYaz('kr-gorulen-duyuru-v1', tumD.map(([il, d]) => duyuruAnahtar(il, d)));
+    const otoD = ((S.duyuruOto && S.duyuruOto.ogeler) || []).map(o => [{ id: '', kurum: o.kaynak }, { baslik: o.baslik, url: o.url, tarih: o.ilk }, o.url]);
+    const sonucMu = d => ['sonuc', 'cagri', 'itiraz', 'belge', 'iptal'].includes(duyuruTuru(d));
+    const yeniD = Array.isArray(gorulenD) ? tumD.filter(([il, d]) => !gorulenD.includes(duyuruAnahtar(il, d)) && ((bt.duyuru && fav[il.id]) || (bt.sonucTum && sonucMu(d)))) : [];
+    if (Array.isArray(gorulenD) && bt.sonucTum) otoD.forEach(([k, d, u]) => { if (!gorulenD.includes(u)) yeniD.push([k, d]); });
+    depoYaz('kr-gorulen-duyuru-v1', tumD.map(([il, d]) => duyuruAnahtar(il, d)).concat(otoD.map(x => x[2])));
     swDurumYaz();
-    if (yeniD.length) tost(yeniD.length + ' takip ettiğin ilanda yeni duyuru var');
+    if (yeniD.length) tost(yeniD.length + ' yeni sonuç ya da duyuru var: Araçlar > Sonuç ve duyurular');
     if (!bt.telefon || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
     try {
       const r = await navigator.serviceWorker.ready;
       if (ilanlar.length) r.showNotification(ilanlar.length === 1 ? 'Yeni ilan: ' + ilanlar[0].kurum : ilanlar.length + ' yeni ilan', { body: ilanlar.slice(0, 3).map(il => il.kurum + ' – ' + il.baslik).join('\n'), icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'kr-yeni', data: { url: ilanlar.length === 1 ? '#ilan-' + ilanlar[0].id : '#ilanlar' } });
-      yeniD.forEach(([il, d]) => r.showNotification('Duyuru: ' + il.kurum, { body: d.baslik, icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'kr-d-' + il.id, data: { url: '#ilan-' + il.id } }));
+      yeniD.slice(0, 5).forEach(([il, d]) => r.showNotification((sonucMu(d) ? DUYURU_TUR[duyuruTuru(d)] + ': ' : 'Duyuru: ') + il.kurum, { body: d.baslik, icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'kr-d-' + (il.id || d.url), data: { url: il.id ? '#ilan-' + il.id : '#araclar-duyuru' } }));
     } catch (e) { /* bildirim gösterilemedi */ }
   }
 

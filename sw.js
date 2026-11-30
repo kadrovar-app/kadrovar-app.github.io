@@ -2,7 +2,7 @@
    - Uygulama kabuğu (sayfa, simgeler) önbellekten hemen açılır, arkada güncellenir.
    - İlan verisi her zaman önce internetten çekilir; bağlantı yoksa son kaydedilen kopya gösterilir.
    Sayfa kodu değişince SURUM'u güncelle. */
-const SURUM = 'kadrovar-2026-11-30-oto';
+const SURUM = 'kadrovar-2026-11-30-duyuru';
 const KABUK = [
   './',
   './index.html',
@@ -107,7 +107,7 @@ async function arkaplanDenetle() {
   const yeni = (veri.ilanlar || []).filter(il => !gorulen.has(il.id) && uyar(il));
   const gD = new Set(d.gorulenDuyuru || []), takip = new Set(d.takip || []);
   const yeniD = [];
-  (veri.ilanlar || []).forEach(il => (il.duyurular || []).forEach(x => { const k = il.id + '|' + x.tarih + '|' + x.baslik; if (takip.has(il.id) && !gD.has(k) && d.tercih.duyuru !== false) yeniD.push([il, x, k]); }));
+  (veri.ilanlar || []).forEach(il => (il.duyurular || []).forEach(x => { const k = il.id + '|' + x.tarih + '|' + x.baslik; if (!gD.has(k) && ((takip.has(il.id) && d.tercih.duyuru !== false) || (d.tercih.sonucTum && /sonuç|açıklandı|çağrı|itiraz|belge teslim|iptal/i.test(x.baslik || '')))) yeniD.push([il, x, k]); }));
   if (yeni.length) await self.registration.showNotification(yeni.length === 1 ? 'Yeni ilan: ' + yeni[0].kurum : yeni.length + ' yeni ilan', { body: yeni.slice(0, 3).map(il => il.kurum + ' – ' + il.baslik).join('\n'), icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'kr-yeni', data: { url: yeni.length === 1 ? '#ilan-' + yeni[0].id : '#ilanlar' } });
   for (const [il, x] of yeniD) await self.registration.showNotification('Duyuru: ' + il.kurum, { body: x.baslik, icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'kr-d-' + il.id, data: { url: '#ilan-' + il.id } });
   d.gorulen = (veri.ilanlar || []).map(il => il.id).concat(d.gorulen || []).slice(0, 2000);
