@@ -1051,7 +1051,26 @@ body { background:
 .ar-duyuru-liste li span:not(.ar-dtur) { color: var(--ink-2); font-size: 13px; }
 .ar-dtur { flex: none; font-size: 12px; font-weight: 750; padding: 3px 9px; border-radius: 99px; color: #fff; background: #6B7280; }
 li[data-dtur="sonuc"] .ar-dtur { background: #1E9E52; } li[data-dtur="cagri"] .ar-dtur { background: #2F6BFF; }
-li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .ar-dtur { background: #7B3FE4; } li[data-dtur="iptal"] .ar-dtur { background: #D6334B; }</style>
+li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .ar-dtur { background: #7B3FE4; } li[data-dtur="iptal"] .ar-dtur { background: #D6334B; }
+/* Duyuru zili ve şeridi */
+.zil-btn { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 99px; text-decoration: none; color: #B0213A; font-weight: 750; font-size: 14px; background: color-mix(in srgb, #D6334B 10%, var(--sheet)); border: 1px solid color-mix(in srgb, #D6334B 30%, var(--rule)); flex: none; }
+.zil-btn svg { width: 20px; height: 20px; }
+.zil-btn.var svg { animation: zil-salla 2.4s ease-in-out 1s 2; transform-origin: 50% 10%; }
+.zil-sayi { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: #D6334B; color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--sheet); }
+.zil-sayi[hidden] { display: none; }
+@keyframes zil-salla { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-14deg); } }
+@media (prefers-reduced-motion: reduce) { .zil-btn.var svg { animation: none; } }
+@media (max-width: 760px) { .zil-yazi { display: none; } .zil-btn { padding: 8px; } }
+.duyuru-serit { margin: 0 0 12px; border-radius: var(--r-m); border: 1px solid color-mix(in srgb, #D6334B 30%, var(--rule)); border-left: 5px solid #D6334B; background: linear-gradient(110deg, color-mix(in srgb, #D6334B 9%, var(--sheet)), var(--sheet) 60%); padding: 10px 12px; box-shadow: 0 10px 26px -22px rgba(120,20,40,.6); }
+.duyuru-serit[hidden] { display: none; }
+.ds-bas { display: flex; align-items: center; gap: 8px; color: #B0213A; margin-bottom: 6px; }
+.ds-bas b { font-size: 15px; }
+.ds-bas a { margin-left: auto; font-weight: 700; font-size: 14px; color: #B0213A; }
+.ds-yeni { background: #D6334B; color: #fff; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
+.duyuru-serit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.duyuru-serit li { display: flex; gap: 8px; align-items: baseline; font-size: 14px; }
+.duyuru-serit .ds-metin a { color: var(--ink); font-weight: 650; }
+.duyuru-serit small { color: var(--ink-2); }</style>
 </head>
 <body>
 <header class="ustbar">
@@ -1068,6 +1087,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       <a href="#sertifika" data-sekme="sertifika"><span class="s-tam">Sertifikalar</span><span class="s-kisa">Sertifika</span></a>
       <a href="#profil" data-sekme="profil" class="profil-sekme"><span class="p-avatar" aria-hidden="true"></span><span class="p-ad">Profilim</span></a>
     </nav>
+    <a class="zil-btn" id="zil-btn" href="#araclar-duyuru" aria-label="Sonuç ve duyurular"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z"/></svg><span class="zil-sayi" id="zil-sayi" hidden></span><span class="zil-yazi">Duyurular</span></a>
     <button type="button" class="kontrol yukleniyor" id="kontrol-bilgi" title="İlanları yenile"><span class="nabiz" aria-hidden="true"></span><span>Yükleniyor…</span></button>
     <button type="button" class="yukle-btn" id="yukle-btn" aria-label="Uygulamayı yükle" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4L11 12.2zM4 18h16v3H4z"/></svg><span class="uzun">Uygulamayı yükle</span><span class="kisa">Yükle</span></button>
   </div>
@@ -1075,6 +1095,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
 
 <main>
   <section class="gorunum" id="v-ilanlar" aria-label="Kamu alım ilanları">
+    <section class="duyuru-serit" id="duyuru-serit" hidden aria-label="Son duyurular"></section>
     <div class="ozet" id="ozet"></div>
     <div class="akis-bar" id="akis-bar"></div>
     <p class="yas-ipucu" id="yas-ipucu" hidden></p>
@@ -2928,7 +2949,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       ipucu.hidden = !goster;
       ipucu.innerHTML = goster ? '<span>Profilinde doğum tarihin yok. Eklersen her ilanın yaş sınırını senin için hesaplarız.</span><a href="#profil" data-dogum-ekle>Doğum tarihini ekle</a>' : '';
     }
-    canliCiz(); otoDuyuruCiz();
+    canliCiz(); otoDuyuruCiz(); zilCiz();
     el.querySelectorAll('[data-akis]').forEach(b => b.addEventListener('click', () => {
       S.filtre.akis = b.dataset.akis; akisCiz(); listeCiz(); yonlendir();
     }));
@@ -3645,6 +3666,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       '</section>';
     araclarOlaylari();
     atlasCiz(); puanimCiz(); hesapCiz(); bransCiz(); duyuruListeCiz();
+    if (odak === 'duyuru') setTimeout(duyuruOkundu, 1500);
     if (odak) { const hedef = document.getElementById('ar-' + odak); if (hedef) setTimeout(() => hedef.scrollIntoView({ block: 'start' }), 30); }
   }
   function telefonBildirimDurumu(bt) {
@@ -3777,6 +3799,23 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     S.ilanlar.forEach(il => (il.duyurular || []).forEach(d => list.push({ il, d, kurum: il.kurumKisa || il.kurum, tarih: d.tarih, anahtar: duyuruAnahtar(il, d) })));
     ((S.duyuruOto && S.duyuruOto.ogeler) || []).forEach(o => list.push({ il: null, d: { baslik: o.baslik, url: o.url, tarih: o.ilk }, kurum: o.kaynak, tarih: o.ilk, oto: true, anahtar: o.url }));
     return list.sort((a, b) => String(b.tarih).localeCompare(String(a.tarih)));
+  }
+  // Okunmamış duyuru sayısı (zil) ve İlanlar üstündeki son duyurular şeridi
+  function duyuruOkundu() { depoYaz('kr-duyuru-okundu', tumDuyurular().map(x => x.anahtar)); zilCiz(); }
+  function zilCiz() {
+    const list = tumDuyurular();
+    let okundu = depoOku('kr-duyuru-okundu');
+    if (!Array.isArray(okundu)) { okundu = list.filter(x => x.oto && new Date(x.tarih).getFullYear() < 2001).map(x => x.anahtar); depoYaz('kr-duyuru-okundu', okundu); }
+    const yeni = list.filter(x => !okundu.includes(x.anahtar));
+    const fav = kova().favoriler || {};
+    const z = $('#zil-sayi'); if (z) { z.hidden = !yeni.length; z.textContent = yeni.length > 9 ? '9+' : String(yeni.length); }
+    const zb = $('#zil-btn'); if (zb) zb.classList.toggle('var', yeni.length > 0);
+    const el = $('#duyuru-serit'); if (!el) return;
+    const goster = yeni.concat(list.filter(x => !yeni.includes(x))).slice(0, 3);
+    el.hidden = !goster.length;
+    if (!goster.length) { el.innerHTML = ''; return; }
+    el.innerHTML = '<div class="ds-bas">' + svgIkon('zil', 18) + '<b>Son duyurular</b>' + (yeni.length ? '<span class="ds-yeni">' + yeni.length + ' yeni</span>' : '') + '<a href="#araclar-duyuru">Tümünü gör</a></div><ul>' +
+      goster.map(x => { const tur = duyuruTuru(x.d); return '<li data-dtur="' + tur + '"><span class="ar-dtur">' + esc(DUYURU_TUR[tur]) + '</span><span class="ds-metin">' + (x.d.url ? '<a href="' + esc(x.d.url) + '" target="_blank" rel="noopener">' + esc(x.d.baslik) + '</a>' : esc(x.d.baslik)) + ' <small>' + esc(x.kurum) + '</small></span></li>'; }).join('') + '</ul>';
   }
   function duyuruListeCiz() {
     const kap = $('#ar-duyuru-liste'); if (!kap) return;
@@ -3993,7 +4032,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       return;
     }
     S.tazeleniyor = false;
-    ustBilgi(); canliCiz(); otoDuyuruCiz();
+    ustBilgi(); canliCiz(); otoDuyuruCiz(); zilCiz();
     if (S.veriImza === eskiImza) { if (elle) tost('İlanlar güncel'); return; }
     const yeniler = S.ilanlar.filter(x => !eskiIdler.has(x.id));
     yeniler.forEach(x => S.ziyaretYeni.add(x.id));
