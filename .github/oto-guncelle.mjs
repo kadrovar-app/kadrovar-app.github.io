@@ -24,7 +24,7 @@ try {
   const onceki = await oku('data/canli.json', null);
   if (!onceki || JSON.stringify(onceki.ilanlar) !== JSON.stringify(ilanlar)) await yaz('data/canli.json', { zaman: simdi, kaynak: 'Kariyer Kapısı', ilanlar });
   rapor.push('Kariyer Kapısı: ' + ilanlar.length + ' ilan');
-} catch (e) { rapor.push('Kariyer Kapısı alınamadı: ' + e.message); }
+} catch (e) { rapor.push('Kariyer Kapısı alınamadı: ' + e.message + (e.cause ? ' (' + (e.cause.code || '') + ' ' + (e.cause.message || '') + ')' : '')); }
 
 // 2) ÖSYM ve MSB duyuruları
 const eski = await oku('data/duyurular.json', { ogeler: [] });
@@ -52,7 +52,7 @@ try {
     if (t.length > 25 && /TEMİN|ALIM|İLAN|ÇAĞRI|SONUÇ/i.test(t) && /\d{4}|TEMİN/i.test(t)) ekle('MSB', t, new URL(m[1], 'https://personeltemin.msb.gov.tr/').href);
   }
   rapor.push('MSB: ' + ogeler.filter(o => o.kaynak === 'MSB').length + ' duyuru');
-} catch (e) { rapor.push('MSB alınamadı: ' + e.message); for (const o of eski.ogeler || []) if (o.kaynak === 'MSB') ogeler.push(o); }
+} catch (e) { rapor.push('MSB alınamadı: ' + e.message + (e.cause ? ' (' + (e.cause.code || '') + ' ' + (e.cause.message || '') + ')' : '')); for (const o of eski.ogeler || []) if (o.kaynak === 'MSB') ogeler.push(o); }
 // İlk kez kurulurken eski duyuruları "yeni" saymamak için ilk görülme tarihini geçmişe çek
 if (!(eski.ogeler || []).length) for (const o of ogeler) o.ilk = '2000-01-01T00:00:00Z';
 const degisti = JSON.stringify(ogeler.map(o => o.url).sort()) !== JSON.stringify((eski.ogeler || []).map(o => o.url).sort());
