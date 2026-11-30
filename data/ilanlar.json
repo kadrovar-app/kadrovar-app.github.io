@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sonKontrol": "2026-11-30T08:50:00+03:00",
+    "sonKontrol": "2026-11-30T10:05:00+03:00",
     "sonrakiKontrol": "2026-11-30T16:47:00+03:00",
     "kontrolSikligi": "hafta içi her gün 08.47 ve 16.47",
     "kaynaklar": [
@@ -50,6 +50,113 @@
     "kaynakIlkesi": "Her ilan resmî ilan metnine bağlanır; bilgiler resmî metinden kontrol edilir. Aracı siteler yalnız tarama için kullanılabilir, kaynak olarak gösterilmez."
   },
   "ilanlar": [
+    {
+      "id": "iski-mufettis-yrd-5",
+      "kurum": "İstanbul Su ve Kanalizasyon İdaresi (İSKİ)",
+      "kurumKisa": "İSKİ",
+      "kurumTuru": "Belediye bağlı kuruluşu",
+      "ikon": "search",
+      "baslik": "Müfettiş yardımcısı giriş sınavı",
+      "kadroSayisi": 5,
+      "posterAlt": "müfettiş yardımcısı",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/A kadrolu memur (GİH, 6. derece)",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P48"
+        ],
+        "taban": 70,
+        "yil": "2025 veya 2026 KPSS (A grubu)",
+        "aciklama": "2025 ya da 2026 KPSS A grubu P48 puan türünden en az 70."
+      },
+      "yas": {
+        "aciklama": "Yazılı sınavın yapıldığı yılın 1 Ocak'ı itibarıyla 35 yaşını doldurmamış olmak (1 Ocak 1992 ve sonrası doğumlular).",
+        "kurallar": [
+          {
+            "ogrenim": "lisans",
+            "enErken": "1992-01-01",
+            "metin": "1 Ocak 1992 ve sonrası doğumlular"
+          }
+        ]
+      },
+      "bolumTags": [
+        "iibf",
+        "b:hukuk"
+      ],
+      "bolumAciklama": "Hukuk, siyasal bilgiler, iktisat, işletme, iktisadi ve idari bilimler fakülteleri ile bu alanlarda en az 4 yıllık eğitim veren okullar.",
+      "sartlar": [
+        "Bu sınava en fazla iki defa katılmış olmak.",
+        "Müfettişlik karakter ve vasıflarına haiz bulunmak.",
+        "Erkek adaylar için askerlikle ilişiği olmamak."
+      ],
+      "dagilim": [
+        "Müfettiş yardımcısı (Rehberlik ve Teftiş Kurulu): 5"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-21T00:00:00+03:00",
+        "bitis": "2026-12-28T23:59:59+03:00",
+        "yontem": "e-Devlet üzerindeki İSKİ başvuru ekranından; posta veya şahsen kabul edilmez.",
+        "adres": "iski.istanbul",
+        "adresUrl": "https://www.iski.istanbul"
+      },
+      "secim": "Yazılı ve sözlü giriş sınavı; tarih ve yer ilanda ve İSKİ'nin sitesinde.",
+      "takvim": [
+        {
+          "tarih": "2026-12-21T00:00:00+03:00",
+          "olay": "Başvuru başlıyor"
+        },
+        {
+          "tarih": "2026-12-28T23:59:00+03:00",
+          "olay": "Son başvuru"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Hukuk, siyasal, iktisat, işletme, İİBF"
+        },
+        {
+          "e": "KPSS",
+          "d": "P48 en az 70"
+        },
+        {
+          "e": "Yaş",
+          "d": "1992 ve sonrası doğumlu"
+        },
+        {
+          "e": "Başvuru",
+          "d": "21–28 Aralık"
+        }
+      ],
+      "iller": [
+        "İstanbul"
+      ],
+      "eklenme": "2026-11-30",
+      "resmi": {
+        "baslik": "İstanbul Su ve Kanalizasyon İdaresi Genel Müdürlüğünden: Müfettiş Yardımcısı Giriş Sınavı İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-11-29",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-6.pdf",
+        "basvuruUrl": "https://www.iski.istanbul",
+        "ekler": [],
+        "kontrol": "2026-11-30"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-6.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Resmî Gazete, 29 Kasım 2026",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261129-4-6.pdf"
+        },
+        {
+          "ad": "İSKİ",
+          "url": "https://www.iski.istanbul"
+        }
+      ]
+    },
     {
       "kurum": "Gelir İdaresi Başkanlığı",
       "kurumKisa": "GİB",
