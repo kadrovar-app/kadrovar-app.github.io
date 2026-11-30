@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sonKontrol": "2026-11-30T10:05:00+03:00",
+    "sonKontrol": "2026-11-30T16:55:00+03:00",
     "sonrakiKontrol": "2026-11-30T16:47:00+03:00",
     "kontrolSikligi": "hafta içi her gün 08.47 ve 16.47",
     "kaynaklar": [
@@ -75,6 +75,119 @@
     ]
   },
   "ilanlar": [
+    {
+      "id": "bandirma-oeu-destek-7",
+      "kurum": "Bandırma Onyedi Eylül Üniversitesi",
+      "kurumKisa": "Bandırma 17 Eylül Üni.",
+      "kurumTuru": "Üniversite",
+      "ikon": "building",
+      "baslik": "Sözleşmeli destek personeli (temizlik)",
+      "kadroSayisi": 7,
+      "posterAlt": "destek personeli",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "ortaogretim"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P94"
+        ],
+        "yil": "2026 KPSS (B)",
+        "aciklama": "2026 KPSS (B) grubu puan sıralamasıyla, sınavsız yerleştirme. Puan türü ve taban şartı pozisyona göre kontenjan tablosunda."
+      },
+      "yas": {
+        "aciklama": "657 sayılı Kanun'un 48. maddesindeki genel şartlar; pozisyona özel koşullar kontenjan tablosunda.",
+        "kurallar": []
+      },
+      "bolumTags": [],
+      "bolumAciklama": "Ortaöğretim (lise) mezunları; pozisyona özel şartlar kontenjan tablosunda.",
+      "sartlar": [
+        "Yalnızca bir unvan kodu için başvurulabilir; birden fazla başvuru tümüyle geçersiz sayılır.",
+        "Emeklilik veya yaşlılık aylığı almıyor olmak.",
+        "Temizlik pozisyonu için vardiyalı ve yüksekte çalışmaya engel olmadığını gösteren heyet raporu istenir.",
+        "Üniversitenin tüm yerleşke ve ilçelerindeki birimlerde görevlendirilebilir.",
+        "Şartların başvuru başlangıcından önce sağlanmış olması gerekir."
+      ],
+      "dagilim": [
+        "Destek personeli, S2026-02: 3",
+        "Destek personeli, S2026-03: 2",
+        "Destek personeli, S2026-04: 1",
+        "Destek personeli, S2026-05: 1"
+      ],
+      "basvuru": {
+        "baslangic": "2026-11-30T09:00:00+03:00",
+        "bitis": "2026-12-15T13:00:00+03:00",
+        "yontem": "e-Devlet'te Kariyer Kapısı Kamu İşe Alım hizmeti ya da Kariyer Kapısı üzerinden; belgeler sisteme okunaklı yüklenmeli.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=f9668f3d-e5d7-4287-a9af-9bb1df4ed5f6"
+      },
+      "secim": "Sınav yapılmaz; 2026 KPSS (B) puan sıralamasına göre yerleştirme.",
+      "takvim": [
+        {
+          "tarih": "2026-11-30T09:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2026-12-15T13:00:00+03:00",
+          "olay": "Son başvuru (saat 13.00)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Ortaöğretim (lise)"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 KPSS (B), sıralama"
+        },
+        {
+          "e": "Sınav",
+          "d": "Yok"
+        },
+        {
+          "e": "Son başvuru",
+          "d": "15 Aralık, 13.00"
+        }
+      ],
+      "iller": [
+        "Balıkesir"
+      ],
+      "yerNot": "Bandırma merkez ve üniversitenin Balıkesir'deki diğer ilçe yerleşkeleri.",
+      "eklenme": "2026-11-30",
+      "resmi": {
+        "baslik": "Bandırma Onyedi Eylül Üniversitesi Rektörlüğü - 4/B Sözleşmeli Personel Alım İlanı (2026-02)",
+        "yayin": "Kariyer Kapısı",
+        "tarih": "2026-11-30",
+        "ilanNo": "ILN00003034",
+        "metinUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=f9668f3d-e5d7-4287-a9af-9bb1df4ed5f6",
+        "basvuruUrl": "https://www.turkiye.gov.tr/boe-kariyer-kapisi-kamu-ise-alim",
+        "ekler": [
+          {
+            "ad": "Kontenjan dağılımı ve pozisyon şartları (PDF)",
+            "url": "https://kariyerkapisi.gov.tr/Ups/Evraklar/bandirma-kontenjandagilimi-251126.pdf"
+          }
+        ],
+        "kontrol": "2026-11-30"
+      },
+      "resmiLink": "https://kariyerkapisi.gov.tr/IlanDetay?i=f9668f3d-e5d7-4287-a9af-9bb1df4ed5f6",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=f9668f3d-e5d7-4287-a9af-9bb1df4ed5f6"
+        },
+        {
+          "ad": "Kontenjan dağılımı (PDF)",
+          "url": "https://kariyerkapisi.gov.tr/Ups/Evraklar/bandirma-kontenjandagilimi-251126.pdf"
+        },
+        {
+          "ad": "Başvuru sayfası",
+          "url": "https://www.turkiye.gov.tr/boe-kariyer-kapisi-kamu-ise-alim"
+        }
+      ]
+    },
     {
       "id": "iski-mufettis-yrd-5",
       "kurum": "İstanbul Su ve Kanalizasyon İdaresi (İSKİ)",
