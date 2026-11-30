@@ -7,7 +7,7 @@ const UA = 'Mozilla/5.0 (KadroVar otomatik guncelleme; +https://kadrovar-app.git
 const simdi = new Date().toISOString();
 const oku = async (yol, varsayilan) => { try { return JSON.parse(await readFile(yol, 'utf8')); } catch { return varsayilan; } };
 const yaz = (yol, veri) => writeFile(yol, JSON.stringify(veri, null, 1) + '\n');
-const metin = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+const metin = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 const rapor = [];
 
 // 1) Kariyer Kapısı
@@ -55,6 +55,7 @@ try {
 } catch (e) { rapor.push('MSB alınamadı: ' + e.message + (e.cause ? ' (' + (e.cause.code || '') + ' ' + (e.cause.message || '') + ')' : '')); for (const o of eski.ogeler || []) if (o.kaynak === 'MSB') ogeler.push(o); }
 // İlk kez kurulurken eski duyuruları "yeni" saymamak için ilk görülme tarihini geçmişe çek
 if (!(eski.ogeler || []).length) for (const o of ogeler) o.ilk = '2000-01-01T00:00:00Z';
-const degisti = JSON.stringify(ogeler.map(o => o.url).sort()) !== JSON.stringify((eski.ogeler || []).map(o => o.url).sort());
+const imza = l => JSON.stringify((l || []).map(o => o.url + '|' + o.baslik).sort());
+const degisti = imza(ogeler) !== imza(eski.ogeler);
 if (degisti || !eski.zaman) await yaz('data/duyurular.json', { zaman: simdi, ogeler });
 console.log(rapor.join('\n'));
