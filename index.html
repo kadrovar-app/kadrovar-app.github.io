@@ -2533,6 +2533,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       '<ul>' + (S.kadroMeta.kaynaklar || []).map(k => '<li><a href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(k.ad) + '</a></li>').join('') + '</ul></details>';
 
     $('#robot-sonuc').innerHTML = h;
+    if (!S.robotIstat && location.hash === '#robot') { S.robotIstat = true; istatistik('robot-sonuc'); }
     robotOlaylari();
   }
   function konumHtml(deger, genel, pt, siraIle) {
@@ -3309,6 +3310,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       if (!p.ad) p.ad = 'Profilim';
       if (!p.turler.length) p.turler = TUM_TURLER.slice();
       const yeni = p.yeni; delete p.yeni;
+      istatistik('profil', { islem: yeni ? 'yeni' : 'guncelleme', duzey: p.duzey || '', puan: istatPuanAraligi(p), bolum: String(p.bolum || 'girilmedi').slice(0, 40) });
       if (yeni) S.hesap.profiller.push(yeniProfil(p)); else S.hesap.profiller = S.hesap.profiller.map(x => (x.id === p.id ? yeniProfil(p) : x));
       S.hesap.aktif = p.id; S.profilForm = null; hesapKaydet();
       profilDegisti();
@@ -3700,7 +3702,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       let izin = Notification.permission;
       if (izin !== 'granted') { try { izin = await Notification.requestPermission(); } catch (e) { izin = 'denied'; } }
       if (izin !== 'granted') { tost('Bildirim izni verilmedi'); araclarCiz('bildirim'); return; }
-      bt.telefon = true; depoYaz('kr-bildirim-v1', bt); swDurumYaz();
+      bt.telefon = true; depoYaz('kr-bildirim-v1', bt); swDurumYaz(); istatistik('bildirim-ac');
       try {
         const r = await navigator.serviceWorker.ready;
         if (r.periodicSync) { const pz = await navigator.permissions.query({ name: 'periodic-background-sync' }).catch(() => null); if (!pz || pz.state === 'granted') await r.periodicSync.register('kr-ilan', { minInterval: 6 * 3600 * 1000 }).catch(() => {}); }
@@ -3890,7 +3892,25 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
   const istatKuyruk = [];
   function istatistik(ad, veri) {
     if (!ISTAT_ACIK) return;
+    try { if (localStorage.getItem('umami.disabled')) return; } catch (e) {}
     try { if (window.umami && umami.track) umami.track(ad, veri); else istatKuyruk.push([ad, veri]); } catch (e) {}
+  }
+  function istatPuanAraligi(p) {
+    const v = [p.puan].concat(Object.values(p.puanlar || {})).map(x => parseFloat(String(x || '').replace(',', '.'))).filter(x => x > 0 && x <= 100);
+    if (!v.length) return 'girilmedi';
+    const m = Math.floor(Math.max.apply(null, v) / 10) * 10; return m + '-' + (m + 9);
+  }
+  if (ISTAT_ACIK) {
+    document.addEventListener('click', ev => {
+      const z = ev.target.closest && ev.target.closest('#zil-btn');
+      if (z) { istatistik('zil'); return; }
+      const a = ev.target.closest && ev.target.closest('a[target="_blank"]');
+      if (!a) return;
+      const h = (location.hash || '').replace('#', '');
+      const metin = (a.textContent || '').trim().slice(0, 40);
+      if (h.indexOf('ilan-') === 0) istatistik('basvuru-tikla', { id: h.slice(5), baglanti: metin });
+      else istatistik('dis-baglanti', { sayfa: h || 'ilanlar', baglanti: metin });
+    }, true);
   }
   if (ISTAT_ACIK) {
     try {
@@ -3909,6 +3929,13 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
   /* ---------- Yönlendirme ---------- */
   function yonlendir() {
     const h = (location.hash || '').replace('#', '') || 'ilanlar';
+    if (h === 'istat-kapat' || h === 'istat-ac') {
+      try { if (h === 'istat-kapat') localStorage.setItem('umami.disabled', '1'); else localStorage.removeItem('umami.disabled'); } catch (e) {}
+      tost(h === 'istat-kapat' ? 'Bu cihaz ziyaret sayımından çıkarıldı' : 'Bu cihaz yeniden sayılıyor');
+      location.hash = 'ilanlar'; return;
+    }
+    if (h !== S.sonIstatHash && h !== 'ilanlar' && h.indexOf('ilan-') !== 0) istatistik('sekme', { ad: h });
+    S.sonIstatHash = h;
     let sekme = 'ilanlar';
     if (h === 'robot' || h === 'takvim' || h === 'profil') sekme = h;
     if (h === 'sertifika' || h.indexOf('sertifika-') === 0) sekme = 'sertifika';
@@ -4004,10 +4031,10 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       document.querySelectorAll('#f-tur button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
       listeCiz(); yonlendir();
     }));
-    $('#f-durum').addEventListener('change', e => { S.filtre.durum = e.target.value; listeCiz(); });
-    $('#f-ogrenim').addEventListener('change', e => { S.filtre.ogrenim = e.target.value; listeCiz(); });
+    $('#f-durum').addEventListener('change', e => { S.filtre.durum = e.target.value; istatistik('filtre', { tur: 'durum', deger: e.target.value }); listeCiz(); });
+    $('#f-ogrenim').addEventListener('change', e => { S.filtre.ogrenim = e.target.value; istatistik('filtre', { tur: 'ogrenim', deger: e.target.value }); listeCiz(); });
     $('#f-sira').addEventListener('change', e => { S.filtre.sira = e.target.value; listeCiz(); });
-    $('#f-il').addEventListener('change', e => { S.filtre.il = e.target.value; listeCiz(); yonlendir(); });
+    $('#f-il').addEventListener('change', e => { S.filtre.il = e.target.value; istatistik('filtre', { tur: 'il', deger: e.target.value }); listeCiz(); yonlendir(); });
     $('#gorsel-kapat').addEventListener('click', gorselKapat);
     $('#gorsel-perde').addEventListener('click', e => { if (e.target.id === 'gorsel-perde') gorselKapat(); });
     let z; $('#f-ara').addEventListener('input', e => { clearTimeout(z); z = setTimeout(() => { S.filtre.ara = e.target.value; listeCiz(); }, 150); });
@@ -4081,7 +4108,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       btn.hidden = !goster;
     };
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.kurulumOlayi = e; guncelle(); });
-    window.addEventListener('appinstalled', () => { S.kurulumOlayi = null; btn.hidden = true; kurulumKapat(); tost('KadroVar ana ekranına eklendi'); });
+    window.addEventListener('appinstalled', () => { istatistik('kurulum'); S.kurulumOlayi = null; btn.hidden = true; kurulumKapat(); tost('KadroVar ana ekranına eklendi'); });
     btn.addEventListener('click', async () => {
       if (S.kurulumOlayi) {
         const olay = S.kurulumOlayi; S.kurulumOlayi = null;
