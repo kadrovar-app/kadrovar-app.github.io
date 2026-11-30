@@ -3885,6 +3885,27 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     } catch (e) { /* bildirim gösterilemedi */ }
   }
 
+  /* ---------- Ziyaret istatistiği (Umami, çerezsiz; yalnızca yayındaki uygulamada) ---------- */
+  const ISTAT_ACIK = location.hostname === 'kadrovar-app.github.io';
+  const istatKuyruk = [];
+  function istatistik(ad, veri) {
+    if (!ISTAT_ACIK) return;
+    try { if (window.umami && umami.track) umami.track(ad, veri); else istatKuyruk.push([ad, veri]); } catch (e) {}
+  }
+  if (ISTAT_ACIK) {
+    try {
+      const sc = document.createElement('script');
+      sc.defer = true; sc.src = 'https://cloud.umami.is/script.js';
+      sc.setAttribute('data-website-id', '68ce6efb-4edf-4408-942c-70db25730780');
+      sc.onload = () => {
+        const kurulu = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+        istatistik('acilis', { mod: kurulu ? 'telefona-kurulu' : 'tarayici' });
+        istatKuyruk.splice(0).forEach(([a, v]) => istatistik(a, v));
+      };
+      document.head.appendChild(sc);
+    } catch (e) {}
+  }
+
   /* ---------- Yönlendirme ---------- */
   function yonlendir() {
     const h = (location.hash || '').replace('#', '') || 'ilanlar';
@@ -3900,6 +3921,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     if (sekme === 'ilanlar') {
       if (h.indexOf('ilan-') === 0) {
         detayCiz(h.slice(5));
+        istatistik('ilan', { id: h.slice(5) });
         if (window.matchMedia('(max-width: 960px)').matches) document.body.classList.add('detay-acik');
       } else if (!window.matchMedia('(max-width: 960px)').matches) {
         const ilk = filtreli()[0];
