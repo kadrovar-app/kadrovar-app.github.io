@@ -47,7 +47,32 @@
         "ilan": "kpss-2026-2-merkezi"
       }
     ],
-    "kaynakIlkesi": "Her ilan resmî ilan metnine bağlanır; bilgiler resmî metinden kontrol edilir. Aracı siteler yalnız tarama için kullanılabilir, kaynak olarak gösterilmez."
+    "kaynakIlkesi": "Her ilan resmî ilan metnine bağlanır; bilgiler resmî metinden kontrol edilir. Aracı siteler yalnız tarama için kullanılabilir, kaynak olarak gösterilmez.",
+    "duyurular": [
+      {
+        "id": "saglik-38bin-2026",
+        "tarih": "2026-11-30T13:00:00+03:00",
+        "tur": "beklenen",
+        "kurum": "Sağlık Bakanlığı",
+        "baslik": "Sağlık Bakanlığı 38 bin hekim dışı sağlık personeli alımı bekleniyor",
+        "url": "https://www.sabah.com.tr/yasam/saglik-bakanligi-38-bin-personel-alimi-ne-zaman-basvurular-icin-gozler-ilanda-7712296",
+        "detay": "Cumhurbaşkanı 17 Ekim 2026'da 38 bin hekim dışı personel alımını duyurdu ve ilanın 2026 bitmeden yayımlanacağını söyledi. Sağlık Bakanı Memişoğlu 16 Kasım'da TBMM bütçe görüşmelerinde hazırlıkların son aşamada olduğunu belirtti. Başvuru tarihi, branş/kadro dağılımı ve KPSS şartları henüz açıklanmadı; ilanın Aralık'ta çıkması bekleniyor. Resmî ilan yayımlanınca KadroVar'a eklenecek. Sürekli işçi alımı ayrı bir İŞKUR ilanıyla yapılacak; KadroVar yalnızca memur ve sözleşmeli kadroları gösterir.",
+        "kaynaklar": [
+          {
+            "ad": "Sabah, 30 Kasım 2026",
+            "url": "https://www.sabah.com.tr/yasam/saglik-bakanligi-38-bin-personel-alimi-ne-zaman-basvurular-icin-gozler-ilanda-7712296"
+          },
+          {
+            "ad": "Milli Gazete, 27 Kasım 2026",
+            "url": "https://www.milligazete.com.tr/saglik-bakanligi-38-bin-personel-alimi-kadro-dagilimi-nasil-hangi-illerde-alim-yapilacak-kac-kpss-puani-gerekiyor-basvurular-ne-zaman"
+          },
+          {
+            "ad": "Sağlık Bakanlığı duyurular",
+            "url": "https://www.saglik.gov.tr/TR,11/duyurular.html"
+          }
+        ]
+      }
+    ]
   },
   "ilanlar": [
     {

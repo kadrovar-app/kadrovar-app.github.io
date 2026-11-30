@@ -1051,7 +1051,8 @@ body { background:
 .ar-duyuru-liste li span:not(.ar-dtur) { color: var(--ink-2); font-size: 13px; }
 .ar-dtur { flex: none; font-size: 12px; font-weight: 750; padding: 3px 9px; border-radius: 99px; color: #fff; background: #6B7280; }
 li[data-dtur="sonuc"] .ar-dtur { background: #1E9E52; } li[data-dtur="cagri"] .ar-dtur { background: #2F6BFF; }
-li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .ar-dtur { background: #7B3FE4; } li[data-dtur="iptal"] .ar-dtur { background: #D6334B; }
+li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .ar-dtur { background: #7B3FE4; } li[data-dtur="iptal"] .ar-dtur { background: #D6334B; } li[data-dtur="beklenen"] .ar-dtur { background: #C2410C; }
+.ar-ddetay { margin: 6px 0 0; font-size: .92em; line-height: 1.5; color: var(--metin-2, #475069); } .ar-dkaynak { margin: 4px 0 0; font-size: .86em; }
 /* Duyuru zili ve şeridi */
 .zil-btn { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 99px; text-decoration: none; color: #B0213A; font-weight: 750; font-size: 14px; background: color-mix(in srgb, #D6334B 10%, var(--sheet)); border: 1px solid color-mix(in srgb, #D6334B 30%, var(--rule)); flex: none; }
 .zil-btn svg { width: 20px; height: 20px; }
@@ -3785,7 +3786,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     const kb = $('#ar-brans-kaydet');
     if (kb) kb.addEventListener('click', () => { const ap = aktifProfil(); if (!ap) return; ap.bransSira = String(sira); hesapKaydet(); profilDegisti(); tost('Branş sıran profiline kaydedildi'); bransCiz(); });
   }
-  const DUYURU_TUR = { sonuc: 'Sonuç', cagri: 'Sınava çağrı', itiraz: 'İtiraz', belge: 'Belge teslimi', iptal: 'İptal', diger: 'Duyuru' };
+  const DUYURU_TUR = { sonuc: 'Sonuç', cagri: 'Sınava çağrı', itiraz: 'İtiraz', belge: 'Belge teslimi', iptal: 'İptal', beklenen: 'Beklenen alım', diger: 'Duyuru' };
   function duyuruTuru(d) {
     if (d.tur && DUYURU_TUR[d.tur]) return d.tur;
     const b = d.baslik || '';
@@ -3800,6 +3801,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
   function tumDuyurular() {
     const list = [];
     S.ilanlar.forEach(il => (il.duyurular || []).forEach(d => list.push({ il, d, kurum: il.kurumKisa || il.kurum, tarih: d.tarih, anahtar: duyuruAnahtar(il, d) })));
+    ((S.meta && S.meta.duyurular) || []).forEach(d => list.push({ il: null, d, kurum: d.kurum || '', tarih: d.tarih, anahtar: 'meta:' + (d.id || d.baslik) }));
     ((S.duyuruOto && S.duyuruOto.ogeler) || []).forEach(o => list.push({ il: null, d: { baslik: o.baslik, url: o.url, tarih: o.ilk }, kurum: o.kaynak, tarih: o.ilk, oto: true, anahtar: o.url }));
     return list.sort((a, b) => String(b.tarih).localeCompare(String(a.tarih)));
   }
@@ -3828,7 +3830,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     if (sec === 'sonuc') list = list.filter(x => ['sonuc', 'cagri', 'itiraz', 'belge'].includes(duyuruTuru(x.d)));
     if (!list.length) { kap.innerHTML = '<p class="acik">' + (sec === 'takip' ? (Object.keys(fav).length ? 'Takip ettiğin ilanlar için henüz duyuru yok. Kurum sınav listesi, sonuç ya da belge teslimi duyurusu yayımlayınca burada görünür.' : 'Henüz takip ettiğin ilan yok. İlan sayfasındaki yıldızla takibe al; o ilanın duyuruları burada toplanır ve bildirim olarak gelir.') : 'Şu an gösterilecek duyuru yok.') + '</p>'; return; }
     const tarihY = t => { const x = new Date(t); return isNaN(x) || x.getFullYear() < 2001 ? '' : gunAyKisa(x); };
-    kap.innerHTML = '<ul class="ar-duyuru-liste">' + list.slice(0, 40).map(x => { const tur = duyuruTuru(x.d); return '<li data-dtur="' + tur + '"><span class="ar-dtur">' + esc(DUYURU_TUR[tur]) + '</span><div><b>' + (x.d.url ? '<a href="' + esc(x.d.url) + '" target="_blank" rel="noopener">' + esc(x.d.baslik) + '</a>' : esc(x.d.baslik)) + '</b><span>' + esc(x.kurum) + (tarihY(x.tarih) ? ' · ' + esc(tarihY(x.tarih)) : '') + (x.il ? ' · <a href="#ilan-' + esc(x.il.id) + '">ilana git</a>' + (fav[x.il.id] ? ' · takipte' : '') : '') + '</span></div></li>'; }).join('') + '</ul>' +
+    kap.innerHTML = '<ul class="ar-duyuru-liste">' + list.slice(0, 40).map(x => { const tur = duyuruTuru(x.d); return '<li data-dtur="' + tur + '"><span class="ar-dtur">' + esc(DUYURU_TUR[tur]) + '</span><div><b>' + (x.d.url ? '<a href="' + esc(x.d.url) + '" target="_blank" rel="noopener">' + esc(x.d.baslik) + '</a>' : esc(x.d.baslik)) + '</b><span>' + esc(x.kurum) + (tarihY(x.tarih) ? ' · ' + esc(tarihY(x.tarih)) : '') + (x.il ? ' · <a href="#ilan-' + esc(x.il.id) + '">ilana git</a>' + (fav[x.il.id] ? ' · takipte' : '') : '') + '</span>' + (x.d.detay ? '<p class="ar-ddetay">' + esc(x.d.detay) + '</p>' : '') + ((x.d.kaynaklar || []).length ? '<p class="ar-dkaynak">Kaynak: ' + x.d.kaynaklar.map(k => '<a href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(k.ad) + '</a>').join(', ') + '</p>' : '') + '</div></li>'; }).join('') + '</ul>' +
       '<p class="yardim">Kurum duyurularını resmî sitelerden her kontrolde ekliyorum; ÖSYM duyuruları günde üç kez kendiliğinden alınır. Bildirim almak için aşağıdaki tercihleri kullan.</p>';
   }
   function duyuruHtml(il) {
