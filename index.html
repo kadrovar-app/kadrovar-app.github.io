@@ -1060,7 +1060,8 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
 .zil-sayi[hidden] { display: none; }
 @keyframes zil-salla { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-14deg); } }
 @media (prefers-reduced-motion: reduce) { .zil-btn.var svg { animation: none; } }
-@media (max-width: 760px) { .zil-yazi { display: none; } .zil-btn { padding: 8px; } }
+@media (max-width: 1240px) { .zil-yazi { display: none; } .zil-btn { padding: 8px; } }
+@media (min-width: 700px) and (max-width: 900px) { #kontrol-bilgi > span:not(.nabiz) { display: none; } }
 .duyuru-serit { margin: 0 0 12px; border-radius: var(--r-m); border: 1px solid color-mix(in srgb, #D6334B 30%, var(--rule)); border-left: 5px solid #D6334B; background: linear-gradient(110deg, color-mix(in srgb, #D6334B 9%, var(--sheet)), var(--sheet) 60%); padding: 10px 12px; box-shadow: 0 10px 26px -22px rgba(120,20,40,.6); }
 .duyuru-serit[hidden] { display: none; }
 .ds-bas { display: flex; align-items: center; gap: 8px; color: #B0213A; margin-bottom: 6px; }
