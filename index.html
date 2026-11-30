@@ -3310,7 +3310,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       if (!p.ad) p.ad = 'Profilim';
       if (!p.turler.length) p.turler = TUM_TURLER.slice();
       const yeni = p.yeni; delete p.yeni;
-      istatistik('profil', { islem: yeni ? 'yeni' : 'guncelleme', duzey: p.duzey || '', puan: istatPuanAraligi(p), bolum: String(p.bolum || 'girilmedi').slice(0, 40) });
+      try { istatistik('profil', Object.assign({ islem: yeni ? 'yeni' : 'guncelleme' }, istatProfilOzet(p))); } catch (e) {}
       if (yeni) S.hesap.profiller.push(yeniProfil(p)); else S.hesap.profiller = S.hesap.profiller.map(x => (x.id === p.id ? yeniProfil(p) : x));
       S.hesap.aktif = p.id; S.profilForm = null; hesapKaydet();
       profilDegisti();
@@ -3900,6 +3900,27 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     if (!v.length) return 'girilmedi';
     const m = Math.floor(Math.max.apply(null, v) / 10) * 10; return m + '-' + (m + 9);
   }
+  // Kişiyi tanımlamayan, aralıklara yuvarlanmış profil özeti (KVKK: anonim, kimlik/iletişim/tam tarih yok)
+  function istatProfilOzet(p) {
+    const o = { duzey: p.duzey || 'belirtilmedi', puan: istatPuanAraligi(p) };
+    const yil = parseInt(String(p.dogum || '').slice(0, 4), 10);
+    if (yil > 1900) {
+      const y = new Date().getFullYear() - yil;
+      o.yas = y < 23 ? '18-22' : y < 27 ? '23-26' : y < 31 ? '27-30' : y < 36 ? '31-35' : '36+';
+    } else o.yas = 'girilmedi';
+    o.cinsiyet = p.cinsiyet || 'belirtilmedi';
+    const iller = (p.iller || []).filter(Boolean);
+    o.tercih_il = !iller.length || iller.includes('*') ? 'tüm Türkiye' : iller.length === 1 ? '1 il' : iller.length <= 5 ? '2-5 il' : '6+ il';
+    o.ilk_il = iller.length && !iller.includes('*') ? iller[0] : '-';
+    const bel = p.belgeler || [];
+    o.ehliyet = bel.some(b => String(b).indexOf('ehliyet') === 0) ? 'var' : 'yok';
+    o.belge_sayisi = bel.length === 0 ? '0' : bel.length <= 2 ? '1-2' : '3+';
+    o.yds = String(p.yds || '').trim() ? 'var' : 'yok';
+    const fav = Object.keys(p.favoriler || {}).length;
+    o.favori = fav === 0 ? '0' : fav <= 3 ? '1-3' : '4+';
+    o.bolum = String(p.bolum || 'girilmedi').slice(0, 40);
+    return o;
+  }
   if (ISTAT_ACIK) {
     document.addEventListener('click', ev => {
       const z = ev.target.closest && ev.target.closest('#zil-btn');
@@ -3919,7 +3940,9 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       sc.setAttribute('data-website-id', '68ce6efb-4edf-4408-942c-70db25730780');
       sc.onload = () => {
         const kurulu = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-        istatistik('acilis', { mod: kurulu ? 'telefona-kurulu' : 'tarayici' });
+        let ap = null; try { ap = aktifProfil(); } catch (e) {}
+        istatistik('acilis', { mod: kurulu ? 'telefona-kurulu' : 'tarayici', profil: ap ? 'var' : 'yok' });
+        if (ap) { try { istatistik('profil-ozet', istatProfilOzet(ap)); } catch (e) {} }
         istatKuyruk.splice(0).forEach(([a, v]) => istatistik(a, v));
       };
       document.head.appendChild(sc);
@@ -3974,7 +3997,8 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     if (MASAUSTU && S.sonYukleme) kb.insertAdjacentHTML('beforeend', '<span class="k-yenilendi">· yenilendi ' + esc(saat(new Date(S.sonYukleme))) + '</span>');
     kb.title = (cevrimdisi ? 'Çevrimdışısın; son kaydedilen ilanlar gösteriliyor. ' : '') + 'Son kontrol ' + (son ? gunAyKisa(son) + ' ' + saat(son) : '–') + '. Yenilemek için dokun.';
     $('#alt-bilgi').innerHTML = '<p>KadroVar resmî bir kurum sitesi değildir. İlanlar resmî kaynaklardan derlenir: ' + (m.kaynaklar || []).map(k => '<a href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(k.ad) + '</a>').join(', ') + '. Her ilanda resmî ilan metninin bağlantısı var.</p>' +
-      '<p>Yeni ilanlar ' + esc(m.kontrolSikligi || 'düzenli aralıklarla') + ' kontrol edilip eklenir. Tarih ve şartlarda her zaman resmi ilan metni esastır.</p>';
+      '<p>Yeni ilanlar ' + esc(m.kontrolSikligi || 'düzenli aralıklarla') + ' kontrol edilip eklenir. Tarih ve şartlarda her zaman resmi ilan metni esastır.</p>' +
+      '<p>Gizlilik: Profilin yalnızca bu cihazda saklanır. Uygulamayı geliştirmek için çerezsiz ve anonim kullanım istatistiği tutulur; adın, iletişim bilgin, tam doğum tarihin ve tam puanın gönderilmez, yalnızca yaş ve puan aralığı gibi kimseyi tanımlamayan özetler sayılır.</p>';
   }
 
   /* ---------- Başlat ---------- */
