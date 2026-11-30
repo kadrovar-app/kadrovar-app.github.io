@@ -1,0 +1,60 @@
+// KadroVar günlük otomatik güncelleme (GitHub Actions'ta çalışır).
+// Kariyer Kapısı ilan listesini data/canli.json'a, ÖSYM (KPSS) ve MSB personel temin duyurularını data/duyurular.json'a yazar.
+// Ayrıntılı ilan kayıtları (data/ilanlar.json) burada DEĞİŞTİRİLMEZ; onları resmî metni okuyarak elle ekliyoruz.
+import { readFile, writeFile } from 'node:fs/promises';
+
+const UA = 'Mozilla/5.0 (KadroVar otomatik guncelleme; +https://kadrovar-app.github.io)';
+const simdi = new Date().toISOString();
+const oku = async (yol, varsayilan) => { try { return JSON.parse(await readFile(yol, 'utf8')); } catch { return varsayilan; } };
+const yaz = (yol, veri) => writeFile(yol, JSON.stringify(veri, null, 1) + '\n');
+const metin = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+const rapor = [];
+
+// 1) Kariyer Kapısı
+try {
+  const r = await fetch('https://api.kariyerkapisi.gov.tr/api/ilan/SearchIlanPublic', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': UA, Origin: 'https://kariyerkapisi.gov.tr', Referer: 'https://kariyerkapisi.gov.tr/isealim' },
+    body: JSON.stringify({ krM_ID: 0, searchText: '', il: '0', ilanTuru: '0' }), signal: AbortSignal.timeout(30000)
+  });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json();
+  const arr = Array.isArray(j) ? j : (j.data || j.result || Object.values(j).find(Array.isArray) || []);
+  const ilanlar = arr.map(x => ({ guid: x.guid, kurumAdi: x.kurumAdi, ilanBaslik: x.ilanBaslik, basTarih: x.basTarih, bitTarih: x.bitTarih, onayDate: x.onayDate })).filter(x => x.guid);
+  if (!ilanlar.length) throw new Error('boş liste');
+  const onceki = await oku('data/canli.json', null);
+  if (!onceki || JSON.stringify(onceki.ilanlar) !== JSON.stringify(ilanlar)) await yaz('data/canli.json', { zaman: simdi, kaynak: 'Kariyer Kapısı', ilanlar });
+  rapor.push('Kariyer Kapısı: ' + ilanlar.length + ' ilan');
+} catch (e) { rapor.push('Kariyer Kapısı alınamadı: ' + e.message); }
+
+// 2) ÖSYM ve MSB duyuruları
+const eski = await oku('data/duyurular.json', { ogeler: [] });
+const ilkGorulme = new Map((eski.ogeler || []).map(x => [x.url, x.ilk]));
+const ogeler = [];
+const ekle = (kaynak, baslik, url) => { baslik = metin(baslik); if (!baslik || !url || ogeler.some(o => o.url === url)) return; ogeler.push({ kaynak, baslik, url, ilk: ilkGorulme.get(url) || simdi }); };
+async function sayfa(url) {
+  const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'tr-TR,tr;q=0.9' }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.text();
+}
+try {
+  const h = await sayfa('https://www.osym.gov.tr/');
+  for (const m of h.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const t = metin(m[2]);
+    if (t.length > 20 && /KPSS|EKPSS|tercih kılavuz|yerleştirme sonuç|branş bazında|KPSS-?\s?\d{4}\/\d/i.test(t) && !/kullanıcı kılavuzu|sınav merkez/i.test(t))
+      ekle('ÖSYM', t, new URL(m[1], 'https://www.osym.gov.tr/').href);
+  }
+  rapor.push('ÖSYM: ' + ogeler.filter(o => o.kaynak === 'ÖSYM').length + ' KPSS duyurusu');
+} catch (e) { rapor.push('ÖSYM alınamadı: ' + e.message); for (const o of eski.ogeler || []) if (o.kaynak === 'ÖSYM') ogeler.push(o); }
+try {
+  const h = await sayfa('https://personeltemin.msb.gov.tr/');
+  for (const m of h.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const t = metin(m[2]);
+    if (t.length > 25 && /TEMİN|ALIM|İLAN|ÇAĞRI|SONUÇ/i.test(t) && /\d{4}|TEMİN/i.test(t)) ekle('MSB', t, new URL(m[1], 'https://personeltemin.msb.gov.tr/').href);
+  }
+  rapor.push('MSB: ' + ogeler.filter(o => o.kaynak === 'MSB').length + ' duyuru');
+} catch (e) { rapor.push('MSB alınamadı: ' + e.message); for (const o of eski.ogeler || []) if (o.kaynak === 'MSB') ogeler.push(o); }
+// İlk kez kurulurken eski duyuruları "yeni" saymamak için ilk görülme tarihini geçmişe çek
+if (!(eski.ogeler || []).length) for (const o of ogeler) o.ilk = '2000-01-01T00:00:00Z';
+const degisti = JSON.stringify(ogeler.map(o => o.url).sort()) !== JSON.stringify((eski.ogeler || []).map(o => o.url).sort());
+if (degisti || !eski.zaman) await yaz('data/duyurular.json', { zaman: simdi, ogeler });
+console.log(rapor.join('\n'));

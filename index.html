@@ -1039,7 +1039,8 @@ body { background:
 .yer-ikon { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex: none; color: #fff; background: linear-gradient(135deg, #1E9E52, #0A9E95); }
 .yer-kutu small { display: block; font-size: 12px; font-weight: 650; color: var(--ink-2); }
 .yer-kutu b { font-size: 17px; font-weight: 800; }
-.yer-kutu p { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }</style>
+.yer-kutu p { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }
+.oto-duyuru { border-color: color-mix(in srgb, #E8720C 35%, var(--rule)); background: color-mix(in srgb, #E8720C 7%, var(--sheet)); }</style>
 </head>
 <body>
 <header class="ustbar">
@@ -1067,6 +1068,7 @@ body { background:
     <div class="akis-bar" id="akis-bar"></div>
     <p class="yas-ipucu" id="yas-ipucu" hidden></p>
     <details class="canli-kutu" id="canli-kutu" hidden></details>
+    <details class="canli-kutu oto-duyuru" id="oto-duyuru" hidden></details>
     <div class="filtre" role="search">
       <div class="segment" id="f-tur" role="group" aria-label="Alım türü">
         <button type="button" data-v="hepsi" aria-pressed="true">Tümü</button>
@@ -2915,7 +2917,7 @@ body { background:
       ipucu.hidden = !goster;
       ipucu.innerHTML = goster ? '<span>Profilinde doğum tarihin yok. Eklersen her ilanın yaş sınırını senin için hesaplarız.</span><a href="#profil" data-dogum-ekle>Doğum tarihini ekle</a>' : '';
     }
-    canliCiz();
+    canliCiz(); otoDuyuruCiz();
     el.querySelectorAll('[data-akis]').forEach(b => b.addEventListener('click', () => {
       S.filtre.akis = b.dataset.akis; akisCiz(); listeCiz(); yonlendir();
     }));
@@ -3859,6 +3861,11 @@ body { background:
       S.canli = await betikVeri('canli', '__KR_CANLI').catch(() => S.canli || null);
     } else {
       [ilanMetin, kadroMetin] = await Promise.all([al('data/ilanlar.json'), al('data/kadrolar.json')]);
+      // Sitede günlük otomatik güncelleme (GitHub Actions) Kariyer Kapısı ve ÖSYM/MSB duyurularını bu dosyalara yazar
+      if (!GOMULU) {
+        S.canli = await al('data/canli.json').then(JSON.parse).catch(() => S.canli || null);
+        S.duyuruOto = await al('data/duyurular.json').then(JSON.parse).catch(() => S.duyuruOto || null);
+      }
     }
     S.bilinenGuid = null;
     const ilan = JSON.parse(ilanMetin), kadro = JSON.parse(kadroMetin);
@@ -3938,7 +3945,7 @@ body { background:
       return;
     }
     S.tazeleniyor = false;
-    ustBilgi(); canliCiz();
+    ustBilgi(); canliCiz(); otoDuyuruCiz();
     if (S.veriImza === eskiImza) { if (elle) tost('İlanlar güncel'); return; }
     const yeniler = S.ilanlar.filter(x => !eskiIdler.has(x.id));
     yeniler.forEach(x => S.ziyaretYeni.add(x.id));
@@ -4001,6 +4008,18 @@ body { background:
     return c.ilanlar.filter(x => x && x.guid && !S.bilinenGuid.has(String(x.guid).toLowerCase()) && !disla.test(x.ilanBaslik || '') &&
       (!x.bitTarih || new Date(String(x.bitTarih).slice(0, 19) + '+03:00').getTime() > t));
   }
+  function otoDuyuruCiz() {
+    const el = $('#oto-duyuru'); const d = S.duyuruOto; if (!el) return;
+    const gun = 14 * 864e5, simdi = Date.now();
+    const list = d && Array.isArray(d.ogeler) ? d.ogeler.filter(x => !x.ilk || simdi - new Date(x.ilk).getTime() < gun) : [];
+    el.hidden = !list.length; if (!list.length) { el.innerHTML = ''; return; }
+    const kilavuz = list.find(x => /tercih kılavuz|KPSS-?\s?2026\/2|yerleştirme kılavuz/i.test(x.baslik));
+    const acik = el.open;
+    el.innerHTML = '<summary>' + (kilavuz ? 'KPSS tercih kılavuzu yayımlandı: tercih robotu verisi henüz eski olabilir' : 'ÖSYM ve MSB\'den ' + list.length + ' yeni duyuru') + '</summary><ul>' +
+      list.map(x => '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.baslik) + '</a><span>' + esc(x.kaynak) + (x.ilk ? ' · ' + esc(gunAyKisa(new Date(x.ilk))) : '') + '</span></li>').join('') + '</ul>' +
+      '<p class="canli-not">Resmî sitelerden günde birkaç kez kendiliğinden alınır' + (d.zaman ? ' (son alım ' + esc(gunAyKisa(new Date(d.zaman))) + ' ' + esc(saat(new Date(d.zaman))) + ')' : '') + '.</p>';
+    el.open = acik;
+  }
   function canliCiz() {
     const el = $('#canli-kutu'); if (!el) return;
     const yeni = canliYeniler();
@@ -4011,7 +4030,7 @@ body { background:
     el.innerHTML = '<summary>Kariyer Kapısı\'nda ' + yeni.length + ' yeni ilan var, KadroVar\'a henüz eklenmedi</summary><ul>' +
       yeni.map(x => '<li><a href="https://kariyerkapisi.gov.tr/IlanDetay?i=' + encodeURIComponent(x.guid) + '" target="_blank" rel="noopener">' + esc(x.ilanBaslik || x.kurumAdi || 'İlan') + '</a>' +
         (x.bitTarih ? '<span>Son başvuru ' + esc(gunAyKisa(new Date(String(x.bitTarih).slice(0, 19) + '+03:00'))) + '</span>' : '') + '</li>').join('') + '</ul>' +
-      '<p class="canli-not">Bu liste Kariyer Kapısı\'ndan saat başı kendiliğinden alınır' + (zaman && !isNaN(zaman) ? ' (son alım ' + esc(saat(zaman)) + ')' : '') + '. İlan incelenip şartlarıyla eklenince ilan listesinde görünür.</p>';
+      '<p class="canli-not">Bu liste Kariyer Kapısı\'ndan ' + (MASAUSTU ? 'saat başı' : 'günde birkaç kez') + ' kendiliğinden alınır' + (zaman && !isNaN(zaman) ? ' (son alım ' + esc(saat(zaman)) + ')' : '') + '. İlan incelenip şartlarıyla eklenince ilan listesinde görünür.</p>';
     el.open = acik;
   }
   // Masaüstü sürümünde her saat başından 2 dakika sonra veriyi yeniden oku (saatlik güncelleyici o sırada dosyaları yazmış olur)

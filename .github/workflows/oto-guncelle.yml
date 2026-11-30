@@ -1,0 +1,36 @@
+name: Günlük otomatik güncelleme
+
+on:
+  schedule:
+    - cron: '20 4,10,16 * * *'   # İstanbul saatiyle 07.20, 13.20, 19.20 (hafta sonu dahil)
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/oto-guncelle.mjs'
+      - '.github/workflows/oto-guncelle.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oto-guncelle
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Resmî kaynaklardan al
+        run: node .github/oto-guncelle.mjs
+      - name: Değiştiyse kaydet
+        run: |
+          git add data/canli.json data/duyurular.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
+          git -c user.name="KadroVar otomatik" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Otomatik güncelleme: Kariyer Kapısı ve ÖSYM/MSB duyuruları"
+          git pull --rebase --autostash || true
+          git push
