@@ -1,6 +1,12 @@
 {
- "zaman": "2026-11-30T06:20:56.437Z",
+ "zaman": "2026-12-01T12:30:08.528Z",
  "ogeler": [
+  {
+   "kaynak": "ÖSYM",
+   "baslik": "2026 Zorunlu Yabancı Dil Hazırlık Sınıflarında Başarısız Olan Öğrencilerin Türkçe Öğretim Yapan Yükseköğretim Programlarına Yerleştirme Sonuçları Açıklandı",
+   "url": "https://www.osym.gov.tr/2026-zorunlu-yabanci-dil-hazirlik-siniflarinda-basarisiz-olan-ogrencilerin-turkce-ogretim-yapan-yuksekogretim-programlarina-yerlestirme-sonuclari-aciklandi",
+   "ilk": "2026-12-01T12:30:08.528Z"
+  },
   {
    "kaynak": "ÖSYM",
    "baslik": "2026 KPSS Ortaöğretim Sınavı: Branş Bazında Sıralamalar",
@@ -11,12 +17,6 @@
    "kaynak": "ÖSYM",
    "baslik": "2026-KPSS Din Hizmetleri Alan Bilgisi (DHBT) Sınavı Cevap Kâğıtları ve Aday Cevapları Erişime Açıldı",
    "url": "https://www.osym.gov.tr/2026-kpss-din-hizmetleri-alan-bilgisi-dhbt-sinavi-cevap-kgitlari-ve-aday-cevaplari-erisime-acildi",
-   "ilk": "2000-01-01T00:00:00Z"
-  },
-  {
-   "kaynak": "ÖSYM",
-   "baslik": "2026-KPSS Din Hizmetleri Alan Bilgisi (DHBT) Sınavı Sonuçları Açıklandı",
-   "url": "https://www.osym.gov.tr/2026-kpss-din-hizmetleri-alan-bilgisi-dhbt-sinavi-sonuclari-aciklandi",
    "ilk": "2000-01-01T00:00:00Z"
   }
  ]
