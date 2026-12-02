@@ -10,7 +10,15 @@ const slug = t => String(t || '').toLocaleLowerCase('tr').replace(/ç/g, 'c').re
 // Abonelerin anonim etiketleri: duzey (ortaogretim/onlisans/lisans/hepsi) ve il (il adı kısaltması ya da 'tum').
 // Etiketi olmayanlar (eski aboneler) ve 'hepsi'/'tum' seçenler her ilanı alır.
 function hedefFiltre(il) {
-  const D = [...new Set(il.ogrenim || [])].map(v => ({ field: 'tag', key: 'duzey', relation: '=', value: v }))
+  // Lisans mezunu önlisans/ortaöğretim ilanlarına, önlisans mezunu ortaöğretim ilanlarına da başvurabildiği için
+  // üst düzeydekilere de bildirim gider. İlan yalnızca kendi düzeyine açıksa veride "sadeceDuzey": true işaretlenir.
+  const SIRA = ['ortaogretim', 'onlisans', 'lisans'];
+  const duzeyler = new Set(il.ogrenim || []);
+  if (!il.sadeceDuzey) {
+    const enAlt = Math.min(...[...duzeyler].map(d => SIRA.indexOf(d)).filter(i => i >= 0));
+    if (isFinite(enAlt)) SIRA.slice(enAlt).forEach(d => duzeyler.add(d));
+  }
+  const D = [...duzeyler].map(v => ({ field: 'tag', key: 'duzey', relation: '=', value: v }))
     .concat([{ field: 'tag', key: 'duzey', relation: '=', value: 'hepsi' }, { field: 'tag', key: 'duzey', relation: 'not_exists' }]);
   const iller = (il.iller || []).filter(x => x && x !== '*');
   const tumTurkiye = !iller.length || (il.iller || []).includes('*') || iller.length > 12;
