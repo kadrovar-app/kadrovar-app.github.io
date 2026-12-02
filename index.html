@@ -1084,6 +1084,25 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
 .benzer-ilan a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid #E5E7EB; text-decoration: none; color: inherit; }
 .benzer-ilan a:hover, .benzer-ilan a:focus-visible { border-color: #818CF8; }
 .benzer-ilan a span { font-size: .92em; } .benzer-ilan a em { font-style: normal; font-size: .82em; color: #6B7280; }
+.hizli-profil { margin: 0 0 14px; padding: 18px; border-radius: 18px; background: linear-gradient(135deg, #4F46E5, #7C3AED 55%, #DB2777); color: #fff; box-shadow: 0 10px 28px rgba(79,70,229,.28); }
+.hizli-profil[hidden] { display: none; }
+.hp-ust { display: flex; gap: 12px; align-items: flex-start; }
+.hp-ikon { font-size: 1.6em; line-height: 1; }
+.hizli-profil h2 { margin: 0 0 4px; font-size: 1.15em; color: #fff; }
+.hizli-profil p { margin: 0; opacity: .95; line-height: 1.45; }
+.hp-duzey { border: 0; margin: 14px 0 10px; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.hp-duzey legend { font-weight: 700; margin-bottom: 6px; padding: 0; }
+.hp-duzey label { cursor: pointer; }
+.hp-duzey input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.hp-duzey span { display: inline-block; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.18); border: 2px solid rgba(255,255,255,.45); font-weight: 700; }
+.hp-duzey input:checked + span { background: #fff; color: #4F46E5; border-color: #fff; }
+.hp-duzey input:focus-visible + span { outline: 3px solid #FDE68A; outline-offset: 2px; }
+.hp-il-et { display: block; font-weight: 700; margin-bottom: 6px; }
+#hp-il { width: 100%; max-width: 360px; padding: 10px 12px; border-radius: 12px; border: 0; font: inherit; color: #1E1B4B; }
+.hp-butonlar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.hp-kaydet { background: #FDE68A; color: #1E1B4B; border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 800; cursor: pointer; font: inherit; font-weight: 800; }
+#hp-detay { color: #fff; font-weight: 600; }
+.hp-sonra { background: transparent; border: 0; color: #fff; opacity: .85; cursor: pointer; font: inherit; text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -1110,7 +1129,18 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
 <main>
   <section class="gorunum" id="v-ilanlar" aria-label="Kamu alım ilanları">
     <section class="duyuru-serit" id="duyuru-serit" hidden aria-label="Son duyurular"></section>
-    <div class="bildirim-serit" id="bildirim-serit" hidden><span class="bs-ikon" aria-hidden="true">🔔</span><span class="bs-metin"><b>Yeni ilanları kaçırma.</b> Uygulama kapalıyken de telefonuna bildirim gelsin.</span><button type="button" class="bs-ac" id="bs-ac">Bildirimleri aç</button><button type="button" class="bs-kapat" id="bs-kapat" aria-label="Şeridi kapat">✕</button></div>
+    <section class="hizli-profil" id="hizli-profil" hidden aria-labelledby="hp-b">
+  <div class="hp-ust"><span class="hp-ikon" aria-hidden="true">✨</span><div><h2 id="hp-b">30 saniyede profilini oluştur</h2><p>İki soruya cevap ver; sana uygun ilanları ayıralım ve yalnızca onlar için bildirim gönderelim. Bilgilerin yalnızca bu telefonda kalır.</p></div></div>
+  <fieldset class="hp-duzey"><legend>Mezuniyetin</legend>
+    <label><input type="radio" name="hp-duzey" value="ortaogretim"><span>Lise</span></label>
+    <label><input type="radio" name="hp-duzey" value="onlisans"><span>Önlisans</span></label>
+    <label><input type="radio" name="hp-duzey" value="lisans"><span>Lisans</span></label>
+  </fieldset>
+  <label class="hp-il-et" for="hp-il">Çalışmak istediğin il</label>
+  <select id="hp-il"></select>
+  <div class="hp-butonlar"><button type="button" class="hp-kaydet" id="hp-kaydet">Profilimi oluştur</button><a href="#profil" id="hp-detay">Ayrıntılı profil (puan, bölüm)</a><button type="button" class="hp-sonra" id="hp-sonra">Sonra</button></div>
+</section>
+<div class="bildirim-serit" id="bildirim-serit" hidden><span class="bs-ikon" aria-hidden="true">🔔</span><span class="bs-metin"><b>Sana uygun yeni ilanları kaçırma.</b> Uygulama kapalıyken de telefonuna yalnızca profiline uyan ilanlar için bildirim gelsin.</span><button type="button" class="bs-ac" id="bs-ac">Bildirimleri aç</button><button type="button" class="bs-kapat" id="bs-kapat" aria-label="Şeridi kapat">✕</button></div>
 <div class="ozet" id="ozet"></div>
     <div class="akis-bar" id="akis-bar"></div>
     <p class="yas-ipucu" id="yas-ipucu" hidden></p>
@@ -2770,6 +2800,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
   // Profil değişince her şeyi yeniden çiz
   function profilDegisti() {
     S.eslesmeOnbellek = null;
+    setTimeout(() => { try { osEtiketGuncelle(); hizliProfilGuncelle(); bildirimSeritGuncelle(); } catch (e) {} }, 0);
     robotProfiliniSec();
     ustProfilCiz();
     if (S.ilanlar.length) { ozetCiz(); akisCiz(); listeCiz(); }
@@ -3740,7 +3771,9 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
         if (r.periodicSync) { const pz = await navigator.permissions.query({ name: 'periodic-background-sync' }).catch(() => null); if (!pz || pz.state === 'granted') await r.periodicSync.register('kr-ilan', { minInterval: 6 * 3600 * 1000 }).catch(() => {}); }
         r.showNotification('KadroVar bildirimleri açık', { body: 'Yeni ilan ve takip ettiğin ilanların duyuruları burada görünecek.', icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'kr-hosgeldin' });
       } catch (e) { new Notification('KadroVar bildirimleri açık'); }
-      if ($('#ar-b-telefon')) araclarCiz('bildirim'); tost('Telefon bildirimi açıldı'); bildirimSeritGuncelle();
+      if ($('#ar-b-telefon')) araclarCiz('bildirim'); bildirimSeritGuncelle(); osEtiketGuncelle();
+      if (!aktifProfil()) { tost('Bildirimler açıldı. Sadece sana uygun ilanlar için profilini oluştur.'); try { localStorage.removeItem('kr-hp-erte'); } catch (e) {} hizliProfilGuncelle(); const hp = $('#hizli-profil'); if (hp && !hp.hidden) hp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      else tost('Telefon bildirimi açıldı. Profiline uyan yeni ilanlar için haber vereceğiz.');
   }
   function atlasCiz() {
     const kap = $('#ar-atlas-liste'); if (!kap) return;
@@ -3962,10 +3995,50 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     return null;
   }
   // İlanlar sayfasında, izni henüz sorulmamış kullanıcılara küçük bir "bildirimleri aç" şeridi
+  // OneSignal'e yalnızca iki anonim etiket gider: öğrenim düzeyi ve (tek il seçildiyse) il. Bildirimler bunlara göre süzülür.
+  function trSlug(t) { return String(t || '').toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  async function osEtiketGuncelle() {
+    if (!osHazir) return; const OS = await osHazir; if (!OS) return;
+    try {
+      if (Notification.permission !== 'granted') return;
+      const ap = aktifProfil();
+      const iller = ap ? (ap.iller || []).filter(x => x && x !== '*') : [];
+      const et = { duzey: ap && ap.duzey ? ap.duzey : 'hepsi', il: iller.length === 1 ? trSlug(iller[0]) : 'tum' };
+      const anahtar = et.duzey + '|' + et.il;
+      let son = ''; try { son = localStorage.getItem('kr-os-etiket') || ''; } catch (e) {}
+      if (son === anahtar) return;
+      await OS.User.addTags(et);
+      try { localStorage.setItem('kr-os-etiket', anahtar); } catch (e) {}
+    } catch (e) {}
+  }
+  // Hızlı profil: profili olmayanlara ilanlar sayfasında 2 soruluk kart
+  function hizliProfilGuncelle() {
+    const el = $('#hizli-profil'); if (!el) return;
+    let erte = 0; try { erte = +localStorage.getItem('kr-hp-erte') || 0; } catch (e) {}
+    const goster = !aktifProfil() && Date.now() > erte;
+    el.hidden = !goster;
+    if (goster && !el.dataset.hazir) {
+      el.dataset.hazir = '1';
+      $('#hp-il').innerHTML = '<option value="">Tüm Türkiye (il fark etmez)</option>' + ILLER.map(x => '<option>' + esc(x[0]) + '</option>').join('');
+    }
+  }
+  function hizliProfilKaydet() {
+    const d = (document.querySelector('input[name="hp-duzey"]:checked') || {}).value;
+    if (!d) { tost('Öğrenim düzeyini seç'); return; }
+    const il = $('#hp-il').value;
+    const p = yeniProfil({ ad: 'Profilim', duzey: d, iller: il ? [il] : [] });
+    S.hesap.profiller.push(p); S.hesap.aktif = p.id; hesapKaydet();
+    try { istatistik('profil', Object.assign({ islem: 'hizli' }, istatProfilOzet(p))); } catch (e) {}
+    profilDegisti(); hizliProfilGuncelle(); bildirimSeritGuncelle(); osEtiketGuncelle();
+    S.filtre.akis = 'uygun'; listeCiz && listeCiz(); if (typeof akisCiz === 'function') akisCiz();
+    const n = S.ilanlar.filter(x => durum(x).kod !== 'bitti' && sanaUygunMu(x)).length;
+    tost('Profilin hazır. Sana uygun ' + n + ' ilan var. Puanını ve bölümünü eklersen eşleşme daha isabetli olur.');
+  }
   function bildirimSeritGuncelle() {
     const el = $('#bildirim-serit'); if (!el) return;
     let kapali = false; try { kapali = !!localStorage.getItem('kr-bildirim-serit-kapat'); } catch (e) {}
-    const goster = ('Notification' in window) && Notification.permission === 'default' && !kapali && !bildirimTercih().telefon;
+    const hp = $('#hizli-profil'); const hpAcik = hp && !hp.hidden;
+    const goster = ('Notification' in window) && Notification.permission === 'default' && !kapali && !bildirimTercih().telefon && !hpAcik;
     el.hidden = !goster;
   }
 
@@ -4306,7 +4379,11 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       const ba = $('#bs-ac'), bk = $('#bs-kapat');
       if (ba) ba.addEventListener('click', () => telefonBildirimAc());
       if (bk) bk.addEventListener('click', () => { try { localStorage.setItem('kr-bildirim-serit-kapat', '1'); } catch (e) {} bildirimSeritGuncelle(); });
-      bildirimSeritGuncelle();
+      const hk = $('#hp-kaydet'), hs = $('#hp-sonra'), hd = $('#hp-detay');
+      if (hk) hk.addEventListener('click', hizliProfilKaydet);
+      if (hs) hs.addEventListener('click', () => { try { localStorage.setItem('kr-hp-erte', String(Date.now() + 3 * 864e5)); } catch (e) {} hizliProfilGuncelle(); bildirimSeritGuncelle(); });
+      if (hd) hd.addEventListener('click', () => { setTimeout(() => { const b = $('#pf-olustur'); if (b) b.click(); }, 80); });
+      setTimeout(() => { hizliProfilGuncelle(); bildirimSeritGuncelle(); osEtiketGuncelle(); }, 600);
     } catch (e) {}
     servisKaydet();
     try { if (history.state == null) history.replaceState({ kr: 0, onceki: null }, ''); } catch (e) { /* desteklenmiyor */ }

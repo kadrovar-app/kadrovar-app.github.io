@@ -6,12 +6,26 @@ const KEY = process.env.ONESIGNAL_API_KEY;
 const SITE = 'https://kadrovar-app.github.io/';
 if (!KEY) { console.log('ONESIGNAL_API_KEY tanımlı değil; bildirim atlanıyor.'); process.exit(0); }
 
-async function gonder(baslik, metin, url) {
+const slug = t => String(t || '').toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Abonelerin anonim etiketleri: duzey (ortaogretim/onlisans/lisans/hepsi) ve il (il adı kısaltması ya da 'tum').
+// Etiketi olmayanlar (eski aboneler) ve 'hepsi'/'tum' seçenler her ilanı alır.
+function hedefFiltre(il) {
+  const D = [...new Set(il.ogrenim || [])].map(v => ({ field: 'tag', key: 'duzey', relation: '=', value: v }))
+    .concat([{ field: 'tag', key: 'duzey', relation: '=', value: 'hepsi' }, { field: 'tag', key: 'duzey', relation: 'not_exists' }]);
+  const iller = (il.iller || []).filter(x => x && x !== '*');
+  const tumTurkiye = !iller.length || (il.iller || []).includes('*') || iller.length > 12;
+  const I = tumTurkiye ? [null] : iller.map(x => ({ field: 'tag', key: 'il', relation: '=', value: slug(x) }))
+    .concat([{ field: 'tag', key: 'il', relation: '=', value: 'tum' }, { field: 'tag', key: 'il', relation: 'not_exists' }]);
+  const f = [];
+  for (const d of D) for (const i of I) { if (f.length) f.push({ operator: 'OR' }); f.push(d); if (i) f.push(i); }
+  return f;
+}
+async function gonder(baslik, metin, url, filtre) {
   const r = await fetch('https://api.onesignal.com/notifications?c=push', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8', Authorization: 'Key ' + KEY },
     body: JSON.stringify({
-      app_id: APP_ID, target_channel: 'push', included_segments: ['Total Subscriptions'],
+      app_id: APP_ID, target_channel: 'push', ...(filtre ? { filters: filtre } : { included_segments: ['Total Subscriptions'] }),
       headings: { en: baslik, tr: baslik }, contents: { en: metin, tr: metin },
       url, chrome_web_icon: SITE + 'icons/icon-192.png', chrome_web_badge: SITE + 'icons/favicon-32.png'
     })
@@ -37,7 +51,7 @@ const tarih = s => { try { return new Date(s).toLocaleDateString('tr-TR', { day:
 if (yeni.length <= 3) {
   for (const i of yeni) {
     const son = i.basvuru && i.basvuru.bitis ? ' · Son başvuru ' + tarih(i.basvuru.bitis) : '';
-    await gonder('Yeni ilan: ' + (i.kurumKisa || i.kurum), (i.kadroSayisi ? i.kadroSayisi + ' kişi · ' : '') + i.baslik + son, SITE + '#ilan-' + i.id);
+    await gonder('Yeni ilan: ' + (i.kurumKisa || i.kurum), (i.kadroSayisi ? i.kadroSayisi + ' kişi · ' : '') + i.baslik + son, SITE + '#ilan-' + i.id, hedefFiltre(i));
   }
 } else {
   await gonder(yeni.length + ' yeni kamu ilanı', yeni.slice(0, 4).map(i => i.kurumKisa || i.kurum).join(', ') + (yeni.length > 4 ? ' ve diğerleri' : ''), SITE);
