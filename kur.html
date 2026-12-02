@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KadroVar'ı telefona ekle</title>
+<meta name="description" content="KadroVar'ı iPhone ya da Android telefonunun ana ekranına uygulama gibi ekle, yeni kamu ilanlarından bildirimle haberdar ol.">
+<meta property="og:title" content="KadroVar'ı telefonuna ekle">
+<meta property="og:description" content="Kamu ilanları ve KPSS tercih robotu. iPhone ve Android için 1 dakikalık kurulum.">
+<meta property="og:image" content="https://kadrovar-app.github.io/icons/icon-512.png">
+<meta name="theme-color" content="#4F46E5">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  :root { --mor: #4F46E5; --mor-acik: #EEF2FF; --metin: #1E1B4B; --gri: #5B6178; --kenar: #DDE3F5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--metin); background: linear-gradient(180deg, #EEF2FF 0%, #FFFFFF 340px); line-height: 1.5; }
+  main { max-width: 560px; margin: 0 auto; padding: 24px 18px 48px; }
+  .bas { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .bas img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 18px rgba(79,70,229,.25); }
+  h1 { font-size: 1.55rem; line-height: 1.2; margin: 0; }
+  .alt { color: var(--gri); margin: 6px 0 18px; }
+  .uyari { display: none; padding: 14px 16px; border-radius: 14px; background: #FFF7ED; border: 1px solid #FDBA74; margin-bottom: 16px; }
+  .uyari b { display: block; margin-bottom: 4px; }
+  .sekmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #fff; border: 1px solid var(--kenar); border-radius: 999px; padding: 4px; margin-bottom: 16px; }
+  .sekmeler button { border: 0; background: transparent; border-radius: 999px; padding: 10px; font: inherit; font-weight: 700; color: var(--gri); cursor: pointer; }
+  .sekmeler button[aria-selected="true"] { background: var(--mor); color: #fff; }
+  .panel[hidden] { display: none; }
+  ol.adimlar { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: a; }
+  ol.adimlar > li { counter-increment: a; position: relative; background: #fff; border: 1px solid var(--kenar); border-radius: 16px; padding: 14px 16px 14px 58px; }
+  ol.adimlar > li::before { content: counter(a); position: absolute; left: 14px; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--mor); color: #fff; font-weight: 800; display: grid; place-items: center; }
+  ol.adimlar b { display: block; }
+  .ikon { display: inline-flex; vertical-align: -5px; width: 22px; height: 22px; color: var(--mor); }
+  .not { font-size: .9rem; color: var(--gri); margin-top: 4px; }
+  .ana-btn { display: block; text-align: center; margin: 20px 0 10px; padding: 15px; border-radius: 14px; background: var(--mor); color: #fff; font-weight: 800; text-decoration: none; font-size: 1.05rem; }
+  .ikinci { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .ikinci button, .ikinci a { border: 1px solid var(--kenar); background: #fff; color: var(--metin); border-radius: 999px; padding: 9px 14px; font: inherit; font-size: .92rem; cursor: pointer; text-decoration: none; }
+  .sss { margin-top: 28px; }
+  .sss h2 { font-size: 1.1rem; }
+  details { background: #fff; border: 1px solid var(--kenar); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+  summary { font-weight: 700; cursor: pointer; }
+  :focus-visible { outline: 3px solid #818CF8; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="bas">
+    <img src="icons/icon-192.png" alt="" width="64" height="64">
+    <div><h1>KadroVar'ı telefonuna ekle</h1></div>
+  </div>
+  <p class="alt">Kamu ilanları, KPSS tercih robotu ve son başvuru hatırlatmaları. Mağazadan indirmen gerekmez; 1 dakikada ana ekranına uygulama gibi eklenir ve kendiliğinden güncellenir.</p>
+
+  <div class="uyari" id="uyari-ici">
+    <b>Bu sayfa bir uygulamanın içinde açıldı.</b>
+    WhatsApp, Instagram ya da Telegram içinden ana ekrana ekleme yapılamıyor. Sağ üstteki <b>⋯</b> (ya da sağ alttaki pusula) simgesine dokunup <b id="tarayici-adi">“Tarayıcıda aç”</b>ı seç, sonra aşağıdaki adımları izle.
+  </div>
+
+  <div class="sekmeler" role="tablist" aria-label="Telefon türü">
+    <button type="button" role="tab" id="t-ios" aria-controls="p-ios" aria-selected="true">iPhone</button>
+    <button type="button" role="tab" id="t-and" aria-controls="p-and" aria-selected="false">Android</button>
+  </div>
+
+  <section class="panel" id="p-ios" role="tabpanel" aria-labelledby="t-ios">
+    <ol class="adimlar">
+      <li><b>Safari ile aç</b>Bağlantıyı <b>Safari</b>'de aç. (Chrome'da da aynı adımlar çalışır; WhatsApp içinden olmaz.)</li>
+      <li><b>Paylaş'a dokun</b>Ekranın altındaki <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span> <b>Paylaş</b> simgesine dokun (yukarı ok çıkan kare).<div class="not">Alt çubuk görünmüyorsa sayfayı biraz aşağı kaydır ya da ekranın altına bir kez dokun. iPad'de simge sağ üsttedir.</div></li>
+      <li><b>“Ana Ekrana Ekle”yi seç</b>Açılan menüyü yukarı kaydır, <b>Ana Ekrana Ekle</b>'ye dokun.<div class="not">Listede yoksa en alttaki <b>Eylemleri Düzenle</b>'den ekleyebilirsin.</div></li>
+      <li><b>“Ekle”ye dokun</b>Sağ üstteki <b>Ekle</b>'ye dokun. KadroVar simgesi ana ekranında.</li>
+      <li><b>Bildirimleri aç</b>Ana ekrandaki <b>KadroVar simgesinden</b> aç ve üstteki <b>Bildirimleri aç</b>'a dokun. iPhone'da bildirim yalnızca ana ekrana eklenen uygulamada çalışır (iOS 16.4 ve üstü).</li>
+    </ol>
+  </section>
+
+  <section class="panel" id="p-and" role="tabpanel" aria-labelledby="t-and" hidden>
+    <ol class="adimlar">
+      <li><b>Chrome ile aç</b>Bağlantıyı <b>Chrome</b>'da (ya da Samsung İnternet'te) aç.</li>
+      <li><b>Yükle'ye dokun</b>Aşağıdaki <b>KadroVar'ı aç ve yükle</b> düğmesine dokun; çıkan pencerede <b>Yükle</b>'yi seç.<div class="not">Pencere çıkmazsa sağ üstteki <b>⋮</b> menüsünden <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seç. Samsung İnternet'te alttaki <b>≡</b> menüsünde <b>Sayfayı ekle → Ana ekran</b>.</div></li>
+      <li><b>Onayla</b><b>Yükle / Ekle</b>'ye dokun. KadroVar simgesi ana ekranında ve uygulama listende.</li>
+      <li><b>Bildirimleri aç</b>KadroVar'ı aç, üstteki <b>Bildirimleri aç</b>'a dokun ve izin ver. Yeni ilan çıktığında telefonuna bildirim gelir.</li>
+    </ol>
+  </section>
+
+  <a class="ana-btn" href="./?kur=1" id="ac-btn">KadroVar'ı aç ve yükle</a>
+  <div class="ikinci">
+    <button type="button" id="paylas-btn">Bu rehberi arkadaşına gönder</button>
+    <a href="./">Yüklemeden kullan</a>
+  </div>
+
+  <section class="sss" aria-labelledby="sss-b">
+    <h2 id="sss-b">Sık sorulanlar</h2>
+    <details><summary>Ücretli mi, mağazada var mı?</summary>Ücretsiz. Mağaza uygulaması değil; web uygulaması olarak ana ekrana eklenir, telefonunda çok az yer kaplar ve güncellemeler kendiliğinden gelir.</details>
+    <details><summary>Bilgilerim nerede saklanıyor?</summary>Profilin (puanın, bölümün, tercihlerin) yalnızca kendi telefonunda saklanır. Uygulamayı geliştirmek için çerezsiz ve anonim kullanım sayıları tutulur; adın veya iletişim bilgin alınmaz.</details>
+    <details><summary>Bildirim gelmiyor</summary>Telefon ayarlarında KadroVar'ın (Android'de Chrome'un) bildirimlerine izin verildiğini, Rahatsız Etmeyin / Odak modunun kapalı olduğunu kontrol et. iPhone'da uygulamayı mutlaka ana ekrandaki simgeden açıp bildirimi oradan aç.</details>
+    <details><summary>Kaldırmak istersem?</summary>Ana ekrandaki simgeye basılı tut ve <b>Kaldır / Sil</b>'i seç.</details>
+  </section>
+</main>
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /android/i.test(ua);
+  var uygulamaIci = /FBAN|FBAV|Instagram|WhatsApp|Line\/|Telegram|TikTok|Snapchat|GSA\//i.test(ua);
+  function sec(hangi) {
+    var i = hangi === 'ios';
+    document.getElementById('t-ios').setAttribute('aria-selected', String(i));
+    document.getElementById('t-and').setAttribute('aria-selected', String(!i));
+    document.getElementById('p-ios').hidden = !i;
+    document.getElementById('p-and').hidden = i;
+    document.getElementById('ac-btn').textContent = i ? "KadroVar'ı aç" : "KadroVar'ı aç ve yükle";
+  }
+  document.getElementById('t-ios').addEventListener('click', function () { sec('ios'); });
+  document.getElementById('t-and').addEventListener('click', function () { sec('and'); });
+  sec(android && !ios ? 'and' : 'ios');
+  if (uygulamaIci) {
+    document.getElementById('uyari-ici').style.display = 'block';
+    if (ios) document.getElementById('tarayici-adi').textContent = '“Safari’de aç”';
+    if (android) document.getElementById('tarayici-adi').textContent = '“Tarayıcıda aç” / “Chrome’da aç”';
+  }
+  var url = 'https://kadrovar-app.github.io/kur.html';
+  document.getElementById('paylas-btn').addEventListener('click', function () {
+    var metin = "KadroVar: kamu ilanları ve KPSS tercih robotu. Telefonuna eklemek için:";
+    if (navigator.share) { navigator.share({ title: "KadroVar'ı telefona ekle", text: metin, url: url }).catch(function () {}); }
+    else { window.open('https://wa.me/?text=' + encodeURIComponent(metin + ' ' + url), '_blank', 'noopener'); }
+  });
+})();
+</script>
+</body>
+</html>

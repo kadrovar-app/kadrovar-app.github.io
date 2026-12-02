@@ -1078,6 +1078,12 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
 .bildirim-serit .bs-metin { flex: 1 1 220px; line-height: 1.4; }
 .bildirim-serit .bs-ac { background: #4F46E5; color: #fff; border: 0; border-radius: 999px; padding: 8px 16px; font-weight: 700; cursor: pointer; }
 .bildirim-serit .bs-kapat { background: transparent; border: 0; font-size: 1em; color: #4B5563; cursor: pointer; padding: 6px; }
+.benzer-ilan { margin: 18px 0; padding: 16px 18px; border-radius: 16px; background: #F8FAFF; border: 1px solid #DDE3F5; }
+.benzer-ilan h3 { margin: 0 0 6px; font-size: 1.05em; }
+.benzer-ilan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.benzer-ilan a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid #E5E7EB; text-decoration: none; color: inherit; }
+.benzer-ilan a:hover, .benzer-ilan a:focus-visible { border-color: #818CF8; }
+.benzer-ilan a span { font-size: .92em; } .benzer-ilan a em { font-style: normal; font-size: .82em; color: #6B7280; }
 </style>
 </head>
 <body>
@@ -1818,6 +1824,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       resmiIlanHtml(il) +
       duyuruHtml(il) +
       isDetayHtml(il) +
+      benzerIlanHtml(il) +
       '<div class="poster-alan"><div class="poster-kap"><canvas id="poster" class="' + (S.posterBicim === 'hikaye' ? 'hikaye' : '') + '" width="1080" height="' + (S.posterBicim === 'hikaye' ? 1920 : 1350) + '" role="img" aria-label="' + esc(il.kurum + ' ' + il.baslik + ' paylaşım görseli') + '"></canvas>' +
       '<div class="bicim-sec" role="group" aria-label="Görsel boyutu"><button type="button" data-bicim="gonderi" aria-pressed="' + (S.posterBicim !== 'hikaye') + '">Gönderi 4:5</button><button type="button" data-bicim="hikaye" aria-pressed="' + (S.posterBicim === 'hikaye') + '">Hikâye 9:16</button></div></div>' +
       '<div class="paylas"><button type="button" class="btn takip-btn" id="d-takip" aria-pressed="false"></button>' +
@@ -3605,6 +3612,16 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     d.ucret = u ? u : 'İlanda başvuru ücreti belirtilmemiş; Kariyer Kapısı, e-Devlet ve İŞKUR başvuruları ücretsizdir.';
     return Object.assign(d, il.isDetay || {});
   }
+  // Benzer ilanlar: aynı öğrenim düzeyine açık, başvurusu kapanmamış; aynı kurum türü / bölüm / il öne çıkar
+  function benzerIlanHtml(il) {
+    const ogr = new Set(il.ogrenim || []); const iller = new Set(il.iller || []); const tag = new Set(il.bolumTags || []);
+    const aday = S.ilanlar.filter(x => x.id !== il.id && (x.ogrenim || []).some(o => ogr.has(o)) && durum(x).kod !== 'bitti')
+      .map(x => ({ x, p: (x.kurumTuru === il.kurumTuru ? 2 : 0) + ((x.bolumTags || []).some(t => tag.has(t)) ? 3 : 0) + ((x.iller || []).some(i => iller.has(i)) ? 1 : 0) + (x.tur === il.tur ? 1 : 0) }))
+      .filter(o => o.p > 0).sort((a, b) => b.p - a.p).slice(0, 4);
+    if (!aday.length) return '';
+    return '<section class="benzer-ilan" aria-labelledby="bi-b"><h3 id="bi-b">Benzer ilanlar</h3><ul>' +
+      aday.map(o => { const d = durum(o.x); return '<li><a href="#ilan-' + esc(o.x.id) + '"><b>' + esc(o.x.kurumKisa || o.x.kurum) + '</b><span>' + (o.x.kadroSayisi != null ? sayi(o.x.kadroSayisi) + ' · ' : '') + esc(o.x.baslik) + '</span><em>' + esc(d.metin) + '</em></a></li>'; }).join('') + '</ul></section>';
+  }
   function isDetayHtml(il) {
     const d = isDetayi(il);
     const kutu = (renk, ikon, baslik, ic) => '<div class="isd-kutu" data-r="' + renk + '"><h4>' + svgIkon(ikon, 18) + baslik + '</h4>' + ic + '</div>';
@@ -4063,6 +4080,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     kb.title = (cevrimdisi ? 'Çevrimdışısın; son kaydedilen ilanlar gösteriliyor. ' : '') + 'Son kontrol ' + (son ? gunAyKisa(son) + ' ' + saat(son) : '–') + '. Yenilemek için dokun.';
     $('#alt-bilgi').innerHTML = '<p>KadroVar resmî bir kurum sitesi değildir. İlanlar resmî kaynaklardan derlenir: ' + (m.kaynaklar || []).map(k => '<a href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(k.ad) + '</a>').join(', ') + '. Her ilanda resmî ilan metninin bağlantısı var.</p>' +
       '<p>Yeni ilanlar ' + esc(m.kontrolSikligi || 'düzenli aralıklarla') + ' kontrol edilip eklenir. Tarih ve şartlarda her zaman resmi ilan metni esastır.</p>' +
+      '<p><a href="https://kadrovar-app.github.io/kur.html" target="_blank" rel="noopener">Telefona ekleme rehberi (iPhone / Android)</a> — arkadaşına bu bağlantıyı gönderebilirsin.</p>' +
       '<p>Gizlilik: Profilin yalnızca bu cihazda saklanır. Uygulamayı geliştirmek için çerezsiz ve anonim kullanım istatistiği tutulur; adın, iletişim bilgin, tam doğum tarihin ve tam puanın gönderilmez, yalnızca yaş ve puan aralığı gibi kimseyi tanımlamayan özetler sayılır.</p>';
   }
 
@@ -4283,6 +4301,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
   }
   async function baslat() {
     olaylariBagla();
+    try { if (/[?&]kur=1/.test(location.search)) setTimeout(() => { const b = $('#yukle-btn'); if (b && !b.hidden) b.click(); else if (typeof kurulumAc === 'function' && !UYGULAMA) kurulumAc(); }, 1200); } catch (e) {}
     try {
       const ba = $('#bs-ac'), bk = $('#bs-kapat');
       if (ba) ba.addEventListener('click', () => telefonBildirimAc());
