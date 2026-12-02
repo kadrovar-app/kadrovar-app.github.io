@@ -1,0 +1,27 @@
+name: Yeni ilan bildirimi
+on:
+  push:
+    branches: [main]
+    paths: ['data/ilanlar.json']
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Test bildirimi gönder (evet/hayır)'
+        default: 'evet'
+permissions:
+  contents: read
+jobs:
+  bildir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Yeni ilanları bul ve bildir
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          TEST: ${{ github.event.inputs.test }}
+        run: node .github/bildirim.mjs

@@ -1072,7 +1072,13 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
 .duyuru-serit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .duyuru-serit li { display: flex; gap: 8px; align-items: baseline; font-size: 14px; }
 .duyuru-serit .ds-metin a { color: var(--ink); font-weight: 650; }
-.duyuru-serit small { color: var(--ink-2); }</style>
+.duyuru-serit small { color: var(--ink-2); }.bildirim-serit { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; background: linear-gradient(90deg, #EEF2FF, #FDF2F8); border: 1px solid #C7D2FE; color: #1E1B4B; }
+.bildirim-serit[hidden] { display: none; }
+.bildirim-serit .bs-ikon { font-size: 1.2em; }
+.bildirim-serit .bs-metin { flex: 1 1 220px; line-height: 1.4; }
+.bildirim-serit .bs-ac { background: #4F46E5; color: #fff; border: 0; border-radius: 999px; padding: 8px 16px; font-weight: 700; cursor: pointer; }
+.bildirim-serit .bs-kapat { background: transparent; border: 0; font-size: 1em; color: #4B5563; cursor: pointer; padding: 6px; }
+</style>
 </head>
 <body>
 <header class="ustbar">
@@ -1098,7 +1104,8 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
 <main>
   <section class="gorunum" id="v-ilanlar" aria-label="Kamu alım ilanları">
     <section class="duyuru-serit" id="duyuru-serit" hidden aria-label="Son duyurular"></section>
-    <div class="ozet" id="ozet"></div>
+    <div class="bildirim-serit" id="bildirim-serit" hidden><span class="bs-ikon" aria-hidden="true">🔔</span><span class="bs-metin"><b>Yeni ilanları kaçırma.</b> Uygulama kapalıyken de telefonuna bildirim gelsin.</span><button type="button" class="bs-ac" id="bs-ac">Bildirimleri aç</button><button type="button" class="bs-kapat" id="bs-kapat" aria-label="Şeridi kapat">✕</button></div>
+<div class="ozet" id="ozet"></div>
     <div class="akis-bar" id="akis-bar"></div>
     <p class="yas-ipucu" id="yas-ipucu" hidden></p>
     <details class="canli-kutu" id="canli-kutu" hidden></details>
@@ -3699,18 +3706,24 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     const tb = $('#ar-b-telefon');
     if (tb) tb.addEventListener('click', async () => {
       const bt = bildirimTercih();
-      if (bt.telefon) { bt.telefon = false; depoYaz('kr-bildirim-v1', bt); swDurumYaz(); araclarCiz('bildirim'); tost('Telefon bildirimi kapatıldı'); return; }
-      let izin = Notification.permission;
-      if (izin !== 'granted') { try { izin = await Notification.requestPermission(); } catch (e) { izin = 'denied'; } }
-      if (izin !== 'granted') { tost('Bildirim izni verilmedi'); araclarCiz('bildirim'); return; }
+      if (bt.telefon) { bt.telefon = false; depoYaz('kr-bildirim-v1', bt); swDurumYaz(); osAbonelik(false); araclarCiz('bildirim'); tost('Telefon bildirimi kapatıldı'); return; }
+      await telefonBildirimAc();
+    });
+  }
+  async function telefonBildirimAc() {
+      const bt = bildirimTercih();
+      let izin = ('Notification' in window) ? Notification.permission : 'denied';
+      if (izin !== 'granted') {
+        try { izin = (await osAbonelik(true)) || await Notification.requestPermission(); } catch (e) { izin = 'denied'; }
+      } else { osAbonelik(true); }
+      if (izin !== 'granted') { tost('Bildirim izni verilmedi'); if ($('#ar-b-telefon')) araclarCiz('bildirim'); return; }
       bt.telefon = true; depoYaz('kr-bildirim-v1', bt); swDurumYaz(); istatistik('bildirim-ac');
       try {
         const r = await navigator.serviceWorker.ready;
         if (r.periodicSync) { const pz = await navigator.permissions.query({ name: 'periodic-background-sync' }).catch(() => null); if (!pz || pz.state === 'granted') await r.periodicSync.register('kr-ilan', { minInterval: 6 * 3600 * 1000 }).catch(() => {}); }
         r.showNotification('KadroVar bildirimleri açık', { body: 'Yeni ilan ve takip ettiğin ilanların duyuruları burada görünecek.', icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'kr-hosgeldin' });
       } catch (e) { new Notification('KadroVar bildirimleri açık'); }
-      araclarCiz('bildirim'); tost('Telefon bildirimi açıldı');
-    });
+      if ($('#ar-b-telefon')) araclarCiz('bildirim'); tost('Telefon bildirimi açıldı'); bildirimSeritGuncelle();
   }
   function atlasCiz() {
     const kap = $('#ar-atlas-liste'); if (!kap) return;
@@ -3887,6 +3900,56 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       if (ilanlar.length) r.showNotification(ilanlar.length === 1 ? 'Yeni ilan: ' + ilanlar[0].kurum : ilanlar.length + ' yeni ilan', { body: ilanlar.slice(0, 3).map(il => il.kurum + ' – ' + il.baslik).join('\n'), icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'kr-yeni', data: { url: ilanlar.length === 1 ? '#ilan-' + ilanlar[0].id : '#ilanlar' } });
       yeniD.slice(0, 5).forEach(([il, d]) => r.showNotification((sonucMu(d) ? DUYURU_TUR[duyuruTuru(d)] + ': ' : 'Duyuru: ') + il.kurum, { body: d.baslik, icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'kr-d-' + (il.id || d.url), data: { url: il.id ? '#ilan-' + il.id : '#araclar-duyuru' } }));
     } catch (e) { /* bildirim gösterilemedi */ }
+  }
+
+  /* ---------- Anında telefon bildirimi (OneSignal web push; yalnızca yayındaki uygulamada) ---------- */
+  const OS_APP_ID = '45fa98e4-e855-459f-8f2f-b2826e92be55';
+  let osHazir = null;
+  if (location.hostname === 'kadrovar-app.github.io') {
+    osHazir = new Promise(coz => {
+      try {
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        OneSignalDeferred.push(async function (OneSignal) {
+          try {
+            await OneSignal.init({
+              appId: OS_APP_ID,
+              serviceWorkerPath: 'push/onesignal/OneSignalSDKWorker.js',
+              serviceWorkerParam: { scope: '/push/onesignal/' },
+              notifyButton: { enable: false },
+              welcomeNotification: { disable: true },
+              autoResubscribe: true
+            });
+            coz(OneSignal);
+          } catch (e) { coz(null); }
+        });
+        const sc = document.createElement('script');
+        sc.defer = true; sc.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+        sc.onerror = () => coz(null);
+        document.head.appendChild(sc);
+        setTimeout(() => coz(null), 15000);
+      } catch (e) { coz(null); }
+    });
+  }
+  // true: izin iste + abone et (izin sonucunu döndürür); false: abonelikten çık
+  async function osAbonelik(ac) {
+    if (!osHazir) return null;
+    const OS = await osHazir; if (!OS) return null;
+    try {
+      if (ac) {
+        if (Notification.permission !== 'granted') await OS.Notifications.requestPermission();
+        if (Notification.permission === 'granted') await OS.User.PushSubscription.optIn();
+        return Notification.permission;
+      }
+      await OS.User.PushSubscription.optOut();
+    } catch (e) {}
+    return null;
+  }
+  // İlanlar sayfasında, izni henüz sorulmamış kullanıcılara küçük bir "bildirimleri aç" şeridi
+  function bildirimSeritGuncelle() {
+    const el = $('#bildirim-serit'); if (!el) return;
+    let kapali = false; try { kapali = !!localStorage.getItem('kr-bildirim-serit-kapat'); } catch (e) {}
+    const goster = ('Notification' in window) && Notification.permission === 'default' && !kapali && !bildirimTercih().telefon;
+    el.hidden = !goster;
   }
 
   /* ---------- Ziyaret istatistiği (Umami, çerezsiz; yalnızca yayındaki uygulamada) ---------- */
@@ -4220,6 +4283,12 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
   }
   async function baslat() {
     olaylariBagla();
+    try {
+      const ba = $('#bs-ac'), bk = $('#bs-kapat');
+      if (ba) ba.addEventListener('click', () => telefonBildirimAc());
+      if (bk) bk.addEventListener('click', () => { try { localStorage.setItem('kr-bildirim-serit-kapat', '1'); } catch (e) {} bildirimSeritGuncelle(); });
+      bildirimSeritGuncelle();
+    } catch (e) {}
     servisKaydet();
     try { if (history.state == null) history.replaceState({ kr: 0, onceki: null }, ''); } catch (e) { /* desteklenmiyor */ }
     try { await veriYukle(); }
