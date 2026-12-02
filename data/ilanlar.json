@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sonKontrol": "2026-12-01T21:20:00+03:00",
+    "sonKontrol": "2026-12-02T11:55:00+03:00",
     "sonrakiKontrol": "2026-11-30T16:47:00+03:00",
     "kontrolSikligi": "hafta içi her gün 08.47 ve 16.47",
     "kaynaklar": [
@@ -75,6 +75,247 @@
     ]
   },
   "ilanlar": [
+    {
+      "id": "ytb-alan-uzmani-11",
+      "kurum": "Yurtdışı Türkler ve Akraba Topluluklar Başkanlığı (YTB)",
+      "kurumKisa": "YTB",
+      "kurumTuru": "Cumhurbaşkanlığına bağlı kuruluş",
+      "ikon": "building",
+      "baslik": "Sözleşmeli alan uzmanı",
+      "kadroSayisi": 11,
+      "posterAlt": "alan uzmanı",
+      "tur": "kpsssiz",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": false,
+        "puanTurleri": [],
+        "taban": null,
+        "yil": "-",
+        "aciklama": "KPSS şartı yok; yazılı sınav (Türkçe ve yabancı dilde kompozisyon) ve sözlü sınav."
+      },
+      "yas": {
+        "aciklama": "1 Ocak 1991 ve sonrası doğmuş olmak.",
+        "kurallar": [
+          {
+            "ogrenim": "lisans",
+            "enErken": "1991-01-01",
+            "metin": "1 Ocak 1991 ve sonrası doğumlular"
+          }
+        ]
+      },
+      "bolumTags": [],
+      "bolumAciklama": "Herhangi bir lisans bölümü; pozisyona göre alan deneyimi ve yabancı dil (Tablo-1).",
+      "sartlar": [
+        "İlanda belirtilen yabancı dillerden birinde YDS'den en az (B) ya da denk belge; veya o dilin resmî olduğu ülkede lisans/yüksek lisans/doktora.",
+        "Pozisyona göre ilgili alanda en az 2–3 yıl mesleki deneyim (Tablo-1).",
+        "Halen 4/B sözleşmeli pozisyonda fiilen çalışmıyor olmak; bir yıllık bekleme süresi kuralı geçerli.",
+        "El yazısıyla yazılmış kompozisyon şeklinde özgeçmiş ve deneyim belgeleri istenir."
+      ],
+      "dagilim": [
+        "Alan uzmanı (bölgesel/dil bazlı pozisyonlar): toplam 11 (dağılım ilandaki Tablo-1'de)"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-02T09:00:00+03:00",
+        "bitis": "2026-12-25T18:00:00+03:00",
+        "yontem": "e-Devlet'te YTB Kariyer Kapısı Kamu İşe Alım hizmeti ya da Kariyer Kapısı üzerinden; başka yolla başvuru kabul edilmez.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=69b5a525-b69a-4bc9-ae9e-a92c05fc3e9c"
+      },
+      "secim": "Yazılı sınavda 70 ve üzeri alanlardan kontenjanın 4 katı sözlü sınava çağrılır; duyurular ytb.gov.tr'de.",
+      "takvim": [
+        {
+          "tarih": "2026-12-02T09:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2026-12-25T18:00:00+03:00",
+          "olay": "Son başvuru (18.00)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lisans (her bölüm)"
+        },
+        {
+          "e": "KPSS",
+          "d": "Yok"
+        },
+        {
+          "e": "Dil",
+          "d": "YDS en az B"
+        },
+        {
+          "e": "Yaş",
+          "d": "1991 ve sonrası doğumlu"
+        },
+        {
+          "e": "Son başvuru",
+          "d": "25 Aralık, 18.00"
+        }
+      ],
+      "iller": [
+        "Ankara"
+      ],
+      "yerNot": "Başkanlık merkezi Ankara.",
+      "eklenme": "2026-12-02",
+      "resmi": {
+        "baslik": "Yurtdışı Türkler ve Akraba Topluluklar Başkanlığından: Alan Uzmanı Alım İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-02",
+        "ilanNo": "ILN00003040",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261202-4-16.pdf",
+        "basvuruUrl": "https://www.turkiye.gov.tr/ytvat-kariyer-kapisi-kamu-ise-alim",
+        "ekler": [
+          {
+            "ad": "Kariyer Kapısı ilanı",
+            "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=69b5a525-b69a-4bc9-ae9e-a92c05fc3e9c"
+          }
+        ],
+        "kontrol": "2026-12-02"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261202-4-16.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Resmî Gazete, 2 Aralık 2026",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261202-4-16.pdf"
+        },
+        {
+          "ad": "Kariyer Kapısı ilanı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=69b5a525-b69a-4bc9-ae9e-a92c05fc3e9c"
+        },
+        {
+          "ad": "Başvuru sayfası",
+          "url": "https://www.turkiye.gov.tr/ytvat-kariyer-kapisi-kamu-ise-alim"
+        }
+      ]
+    },
+    {
+      "id": "gib-gelir-uzman-yrd-40",
+      "kurum": "Gelir İdaresi Başkanlığı (GİB)",
+      "kurumKisa": "GİB",
+      "kurumTuru": "Bakanlık bağlı kuruluşu",
+      "ikon": "search",
+      "baslik": "Devlet gelir uzman yardımcılığı giriş sınavı",
+      "kadroSayisi": 40,
+      "posterAlt": "devlet gelir uzman yardımcısı",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/A kadrolu memur (A grubu, merkez teşkilatı)",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P17",
+          "P18",
+          "P22",
+          "P23",
+          "P47",
+          "P48"
+        ],
+        "taban": 70,
+        "yil": "2025 veya 2026 KPSS (A grubu)",
+        "aciklama": "KPSSP17, P18, P22, P23, P47 veya P48'den en az 70. Kadronun 20 katı aday (800 kişi) KPSS puan sırasıyla yazılı sınava çağrılır."
+      },
+      "yas": {
+        "aciklama": "Sınav yılının 1 Ocak'ı itibarıyla 35 yaşını doldurmamış olmak (1 Ocak 1992 ve sonrası doğumlular).",
+        "kurallar": [
+          {
+            "ogrenim": "lisans",
+            "enErken": "1992-01-01",
+            "metin": "1 Ocak 1992 ve sonrası doğumlular"
+          }
+        ]
+      },
+      "bolumTags": [
+        "iibf",
+        "b:hukuk"
+      ],
+      "bolumAciklama": "En az 4 yıllık hukuk, siyasal bilgiler, iktisat, işletme, iktisadi ve idari bilimler fakülteleri ile denkleri.",
+      "sartlar": [
+        "Ön başvuruda ÖSYM hizmet bedeli ödenir; ücreti 13–21 Ocak 2027'de yatırmayanların ön başvurusu işleme alınmaz.",
+        "Ön başvuru ve nihai başvuru aşamasında mezun olmamış adayların başvurusu sistemce engellenir."
+      ],
+      "dagilim": [
+        "Devlet gelir uzman yardımcısı (merkez teşkilatı, Ankara): 40"
+      ],
+      "basvuru": {
+        "baslangic": "2027-01-13T00:00:00+03:00",
+        "bitis": "2027-01-20T23:59:00+03:00",
+        "yontem": "ÖSYM üzerinden: ön başvuru 13–20 Ocak 2027 (ais.osym.gov.tr, ÖSYM mobil ya da başvuru merkezleri); sıralamaya girenler nihai başvuruyu 29 Ocak – 3 Şubat 2027'de yapar (geç başvuru 8 Şubat).",
+        "adres": "ais.osym.gov.tr",
+        "adresUrl": "https://ais.osym.gov.tr"
+      },
+      "secim": "Yazılı sınav 27 Şubat 2027, 13.45'te Ankara ÖSYM e-Sınav Merkezi'nde (elektronik); ardından sözlü sınav.",
+      "takvim": [
+        {
+          "tarih": "2027-01-13T00:00:00+03:00",
+          "olay": "Ön başvuru başlıyor"
+        },
+        {
+          "tarih": "2027-01-20T23:59:00+03:00",
+          "olay": "Ön başvuru bitiyor"
+        },
+        {
+          "tarih": "2027-01-29T00:00:00+03:00",
+          "olay": "Nihai başvuru başlıyor"
+        },
+        {
+          "tarih": "2027-02-03T23:59:00+03:00",
+          "olay": "Nihai başvuru bitiyor"
+        },
+        {
+          "tarih": "2027-02-27T13:45:00+03:00",
+          "olay": "Yazılı sınav (Ankara)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Hukuk, İİBF, siyasal, iktisat, işletme"
+        },
+        {
+          "e": "KPSS",
+          "d": "P17/P18/P22/P23/P47/P48 en az 70"
+        },
+        {
+          "e": "Yaş",
+          "d": "1992 ve sonrası doğumlu"
+        },
+        {
+          "e": "Ön başvuru",
+          "d": "13–20 Ocak 2027"
+        }
+      ],
+      "iller": [
+        "Ankara"
+      ],
+      "eklenme": "2026-12-02",
+      "resmi": {
+        "baslik": "Gelir İdaresi Başkanlığından: Devlet Gelir Uzman Yardımcılığı Giriş Sınavı İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-01",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261201-4-9.pdf",
+        "basvuruUrl": "https://ais.osym.gov.tr",
+        "ekler": [],
+        "kontrol": "2026-12-02"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261201-4-9.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Resmî Gazete, 1 Aralık 2026",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261201-4-9.pdf"
+        },
+        {
+          "ad": "ÖSYM Aday İşlemleri",
+          "url": "https://ais.osym.gov.tr"
+        }
+      ]
+    },
     {
       "id": "tuba-uzman-5",
       "kurum": "Türkiye Bilimler Akademisi (TÜBA)",
