@@ -4250,7 +4250,10 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
 
   function ustBilgi() {
     const m = S.meta;
-    const son = tarih(m.sonKontrol), sonraki = tarih(m.sonrakiKontrol);
+    // Son kontrol: elle yapılan kontrol (meta.sonKontrol), ilan dosyasının sitede son güncellendiği an (Last-Modified)
+    // ve otomatik duyuru taraması (duyurular.json) içinden en yenisi gösterilir; böylece ilan her güncellendiğinde saat de yenilenir.
+    const adaylar = [tarih(m.sonKontrol), tarih(S.ilanDegisme), S.duyuruOto && tarih(S.duyuruOto.zaman)].filter(d => d && !isNaN(d));
+    const son = adaylar.length ? new Date(Math.max(...adaylar)) : null, sonraki = tarih(m.sonrakiKontrol);
     const kb = $('#kontrol-bilgi');
     const cevrimdisi = navigator.onLine === false;
     kb.classList.remove('yukleniyor');
@@ -4277,7 +4280,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     });
   }
   async function veriYukle() {
-    const al = async yol => { const r = await fetch(yol + '?v=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(yol + ' ' + r.status); return r.text(); };
+    const al = async yol => { const r = await fetch(yol + '?v=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(yol + ' ' + r.status); if (yol === 'data/ilanlar.json') S.ilanDegisme = r.headers.get('last-modified'); return r.text(); };
     let ilanMetin, kadroMetin;
     if (MASAUSTU) {
       const [i, k] = await Promise.all([betikVeri('ilanlar', '__KR_ILANLAR'), betikVeri('kadrolar', '__KR_KADROLAR')]);
