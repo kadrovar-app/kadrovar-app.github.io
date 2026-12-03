@@ -2,7 +2,7 @@
    - Uygulama kabuğu (sayfa, simgeler) önbellekten hemen açılır, arkada güncellenir.
    - İlan verisi her zaman önce internetten çekilir; bağlantı yoksa son kaydedilen kopya gösterilir.
    Sayfa kodu değişince SURUM'u güncelle. */
-const SURUM = 'kadrovar-2026-12-02-hizliprofil';
+const SURUM = 'kadrovar-2026-12-03-bolum';
 const KABUK = [
   './',
   './index.html',

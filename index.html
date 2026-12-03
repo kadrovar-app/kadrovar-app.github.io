@@ -1103,6 +1103,10 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
 .hp-kaydet { background: #FDE68A; color: #1E1B4B; border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 800; cursor: pointer; font: inherit; font-weight: 800; }
 #hp-detay { color: #fff; font-weight: 600; }
 .hp-sonra { background: transparent; border: 0; color: #fff; opacity: .85; cursor: pointer; font: inherit; text-decoration: underline; }
+.pf-ekdip .ekdip-satir { display: grid; grid-template-columns: minmax(110px, .7fr) minmax(160px, 2fr) minmax(120px, 1fr) auto; gap: 8px; align-items: center; margin: 8px 0; }
+.pf-ekdip .ekdip-satir select, .pf-ekdip .ekdip-satir input { width: 100%; min-width: 0; }
+.pf-ekdip .ekdip-sil { border: 1px solid var(--rule, #ddd); background: transparent; border-radius: 10px; width: 38px; height: 38px; cursor: pointer; }
+@media (max-width: 640px) { .pf-ekdip .ekdip-satir { grid-template-columns: 1fr auto; } .pf-ekdip .ekdip-bolum, .pf-ekdip .ekdip-puan { grid-column: 1 / -1; } .pf-ekdip .ekdip-duzey { grid-column: 1; } .pf-ekdip .ekdip-sil { grid-column: 2; grid-row: 1; } }
 </style>
 </head>
 <body>
@@ -1490,6 +1494,71 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       ['ml-tarim', 'Meslek lisesi: tarım / veteriner sağlık', ['tarim']], ['diger-lise', 'Listede yok (diğer)', []]
     ]
   };
+
+  // Genişletilmiş bölüm listesi (mevcut kimlikler korunur; eşleşme etiketleri ilanların bolumTags alanıyla aynı sözlükten)
+  const BOLUM_EK = {
+    lisans: [
+      ['bankacilik', 'Bankacılık ve sigortacılık', ['iibf']], ['uluslararasi-ticaret', 'Uluslararası ticaret / Dış ticaret', ['iibf']],
+      ['lojistik', 'Lojistik yönetimi', ['iibf', 'lojistik']], ['insan-kaynaklari', 'İnsan kaynakları yönetimi', ['iibf']],
+      ['finans', 'Finans / Finansal ekonomi', ['iibf']], ['saglik-yonetimi', 'Sağlık yönetimi', ['saglikyonetimi', 'iibf']],
+      ['turizm', 'Turizm işletmeciliği / Turizm rehberliği', ['turizm']], ['aktuerya', 'Aktüerya bilimleri', ['istatistik', 'iibf']],
+      ['kimya-muh', 'Kimya mühendisliği', ['muhendislik']], ['maden-muh', 'Maden mühendisliği', ['muhendislik']],
+      ['jeoloji-muh', 'Jeoloji mühendisliği', ['muhendislik']], ['jeofizik-muh', 'Jeofizik mühendisliği', ['muhendislik']],
+      ['metalurji-muh', 'Metalurji ve malzeme mühendisliği', ['muhendislik']], ['mekatronik-muh', 'Mekatronik mühendisliği', ['muhendislik', 'bilisim']],
+      ['biyomedikal-muh', 'Biyomedikal mühendisliği', ['muhendislik']], ['petrol-muh', 'Petrol ve doğalgaz mühendisliği', ['muhendislik']],
+      ['enerji-muh', 'Enerji sistemleri mühendisliği', ['muhendislik']], ['ucak-muh', 'Uçak / Uzay mühendisliği', ['muhendislik', 'havacilik']],
+      ['gemi-muh', 'Gemi inşaatı ve gemi makineleri mühendisliği', ['muhendislik', 'denizcilik']], ['tekstil-muh', 'Tekstil mühendisliği', ['muhendislik']],
+      ['orman-muh', 'Orman mühendisliği / Orman endüstri mühendisliği', ['muhendislik', 'orman']], ['su-urunleri', 'Su ürünleri mühendisliği', ['muhendislik']],
+      ['bilisim-sistemleri-muh', 'Bilişim sistemleri mühendisliği', ['muhendislik', 'bilisim']], ['yazilim-muh', 'Yazılım mühendisliği', ['muhendislik', 'bilisim']],
+      ['peyzaj', 'Peyzaj mimarlığı', ['peyzaj']], ['ic-mimarlik', 'İç mimarlık', ['icmimarlik']],
+      ['fizik', 'Fizik', ['fen']], ['kimya', 'Kimya', ['fen']], ['biyoloji', 'Biyoloji / Moleküler biyoloji ve genetik', ['fen']],
+      ['cografya', 'Coğrafya', ['sosyal', 'cografya']], ['tarih', 'Tarih', ['sosyal', 'tarih']], ['sosyoloji', 'Sosyoloji', ['sosyal']],
+      ['felsefe', 'Felsefe', ['sosyal']], ['arkeoloji', 'Arkeoloji / Sanat tarihi', ['sosyal', 'arkeoloji']],
+      ['turk-dili', 'Türk dili ve edebiyatı', ['dil', 'turkdili']], ['ingiliz-dili', 'İngiliz dili ve edebiyatı / İngilizce mütercim', ['dil']],
+      ['arap-dili', 'Arap dili ve edebiyatı', ['dil']], ['diger-dil', 'Diğer yabancı dil ve edebiyat bölümleri', ['dil']],
+      ['tip', 'Tıp', ['tip', 'saglik']], ['dis-hekimligi', 'Diş hekimliği', ['dishekimligi', 'saglik']], ['eczacilik', 'Eczacılık', ['eczacilik', 'saglik']],
+      ['odyoloji', 'Odyoloji', ['saglik']], ['ergoterapi', 'Ergoterapi', ['saglik']], ['dil-konusma', 'Dil ve konuşma terapisi', ['saglik']],
+      ['spor', 'Beden eğitimi ve spor / Spor bilimleri / Antrenörlük', ['spor']], ['muzik', 'Müzik / Konservatuvar', ['sanat']],
+      ['grafik', 'Grafik / Resim / Görsel iletişim tasarımı', ['sanat']], ['gazetecilik', 'Gazetecilik / Radyo-TV-sinema', ['iletisim']],
+      ['rpd', 'Rehberlik ve psikolojik danışmanlık', ['ogretmenlik', 'rpd']], ['okul-oncesi', 'Okul öncesi öğretmenliği', ['ogretmenlik']],
+      ['sinif-ogretmen', 'Sınıf öğretmenliği', ['ogretmenlik']], ['ozel-egitim', 'Özel eğitim öğretmenliği', ['ogretmenlik']],
+      ['beto', 'Bilgisayar ve öğretim teknolojileri öğretmenliği', ['ogretmenlik', 'bilisim']], ['denizcilik', 'Denizcilik işletmeleri / Deniz ulaştırma', ['denizcilik']],
+      ['pilotaj', 'Pilotaj / Havacılık yönetimi', ['havacilik']], ['acil-yardim', 'Acil yardım ve afet yönetimi', ['saglik', 'afet']],
+      ['gerontoloji', 'Gerontoloji', ['saglik', 'sosyalhizmet']], ['adli-bilisim', 'Adli bilişim mühendisliği', ['muhendislik', 'bilisim']]
+    ],
+    onlisans: [
+      ['tibbi-lab', 'Tıbbi laboratuvar teknikleri', ['saglik']], ['anestezi', 'Anestezi', ['saglik']], ['ilk-acil', 'İlk ve acil yardım (paramedik)', ['saglik']],
+      ['radyoloji', 'Tıbbi görüntüleme teknikleri (radyoloji)', ['saglik']], ['eczane', 'Eczane hizmetleri', ['saglik']], ['ameliyathane', 'Ameliyathane hizmetleri', ['saglik']],
+      ['diyaliz', 'Diyaliz', ['saglik']], ['agiz-dis', 'Ağız ve diş sağlığı', ['saglik']], ['fizyoterapi-onl', 'Fizyoterapi', ['saglik']],
+      ['yasli-bakim', 'Yaşlı bakımı', ['saglik']], ['evde-hasta', 'Evde hasta bakımı', ['saglik']], ['engelli-bakim', 'Engelli bakımı ve rehabilitasyon', ['saglik']],
+      ['cocuk-gelisimi-onl', 'Çocuk gelişimi', ['cocukgelisimi']], ['sosyal-hizmet-onl', 'Sosyal hizmetler', ['sosyalhizmet']],
+      ['maliye-onl', 'Maliye / Vergi', ['muhasebe']], ['bankacilik-onl', 'Bankacılık ve sigortacılık', ['muhasebe']], ['dis-ticaret', 'Dış ticaret', ['buro']],
+      ['lojistik-onl', 'Lojistik', ['lojistik']], ['insan-kaynaklari-onl', 'İnsan kaynakları yönetimi', ['buro']], ['hukuk-buro', 'Hukuk büro yönetimi ve sekreterliği', ['buro', 'adalet']],
+      ['arsiv', 'Bilgi ve belge yönetimi / Arşivcilik', ['bilgibelge']], ['halkla-iliskiler', 'Halkla ilişkiler ve tanıtım', ['idari']],
+      ['turizm-onl', 'Turizm ve otel işletmeciliği / Turist rehberliği', ['turizm']], ['grafik-onl', 'Grafik tasarımı', ['sanat']], ['radyo-tv', 'Radyo ve televizyon programcılığı', ['iletisim']],
+      ['mekatronik', 'Mekatronik', ['teknik']], ['iklimlendirme', 'İklimlendirme ve soğutma teknolojisi', ['teknik']], ['dogalgaz', 'Doğalgaz ve tesisat teknolojisi', ['teknik']],
+      ['kaynak', 'Kaynak teknolojisi', ['teknik']], ['elektronik-haberlesme', 'Elektronik haberleşme teknolojisi', ['teknik']], ['biyomedikal', 'Biyomedikal cihaz teknolojisi', ['teknik']],
+      ['kimya-tek', 'Kimya teknolojisi / Laborant', ['teknik']], ['rayli', 'Raylı sistemler', ['teknik']], ['cad', 'Bilgisayar destekli tasarım ve animasyon', ['teknik', 'bilgisayar']],
+      ['tapu-kadastro', 'Tapu kadastro', ['teknik']], ['gida-tek', 'Gıda teknolojisi / Gıda kalite kontrolü', ['gida']],
+      ['laborant-vet', 'Laborant ve veteriner sağlık', ['tarim', 'veteriner']], ['tarim-onl', 'Tarım / Seracılık / Bitki koruma', ['tarim']], ['ormancilik', 'Ormancılık ve orman ürünleri', ['tarim', 'orman']],
+      ['peyzaj-onl', 'Peyzaj ve süs bitkileri', ['peyzaj']], ['sivil-havacilik', 'Sivil havacılık / Uçak teknolojisi', ['havacilik', 'teknik']], ['denizcilik-onl', 'Deniz ve liman işletmeciliği', ['denizcilik']],
+      ['spor-onl', 'Spor yönetimi / Antrenörlük', ['spor']], ['afet', 'Acil durum ve afet yönetimi', ['idari', 'afet']], ['web', 'İnternet ve ağ teknolojileri / Web tasarımı', ['bilgisayar']]
+    ],
+    ortaogretim: [
+      ['imam-hatip', 'İmam hatip lisesi', []], ['ml-kimya', 'Meslek lisesi: kimya / laboratuvar', ['mesleki-teknik']], ['ml-metal', 'Meslek lisesi: metal / kaynak', ['mesleki-teknik']],
+      ['ml-mobilya', 'Meslek lisesi: mobilya ve iç mekân', ['mesleki-teknik']], ['ml-raylı', 'Meslek lisesi: raylı sistemler', ['mesleki-teknik']], ['ml-harita', 'Meslek lisesi: harita-tapu-kadastro', ['mesleki-teknik']],
+      ['ml-ucak', 'Meslek lisesi: uçak bakım', ['mesleki-teknik', 'havacilik']], ['ml-denizcilik', 'Meslek lisesi: denizcilik', ['denizcilik']], ['ml-tekstil', 'Meslek lisesi: tekstil / giyim', ['mesleki-teknik']],
+      ['ml-matbaa', 'Meslek lisesi: matbaa / grafik', ['mesleki-teknik']], ['ml-cocuk', 'Meslek lisesi: çocuk gelişimi ve eğitimi', ['cocukgelisimi']], ['ml-guzellik', 'Meslek lisesi: güzellik ve saç bakımı', []],
+      ['ml-pazarlama', 'Meslek lisesi: pazarlama ve perakende', ['buro']], ['ml-turizm', 'Meslek lisesi: konaklama ve seyahat', ['turizm']], ['ml-gida', 'Meslek lisesi: gıda teknolojisi', ['gida']],
+      ['ml-ormancilik', 'Meslek lisesi: ormancılık', ['tarim']], ['ml-adalet', 'Meslek lisesi: adalet', ['buro']], ['ml-hasta-bakim', 'Sağlık meslek lisesi: hasta ve yaşlı bakımı', ['mesleki-saglik']]
+    ]
+  };
+  Object.keys(BOLUM_EK).forEach(d => {
+    const var_ = new Set(BOLUMLER[d].map(b => b[0]));
+    const tum = BOLUMLER[d].concat(BOLUM_EK[d].filter(b => !var_.has(b[0])));
+    const diger = tum.filter(b => /^diger-(lisans|onlisans|lise)$/.test(b[0]));
+    BOLUMLER[d] = tum.filter(b => !diger.includes(b)).sort((a, b) => a[1].localeCompare(b[1], 'tr')).concat(diger);
+  });
   const ESNEKLIK = { her: { pay: 0, ad: 'her yere gidebilirim' }, bolge: { pay: 1, ad: 'bölgemde' }, buyuk: { pay: 3, ad: 'sadece büyükşehir' } };
   const SANS = [
     { ad: 'Çok düşük', aciklama: 'Başarı sıran, bu unvana geçmişte en son yerleşen adayın sırasının epey gerisinde.' },
@@ -2695,7 +2764,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       ad: '', okul: '', mezuniyet: '', il: '', iller: [], cinsiyet: '', turler: TUM_TURLER.slice(),
       duzey: 'lisans', puan: '', siralama: '', puanlar: {}, dogum: '', bolum: '', belgeler: [], yds: '', ydsDil: 'İngilizce',
-      esneklik: 'her', risk: 'dengeli', temkin: true, ilgi: {}, favoriler: {}, kontrol: {}, olusturma: Date.now()
+      esneklik: 'her', risk: 'dengeli', temkin: true, ilgi: {}, favoriler: {}, kontrol: {}, ekDiplomalar: [], olusturma: Date.now()
     }, taban || {});
   }
   function hesapDuzelt(h) {
@@ -2956,6 +3025,14 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     if (!S.eslesmeOnbellek) S.eslesmeOnbellek = new Map();
     if (S.eslesmeOnbellek.has(il.id)) return S.eslesmeOnbellek.get(il.id);
     let e = ilanEslestir(il, ap, etkinPuan(ap));
+    const SEV = { degil: 0, kontrol: 1, uygun: 2 };
+    (ap.ekDiplomalar || []).forEach(dp => {
+      if (!dp || !dp.duzey || !dp.bolum) return;
+      const p2 = Object.assign({}, ap, { duzey: dp.duzey, bolum: dp.bolum });
+      const p2a = p2.puanlar && p2.puanlar[PUAN_TURU[dp.duzey]]; p2.puan = (p2a && p2a.puan) || ''; p2.siralama = (p2a && p2a.sira) || '';
+      const e2 = ilanEslestir(il, p2, etkinPuan(p2));
+      if (e2 && (!e || (SEV[e2.seviye] || 0) > (SEV[e.seviye] || 0))) e = Object.assign({}, e2, { neden: (e2.neden || []).concat(['Ek diploman (' + (bolumAdi(p2) || dp.bolum) + ') ile']) });
+    });
     if (e) {
       e = Object.assign({}, e, { neden: e.neden.slice() });
       if (il.cinsiyet && ap.cinsiyet && il.cinsiyet !== ap.cinsiyet) e = { seviye: 'degil', neden: ['Kadro yalnızca ' + (il.cinsiyet === 'erkek' ? 'erkek' : 'kadın') + ' adaylara açık'], d: e.d };
@@ -3014,6 +3091,15 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
   }
 
   /* ---------- Başvuru hazırlık listesi ---------- */
+  function ekDipSatir(d, i, p) {
+    const duzey = d.duzey || 'onlisans'; const tur = PUAN_TURU[duzey];
+    const pu = (p && p.puanlar && p.puanlar[tur]) || {};
+    return '<div class="ekdip-satir" data-i="' + i + '">' +
+      '<select class="ekdip-duzey" aria-label="Diploma ' + (i + 2) + ' öğrenim düzeyi">' + [['lisans', 'Lisans'], ['onlisans', 'Önlisans'], ['ortaogretim', 'Ortaöğretim']].map(o => '<option value="' + o[0] + '"' + (o[0] === duzey ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>' +
+      '<select class="ekdip-bolum" aria-label="Diploma ' + (i + 2) + ' bölümü">' + (BOLUMLER[duzey] || []).map(b => '<option value="' + b[0] + '"' + (b[0] === d.bolum ? ' selected' : '') + '>' + esc(b[1]) + '</option>').join('') + '</select>' +
+      '<input class="ekdip-puan" inputmode="decimal" placeholder="' + tur + ' puanın (isteğe bağlı)" value="' + esc(pu.puan || '') + '" aria-label="Diploma ' + (i + 2) + ' için ' + tur + ' puanı">' +
+      '<button type="button" class="ekdip-sil" aria-label="Bu diplomayı kaldır">✕</button></div>';
+  }
   function kontrolMaddeleri(il) {
     const b = il.basvuru || {}, kp = il.kpss || {};
     const metin = [b.yontem, (il.sartlar || []).join(' '), kp.aciklama, il.secim, il.bolumAciklama, il.not].join(' ').toLocaleLowerCase('tr');
@@ -3293,7 +3379,8 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       '<p class="pf-saklama">' + esc('Bilgilerin ' + (S.bulut && S.bulut.yazabilir ? 'Claude hesabına' : 'yalnızca bu cihaza') + ' kaydedilir.') + '</p></div>' +
       bolum('mavi', 'graduation', 'Öğrenim ve bölüm', 'Kadrolar öğrenim düzeyine ve mezun olunan bölüme göre ayrılır',
         '<div class="alan"><span class="etk">Öğrenim düzeyin *</span><div class="kabarcik-grup">' + radyo('pf-duzey', 'lisans', 'Lisans', p.duzey === 'lisans') + radyo('pf-duzey', 'onlisans', 'Önlisans', p.duzey === 'onlisans') + radyo('pf-duzey', 'ortaogretim', 'Ortaöğretim (lise)', p.duzey === 'ortaogretim') + '</div></div>' +
-        '<div class="alan"><label for="pf-bolum">Mezun olduğun bölüm veya program *</label><select id="pf-bolum">' + bolumler.map(b => '<option value="' + b[0] + '"' + (b[0] === p.bolum ? ' selected' : '') + '>' + esc(b[1]) + '</option>').join('') + '</select><p class="yardim">Kılavuzdaki öğrenim nitelik kodları bölüm adına göre eşleşir.</p></div>') +
+        '<div class="alan"><label for="pf-bolum">Mezun olduğun bölüm veya program *</label><select id="pf-bolum">' + bolumler.map(b => '<option value="' + b[0] + '"' + (b[0] === p.bolum ? ' selected' : '') + '>' + esc(b[1]) + '</option>').join('') + '</select><p class="yardim">Kılavuzdaki öğrenim nitelik kodları bölüm adına göre eşleşir.</p></div>' +
+        '<div class="alan pf-ekdip"><span class="etk">Başka diplomaların <span class="istege">isteğe bağlı</span></span><p class="yardim">İkinci üniversite, önlisans ya da açıköğretim diploman varsa ekle; ilanlarda hangisi uyuyorsa ona göre eşleştiririz.</p><div id="pf-ekdip-liste">' + (p.ekDiplomalar || []).map((d, i) => ekDipSatir(d, i, p)).join('') + '</div><button type="button" class="btn ikincil" id="pf-ekdip-ekle"' + ((p.ekDiplomalar || []).length >= 3 ? ' hidden' : '') + '>+ Başka bir diplomam var</button></div>') +
       bolum('mor', 'chart', 'KPSS puanın', 'Merkezi yerleştirmede sıralama bu puanla yapılır',
         '<div id="pf-puanlar" class="puan-kap">' + puanAlanlariHtml(p, 'pf') + '</div>' +
         '<div class="alan pf-brans"><label for="pf-brans">Branş bazında sıralaman <span class="istege">isteğe bağlı</span></label><input id="pf-brans" inputmode="numeric" value="' + esc(p.bransSira || '') + '" placeholder="Örn. 1250"><p class="yardim">ÖSYM Aday İşlemleri Sistemi\'nde kendi bölümünü (eğitim alanını) seçince görünen sıra. Bölüme özel kadrolarda şansını bununla hesaplarız. <a href="https://ais.osym.gov.tr" target="_blank" rel="noopener">ÖSYM AİS\'ye git</a></p></div>') +
@@ -3329,6 +3416,11 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       p.duzey = (f.querySelector('input[name="pf-duzey"]:checked') || {}).value || 'lisans';
       p.okul = ''; p.mezuniyet = ''; p.bolum = $('#pf-bolum').value; p.bransSira = (($('#pf-brans') || {}).value || '').replace(/\D/g, '');
       p.puanlar = puanlariOku($('#pf-puanlar'), p.puanlar);
+      p.ekDiplomalar = Array.from(f.querySelectorAll('.ekdip-satir')).map(r => {
+        const dz = r.querySelector('.ekdip-duzey').value, bl = r.querySelector('.ekdip-bolum').value, pv = r.querySelector('.ekdip-puan').value.trim();
+        if (pv && dz !== p.duzey) { const t = PUAN_TURU[dz]; p.puanlar[t] = Object.assign({}, p.puanlar[t] || {}, { puan: pv }); }
+        return { duzey: dz, bolum: bl };
+      });
       const ana = p.puanlar[PUAN_TURU[p.duzey]] || {};
       p.puan = ana.puan || ''; p.siralama = ana.sira || '';
       const py = $('#pf-yds'); if (py) { p.yds = py.value.trim(); p.ydsDil = $('#pf-yds-dil').value; }
@@ -3343,6 +3435,13 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       profilDuzeyAlanlari(S.profilForm);
     }));
     puanBelgeOlaylari(f, () => { oku(); return S.profilForm; }, pp => profilDuzeyAlanlari(pp), () => {});
+    const ekListe = $('#pf-ekdip-liste'), ekBtn = $('#pf-ekdip-ekle');
+    const ekYenile = () => { oku(); ekListe.innerHTML = (S.profilForm.ekDiplomalar || []).map((d, i) => ekDipSatir(d, i, S.profilForm)).join(''); ekBtn.hidden = (S.profilForm.ekDiplomalar || []).length >= 3; };
+    if (ekBtn) ekBtn.addEventListener('click', () => { oku(); const ds = S.profilForm.ekDiplomalar || (S.profilForm.ekDiplomalar = []); const dz = S.profilForm.duzey === 'lisans' ? 'onlisans' : 'lisans'; ds.push({ duzey: dz, bolum: (BOLUMLER[dz][0] || [])[0] }); ekListe.innerHTML = ds.map((d, i) => ekDipSatir(d, i, S.profilForm)).join(''); ekBtn.hidden = ds.length >= 3; const son = ekListe.querySelector('.ekdip-satir:last-child .ekdip-bolum'); if (son) son.focus(); });
+    if (ekListe) {
+      ekListe.addEventListener('click', ev => { const b = ev.target.closest('.ekdip-sil'); if (!b) return; oku(); S.profilForm.ekDiplomalar.splice(+b.closest('.ekdip-satir').dataset.i, 1); ekListe.innerHTML = S.profilForm.ekDiplomalar.map((d, i) => ekDipSatir(d, i, S.profilForm)).join(''); ekBtn.hidden = false; });
+      ekListe.addEventListener('change', ev => { if (!ev.target.classList.contains('ekdip-duzey')) return; const r = ev.target.closest('.ekdip-satir'); const dz = ev.target.value; r.querySelector('.ekdip-bolum').innerHTML = (BOLUMLER[dz] || []).map(b => '<option value="' + b[0] + '">' + esc(b[1]) + '</option>').join(''); r.querySelector('.ekdip-puan').placeholder = PUAN_TURU[dz] + ' puanın (isteğe bağlı)'; });
+    }
     f.addEventListener('input', ev => { if (ev.target.id === 'pf-yds' || ev.target.id === 'pf-yds-dil') { oku(); const n = $('#pf-yds-not'); if (n) n.textContent = ydsNotu(S.profilForm); } });
     f.addEventListener('change', ev => { if (ev.target.id === 'pf-yds-dil') { oku(); const n = $('#pf-yds-not'); if (n) n.textContent = ydsNotu(S.profilForm); } });
     f.querySelectorAll('input[name="pf-yer"]').forEach(r => r.addEventListener('change', () => { $('#pf-il-secici').hidden = r.value !== 'sec' || !r.checked; }));
@@ -4003,7 +4102,9 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       if (Notification.permission !== 'granted') return;
       const ap = aktifProfil();
       const iller = ap ? (ap.iller || []).filter(x => x && x !== '*') : [];
-      const et = { duzey: ap && ap.duzey ? ap.duzey : 'hepsi', il: iller.length === 1 ? trSlug(iller[0]) : 'tum' };
+      const SIRA = ['ortaogretim', 'onlisans', 'lisans'];
+      const enUst = ap ? [ap.duzey].concat((ap.ekDiplomalar || []).map(x => x.duzey)).filter(Boolean).sort((a, b) => SIRA.indexOf(b) - SIRA.indexOf(a))[0] : null;
+      const et = { duzey: enUst || 'hepsi', il: iller.length === 1 ? trSlug(iller[0]) : 'tum' };
       const anahtar = et.duzey + '|' + et.il;
       let son = ''; try { son = localStorage.getItem('kr-os-etiket') || ''; } catch (e) {}
       if (son === anahtar) return;
