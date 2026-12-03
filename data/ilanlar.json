@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sonKontrol": "2026-12-02T17:05:00+03:00",
+    "sonKontrol": "2026-12-03T09:10:00+03:00",
     "sonrakiKontrol": "2026-11-30T16:47:00+03:00",
     "kontrolSikligi": "hafta içi her gün 08.47 ve 16.47",
     "kaynaklar": [
@@ -75,6 +75,222 @@
     ]
   },
   "ilanlar": [
+    {
+      "id": "kgm-sozlesmeli-14",
+      "kurum": "Karayolları Genel Müdürlüğü (KGM)",
+      "kurumKisa": "Karayolları",
+      "kurumTuru": "Bakanlık bağlı kuruluşu",
+      "ikon": "building",
+      "baslik": "Sözleşmeli personel (mühendis, tekniker, büro personeli)",
+      "kadroSayisi": 14,
+      "posterAlt": "sözleşmeli personel",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "lisans",
+        "onlisans"
+      ],
+      "sadeceDuzey": true,
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3",
+          "P93"
+        ],
+        "yil": "2026 KPSS (B)",
+        "aciklama": "Lisans pozisyonları 2026 KPSS Lisans P3, önlisans pozisyonları 2026 KPSS Önlisans P93 puan sırasıyla; sınavsız yerleştirme. Adaylar yalnızca girdikleri öğrenim düzeyindeki pozisyonlara başvurabilir."
+      },
+      "yas": {
+        "aciklama": "İlanda üst yaş sınırı yok; 657 sayılı Kanun'un 48. maddesindeki genel şartlar.",
+        "kurallar": []
+      },
+      "bolumTags": [],
+      "bolumAciklama": "Pozisyona göre mühendislik, teknik önlisans ve büro alanları (dağılım ilanda).",
+      "sartlar": [
+        "Mühendis ve tekniker pozisyonları için seyahate ve arazide çalışmaya elverişli olmak.",
+        "İnşaat teknikeri pozisyonları için B sınıfı sürücü belgesi.",
+        "Büro personeli için MEB onaylı bilgisayar sertifikası ya da üniversitede bilgisayar dersi aldığını gösteren transkript.",
+        "Askerlik hizmetini yapmış, tecilli ya da muaf olmak; emeklilik/yaşlılık aylığı almıyor olmak.",
+        "Belgelere son başvuru günü itibarıyla sahip olmak."
+      ],
+      "dagilim": [
+        "Mühendis, tekniker ve büro personeli: toplam 14 (pozisyon ve birim dağılımı ilanda)"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-03T00:00:00+03:00",
+        "bitis": "2026-12-17T23:59:00+03:00",
+        "yontem": "Yalnızca Kariyer Kapısı / e-Devlet Karayolları Kariyer Kapısı Kamu İşe Alım üzerinden; tek pozisyona başvurulabilir.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=8b27a0d4-9c23-4999-92f2-90964dfa52f2"
+      },
+      "secim": "Sınav yok; KPSS puan sırasına göre yerleştirme, asil kadar yedek. Sonuçlar kgm.gov.tr'de.",
+      "takvim": [
+        {
+          "tarih": "2026-12-03T00:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2026-12-17T23:59:00+03:00",
+          "olay": "Son başvuru"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lisans / önlisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 P3 / P93, sıralama"
+        },
+        {
+          "e": "Sınav",
+          "d": "Yok"
+        },
+        {
+          "e": "Son başvuru",
+          "d": "17 Aralık"
+        }
+      ],
+      "iller": [
+        "*"
+      ],
+      "yerNot": "Genel Müdürlük (Ankara) ve bölge müdürlükleri ile bağlı iş yerleri; birimler kgm.gov.tr'de.",
+      "eklenme": "2026-12-03",
+      "resmi": {
+        "baslik": "Karayolları Genel Müdürlüğü - Sözleşmeli Personel Alım İlanı (14 adet)",
+        "yayin": "Kariyer Kapısı",
+        "tarih": "2026-12-03",
+        "ilanNo": "ILN00002978",
+        "metinUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=8b27a0d4-9c23-4999-92f2-90964dfa52f2",
+        "basvuruUrl": "https://www.turkiye.gov.tr/karayollari-kariyer-kapisi-kamu-ise-alim",
+        "ekler": [
+          {
+            "ad": "Resmî Gazete, 3 Aralık 2026",
+            "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261203-4-8.pdf"
+          }
+        ],
+        "kontrol": "2026-12-03"
+      },
+      "resmiLink": "https://kariyerkapisi.gov.tr/IlanDetay?i=8b27a0d4-9c23-4999-92f2-90964dfa52f2",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=8b27a0d4-9c23-4999-92f2-90964dfa52f2"
+        },
+        {
+          "ad": "Başvuru sayfası",
+          "url": "https://www.turkiye.gov.tr/karayollari-kariyer-kapisi-kamu-ise-alim"
+        },
+        {
+          "ad": "Karayolları Genel Müdürlüğü",
+          "url": "https://www.kgm.gov.tr"
+        }
+      ]
+    },
+    {
+      "id": "mucur-bld-memur-1",
+      "kurum": "Kırşehir Mucur Belediyesi",
+      "kurumKisa": "Mucur Belediyesi",
+      "kurumTuru": "Belediye",
+      "ikon": "building",
+      "baslik": "İlk defa atanmak üzere memur alımı",
+      "kadroSayisi": 1,
+      "posterAlt": "memur",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/A kadrolu memur (GİH, 10. derece)",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3"
+        ],
+        "taban": 55,
+        "yil": "Geçerli KPSS (B)",
+        "aciklama": "KPSS P3 en az 55. Kadronun 4 katı aday puan sırasıyla sözlü sınava çağrılır."
+      },
+      "yas": {
+        "aciklama": "657 sayılı Kanun'un 48. maddesindeki genel şartlar.",
+        "kurallar": []
+      },
+      "bolumTags": [
+        "iibf"
+      ],
+      "bolumAciklama": "İşletme, istatistik ya da iktisat lisans programları.",
+      "sartlar": [
+        "En az B sınıfı sürücü belgesi.",
+        "Başvuru formu ve belgelerle eksiksiz başvuru."
+      ],
+      "dagilim": [
+        "Memur (GİH, 10. derece): 1"
+      ],
+      "basvuru": {
+        "baslangic": "2027-01-18T09:00:00+03:00",
+        "bitis": "2027-01-20T16:00:00+03:00",
+        "yontem": "E-postayla (mucurinsankaynaklari@mucur.bel.tr) ya da şahsen veya iadeli taahhütlü postayla Mucur Belediyesi Yazı İşleri Müdürlüğü'ne.",
+        "adres": "mucur.bel.tr",
+        "adresUrl": "https://mucur.bel.tr"
+      },
+      "secim": "Sözlü sınav; çağrılanlar ve sınav yeri/zamanı 4 Şubat 2027'de mucur.bel.tr'de ilan edilir.",
+      "takvim": [
+        {
+          "tarih": "2027-01-18T09:00:00+03:00",
+          "olay": "Başvuru başlıyor"
+        },
+        {
+          "tarih": "2027-01-20T16:00:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2027-02-04T10:00:00+03:00",
+          "olay": "Sözlü sınava çağrılanlar ilanı"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "İşletme, istatistik, iktisat"
+        },
+        {
+          "e": "KPSS",
+          "d": "P3 en az 55"
+        },
+        {
+          "e": "Ehliyet",
+          "d": "B sınıfı"
+        },
+        {
+          "e": "Başvuru",
+          "d": "18–20 Ocak 2027"
+        }
+      ],
+      "iller": [
+        "Kırşehir"
+      ],
+      "eklenme": "2026-12-03",
+      "resmi": {
+        "baslik": "Kırşehir İli Mucur Belediye Başkanlığından: İlk Defa Atanmak Üzere Memur Alım İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-03",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261203-4-14.pdf",
+        "basvuruUrl": "https://mucur.bel.tr",
+        "ekler": [],
+        "kontrol": "2026-12-03"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261203-4-14.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Resmî Gazete, 3 Aralık 2026",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261203-4-14.pdf"
+        },
+        {
+          "ad": "Mucur Belediyesi",
+          "url": "https://mucur.bel.tr"
+        }
+      ]
+    },
     {
       "id": "ytb-alan-uzmani-11",
       "kurum": "Yurtdışı Türkler ve Akraba Topluluklar Başkanlığı (YTB)",
@@ -5783,7 +5999,15 @@
         "tarih": "2026-10-27",
         "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261027-4-10.pdf",
         "kontrol": "2026-11-23"
-      }
+      },
+      "duyurular": [
+        {
+          "tarih": "2026-12-03T00:00:00+03:00",
+          "baslik": "Düzeltme ilanı: sınav giriş belgeleri başvuru formundaki adrese postayla gönderilecek",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261203-4-10.pdf",
+          "tur": "diger"
+        }
+      ]
     },
     {
       "id": "boztepe-muhendis-1",
