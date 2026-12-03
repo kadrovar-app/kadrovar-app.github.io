@@ -1,7 +1,7 @@
 {
   "name": "KadroVar: Kamu İlanları ve KPSS Tercih Robotu",
   "short_name": "KadroVar",
-  "description": "KPSS'li, KPSS'siz ve kamu işçi alım ilanları, başvuru şartları, takvim ve KPSS tercih robotu.",
+  "description": "Memur ve sözleşmeli kamu personeli alım ilanları, başvuru şartları, son başvuru takvimi, anında bildirim ve KPSS tercih robotu.",
   "lang": "tr",
   "dir": "ltr",
   "id": "./",
