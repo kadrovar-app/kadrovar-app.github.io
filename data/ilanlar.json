@@ -1,7 +1,7 @@
 {
   "meta": {
-    "sonKontrol": "2026-12-04T09:20:00+03:00",
-    "sonrakiKontrol": "2026-12-04T17:00:00+03:00",
+    "sonKontrol": "2026-12-04T17:05:00+03:00",
+    "sonrakiKontrol": "2026-12-04T21:00:00+03:00",
     "kontrolSikligi": "her gün 09.00, 17.00 ve 21.00",
     "kaynaklar": [
       {
@@ -7095,7 +7095,7 @@
         "bitis": "2026-12-13T23:59:00+03:00",
         "yontem": "e-Devlet'te 'Tarım ve Orman Bakanlığı - Kariyer Kapısı Kamu İşe Alım' hizmeti ya da Kariyer Kapısı üzerinden; belgeler sisteme yüklenir.",
         "adres": "kariyerkapisi.gov.tr",
-        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=5f3773b0-4c3d-403d-9194-f5878d185959"
       },
       "secim": "Sınav yapılmaz; 2026 KPSS (B) puan sıralamasına göre asıl ve 5 katı yedek aday belirlenir. Sonuçlar DKMP internet sitesinde ve Kariyer Kapısı'nda duyurulur.",
       "takvim": [
@@ -7137,7 +7137,12 @@
         "tarih": "2026-12-04",
         "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261204-4-16.pdf",
         "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
-        "ekler": [],
+        "ekler": [
+          {
+            "ad": "İlan ve ekleri — Kariyer Kapısı",
+            "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=5f3773b0-4c3d-403d-9194-f5878d185959"
+          }
+        ],
         "kontrol": "2026-12-04"
       },
       "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261204-4-16.pdf",
@@ -7145,6 +7150,10 @@
         {
           "ad": "Resmî ilan metni — Resmî Gazete",
           "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261204-4-16.pdf"
+        },
+        {
+          "ad": "İlan metni ve ekleri — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=5f3773b0-4c3d-403d-9194-f5878d185959"
         },
         {
           "ad": "Başvuru — Kariyer Kapısı",
@@ -7212,7 +7221,7 @@
         "bitis": "2026-12-21T13:00:00+03:00",
         "yontem": "e-Devlet'te 'Selçuk Üniversitesi - Kariyer Kapısı İşe Alım' hizmeti ya da Kariyer Kapısı üzerinden; şahsen veya posta ile başvuru kabul edilmez.",
         "adres": "kariyerkapisi.gov.tr",
-        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=f175acc7-8a3a-4916-8ecf-d26c5189ebe1"
       },
       "secim": "Sınav yapılmaz; 2026 KPSS (B) puan sıralamasına göre yerleştirme. Asıl ve yedek adaylar selcuk.edu.tr'de ilan edilir.",
       "takvim": [
@@ -7254,7 +7263,12 @@
         "tarih": "2026-12-04",
         "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261204-4-20.pdf",
         "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
-        "ekler": [],
+        "ekler": [
+          {
+            "ad": "İlan ve ekleri — Kariyer Kapısı",
+            "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=f175acc7-8a3a-4916-8ecf-d26c5189ebe1"
+          }
+        ],
         "kontrol": "2026-12-04"
       },
       "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261204-4-20.pdf",
@@ -7262,6 +7276,10 @@
         {
           "ad": "Resmî ilan metni — Resmî Gazete",
           "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261204-4-20.pdf"
+        },
+        {
+          "ad": "İlan metni ve ekleri — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=f175acc7-8a3a-4916-8ecf-d26c5189ebe1"
         },
         {
           "ad": "Başvuru — Kariyer Kapısı",
