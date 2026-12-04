@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -24,4 +24,6 @@ jobs:
         env:
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
           TEST: ${{ github.event.inputs.test }}
+          BEFORE: ${{ github.event.before }}
+          SITE_URL: ${{ vars.SITE_URL }}
         run: node .github/bildirim.mjs

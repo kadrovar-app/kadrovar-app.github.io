@@ -1,0 +1,29 @@
+name: Veri denetimi
+# Her push'ta ilan verisini ve resmî kaynak kuralını denetler; hata varsa iş kırmızı olur.
+on:
+  push:
+    branches: [main]
+    paths: ['data/**', 'index.html', 'sw.js', 'tools/**', '.github/workflows/denetim.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: JSON ve veri kuralları
+        run: |
+          for f in data/*.json manifest.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || { echo "Geçersiz JSON: $f"; exit 1; }; done
+          node tools/veri-denetim.mjs data/ilanlar.json
+      - name: Resmî kaynak kuralı
+        run: node tools/resmi-kontrol.mjs data/ilanlar.json
+      - name: Sayfa sözdizimi
+        run: |
+          node -e "const s=require('fs').readFileSync('index.html','utf8');const m=[...s.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)];m.forEach((x,i)=>{try{new Function(x[1])}catch(e){console.error('index.html betik '+i+': '+e.message);process.exit(1)}});console.log(m.length+' betik derlendi')"
+          node --check sw.js

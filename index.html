@@ -250,6 +250,8 @@ button.sayac:hover { border-color: color-mix(in srgb, var(--ink) 30%, var(--rule
 .pill.songunler { background: var(--warn-soft); color: var(--warn); }
 .pill.songun { background: var(--crit); color: #fff; }
 .pill.yakinda { background: var(--accent-soft); color: var(--accent); }
+.hata-bildir { margin: 14px 0 0; font-size: 14px; } .hata-bildir a { color: var(--ink-2); }
+.istat-dugme { font: inherit; font-size: 13px; color: var(--ink-2); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 2px 10px; margin-left: 4px; cursor: pointer; }
 .pill.bitti { background: var(--paper); color: var(--muted); }
 .pill.bekleniyor { background: var(--paper); color: var(--ink-2); border: 1px dashed var(--rule); }
 .pill.yeni { background: var(--ink); color: var(--sheet); }
@@ -1937,7 +1939,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       resmiIlanHtml(il) +
       duyuruHtml(il) +
       isDetayHtml(il) +
-      benzerIlanHtml(il) +
+      benzerIlanHtml(il) + hataBildirHtml(il) +
       '<div class="poster-alan"><div class="poster-kap"><canvas id="poster" class="' + (S.posterBicim === 'hikaye' ? 'hikaye' : '') + '" width="1080" height="' + (S.posterBicim === 'hikaye' ? 1920 : 1350) + '" role="img" aria-label="' + esc(il.kurum + ' ' + il.baslik + ' paylaşım görseli') + '"></canvas>' +
       '<div class="bicim-sec" role="group" aria-label="Görsel boyutu"><button type="button" data-bicim="gonderi" aria-pressed="' + (S.posterBicim !== 'hikaye') + '">Gönderi 4:5</button><button type="button" data-bicim="hikaye" aria-pressed="' + (S.posterBicim === 'hikaye') + '">Hikâye 9:16</button></div></div>' +
       '<div class="paylas"><button type="button" class="btn takip-btn" id="d-takip" aria-pressed="false"></button>' +
@@ -3758,6 +3760,14 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     return Object.assign(d, il.isDetay || {});
   }
   // Benzer ilanlar: aynı öğrenim düzeyine açık, başvurusu kapanmamış; aynı kurum türü / bölüm / il öne çıkar
+  // Hata bildirimi: iletişim e-postası tanımlıysa her ilanın altında görünür (ilan kimliği konuya yazılır)
+  const ILETISIM_EPOSTA = '';
+  function hataBildirHtml(il) {
+    if (!ILETISIM_EPOSTA) return '';
+    const konu = encodeURIComponent('KadroVar ilan hatası: ' + il.id);
+    const govde = encodeURIComponent('İlan: ' + (il.kurum || '') + ' — ' + (il.baslik || '') + '\nHatalı bilgi:\nDoğrusu ve kaynağı:\n');
+    return '<p class="hata-bildir"><a href="mailto:' + ILETISIM_EPOSTA + '?subject=' + konu + '&body=' + govde + '">Bu ilanda hata mı var? Bize bildir</a></p>';
+  }
   function benzerIlanHtml(il) {
     const ogr = new Set(il.ogrenim || []); const iller = new Set(il.iller || []); const tag = new Set(il.bolumTags || []);
     const aday = S.ilanlar.filter(x => x.id !== il.id && (x.ogrenim || []).some(o => ogr.has(o)) && durum(x).kod !== 'bitti')
@@ -4067,9 +4077,11 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
   }
 
   /* ---------- Anında telefon bildirimi (OneSignal web push; yalnızca yayındaki uygulamada) ---------- */
+  // Yayındaki adresler: GitHub Pages ve (bağlanınca) kadrovar.com. Bildirim ve istatistik yalnız bunlarda çalışır.
+  const YAYIN = ['kadrovar-app.github.io', 'kadrovar.com', 'www.kadrovar.com'].includes(location.hostname);
   const OS_APP_ID = '45fa98e4-e855-459f-8f2f-b2826e92be55';
   let osHazir = null;
-  if (location.hostname === 'kadrovar-app.github.io') {
+  if (YAYIN) {
     osHazir = new Promise(coz => {
       try {
         window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -4159,11 +4171,11 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
   }
 
   /* ---------- Ziyaret istatistiği (Umami, çerezsiz; yalnızca yayındaki uygulamada) ---------- */
-  const ISTAT_ACIK = location.hostname === 'kadrovar-app.github.io';
+  const ISTAT_ACIK = YAYIN;
   const istatKuyruk = [];
+  function istatKapali() { try { return !!localStorage.getItem('umami.disabled'); } catch (e) { return false; } }
   function istatistik(ad, veri) {
-    if (!ISTAT_ACIK) return;
-    try { if (localStorage.getItem('umami.disabled')) return; } catch (e) {}
+    if (!ISTAT_ACIK || istatKapali()) return;
     try { if (window.umami && umami.track) umami.track(ad, veri); else istatKuyruk.push([ad, veri]); } catch (e) {}
   }
   function istatPuanAraligi(p) {
@@ -4189,9 +4201,18 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     o.yds = String(p.yds || '').trim() ? 'var' : 'yok';
     const fav = Object.keys(p.favoriler || {}).length;
     o.favori = fav === 0 ? '0' : fav <= 3 ? '1-3' : '4+';
-    o.bolum = String(p.bolum || 'girilmedi').slice(0, 40);
+    // Bölüm adı değil yalnız bölüm grubu gönderilir (küçük yerlerde kişiyi belirlenebilir kılmamak için)
+    o.bolum_grubu = p.bolum ? (bolumEtiketleri(p)[0] || 'diger') : 'girilmedi';
     return o;
   }
+  document.addEventListener('click', ev => {
+    const d = ev.target.closest && ev.target.closest('#istat-dugme');
+    if (!d) return;
+    const kapat = !istatKapali();
+    try { if (kapat) localStorage.setItem('umami.disabled', '1'); else localStorage.removeItem('umami.disabled'); } catch (e) {}
+    d.textContent = kapat ? 'Anonim istatistik kapalı · aç' : 'Anonim istatistik açık · kapat';
+    tost(kapat ? 'Bu cihazda anonim istatistik kapatıldı' : 'Anonim istatistik açıldı');
+  });
   if (ISTAT_ACIK) {
     document.addEventListener('click', ev => {
       const z = ev.target.closest && ev.target.closest('#zil-btn');
@@ -4272,8 +4293,9 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     kb.title = (cevrimdisi ? 'Çevrimdışısın; son kaydedilen ilanlar gösteriliyor. ' : '') + 'Son kontrol ' + (son ? gunAyKisa(son) + ' ' + saat(son) : '–') + '. Yenilemek için dokun.';
     $('#alt-bilgi').innerHTML = '<p>KadroVar resmî bir kurum sitesi değildir. İlanlar resmî kaynaklardan derlenir: ' + (m.kaynaklar || []).map(k => '<a href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(k.ad) + '</a>').join(', ') + '. Her ilanda resmî ilan metninin bağlantısı var.</p>' +
       '<p>Yeni ilanlar ' + esc(m.kontrolSikligi || 'düzenli aralıklarla') + ' kontrol edilip eklenir. Tarih ve şartlarda her zaman resmi ilan metni esastır.</p>' +
-      '<p><a href="https://kadrovar-app.github.io/kur.html" target="_blank" rel="noopener">Telefona ekleme rehberi (iPhone / Android)</a> — arkadaşına bu bağlantıyı gönderebilirsin.</p>' +
-      '<p>Gizlilik: Profilin yalnızca bu cihazda saklanır. Uygulamayı geliştirmek için çerezsiz ve anonim kullanım istatistiği tutulur; adın, iletişim bilgin, tam doğum tarihin ve tam puanın gönderilmez, yalnızca yaş ve puan aralığı gibi kimseyi tanımlamayan özetler sayılır.</p>';
+      '<p><a href="kur.html" target="_blank" rel="noopener">Telefona ekleme rehberi (iPhone / Android)</a> — arkadaşına bu bağlantıyı gönderebilirsin.</p>' +
+      '<p>Gizlilik: Profilin yalnızca bu cihazda saklanır. Uygulamayı geliştirmek için çerezsiz ve anonim kullanım istatistiği tutulur; adın, iletişim bilgin, tam doğum tarihin ve tam puanın gönderilmez, yalnızca yaş ve puan aralığı gibi kimseyi tanımlamayan özetler sayılır.' + (ISTAT_ACIK ? ' <button type="button" class="istat-dugme" id="istat-dugme">' + (istatKapali() ? 'Anonim istatistik kapalı · aç' : 'Anonim istatistik açık · kapat') + '</button>' : '') + '</p>' +
+      '<p><a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik politikası</a> · <a href="kullanim.html" target="_blank" rel="noopener">Kullanım koşulları</a></p>';
   }
 
   /* ---------- Başlat ---------- */

@@ -3,7 +3,8 @@ import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 const APP_ID = '45fa98e4-e855-459f-8f2f-b2826e92be55';
 const KEY = process.env.ONESIGNAL_API_KEY;
-const SITE = 'https://kadrovar-app.github.io/';
+// Alan adı değişirse depo ayarlarında SITE_URL değişkeni (Settings → Variables) tanımlanır.
+const SITE = (process.env.SITE_URL || 'https://kadrovar-app.github.io').replace(/\/?$/, '/');
 if (!KEY) { console.log('ONESIGNAL_API_KEY tanımlı değil; bildirim atlanıyor.'); process.exit(0); }
 
 const slug = t => String(t || '').toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -24,9 +25,10 @@ function hedefFiltre(il) {
   const tumTurkiye = !iller.length || (il.iller || []).includes('*') || iller.length > 12;
   const I = tumTurkiye ? [null] : iller.map(x => ({ field: 'tag', key: 'il', relation: '=', value: slug(x) }))
     .concat([{ field: 'tag', key: 'il', relation: '=', value: 'tum' }, { field: 'tag', key: 'il', relation: 'not_exists' }]);
-  const f = [];
-  for (const d of D) for (const i of I) { if (f.length) f.push({ operator: 'OR' }); f.push(d); if (i) f.push(i); }
-  return f;
+  const kur = Iler => { const f = []; for (const d of D) for (const i of Iler) { if (f.length) f.push({ operator: 'OR' }); f.push(d); if (i) f.push(i); } return f; };
+  // OneSignal tek bildirimde en fazla 200 filtre öğesi kabul eder; aşılırsa yalnız düzeye göre hedeflenir.
+  const f = kur(I);
+  return f.length <= 190 ? f : kur([null]);
 }
 async function gonder(baslik, metin, url, filtre) {
   const r = await fetch('https://api.onesignal.com/notifications?c=push', {
@@ -56,7 +58,9 @@ if (process.env.TEST === 'evet') {
 const oku = s => { try { return JSON.parse(s).ilanlar || []; } catch (e) { return []; } };
 const simdi = oku(readFileSync('data/ilanlar.json', 'utf8'));
 let once = [];
-try { once = oku(execSync('git show HEAD~1:data/ilanlar.json', { encoding: 'utf8', maxBuffer: 64 << 20 })); } catch (e) { console.log('Önceki sürüm yok; bildirim atlanıyor.'); process.exit(0); }
+// Tek push'ta birden çok commit gelebilir: push'tan önceki duruma (BEFORE) göre karşılaştır, yoksa bir önceki commit'e.
+const ONCE = /^[0-9a-f]{40}$/.test(process.env.BEFORE || '') && !/^0+$/.test(process.env.BEFORE) ? process.env.BEFORE : 'HEAD~1';
+try { once = oku(execSync('git show ' + ONCE + ':data/ilanlar.json', { encoding: 'utf8', maxBuffer: 64 << 20 })); } catch (e) { console.log('Önceki sürüm yok; bildirim atlanıyor.'); process.exit(0); }
 const eski = new Set(once.map(i => i.id));
 const yeni = simdi.filter(i => !eski.has(i.id));
 console.log('Yeni ilan:', yeni.map(i => i.id).join(', ') || 'yok');

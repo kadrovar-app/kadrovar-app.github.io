@@ -1,0 +1,25 @@
+name: Bayat veri uyarısı
+# İlanlar 30 saatten uzun süredir kontrol edilmediyse (meta.sonKontrol) bir GitHub Issue açar; böylece kontrol rutini durursa fark edilir.
+on:
+  schedule:
+    - cron: '17 9 * * *'   # İstanbul 12.17
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Son kontrol zamanına bak
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SON=$(node -e "console.log(JSON.parse(require('fs').readFileSync('data/ilanlar.json','utf8')).meta.sonKontrol||'')")
+          SAAT=$(node -e "console.log(Math.round((Date.now()-new Date('$SON'))/36e5))")
+          echo "Son kontrol: $SON ($SAAT saat önce)"
+          if [ "$SAAT" -lt 30 ]; then exit 0; fi
+          ACIK=$(gh issue list --state open --search "Bayat veri in:title" --json number --jq 'length')
+          if [ "$ACIK" != "0" ]; then echo "Açık uyarı zaten var"; exit 0; fi
+          gh issue create --title "Bayat veri: ilanlar $SAAT saattir kontrol edilmedi" --body "meta.sonKontrol = $SON. Günlük ilan kontrolü (09.00 / 17.00 / 21.00) yapılmamış görünüyor. Kontrol yapılıp data/ilanlar.json güncellenince bu uyarıyı kapatın."

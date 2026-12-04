@@ -1,8 +1,8 @@
-/* KamuRadar service worker
+/* KadroVar service worker
    - Uygulama kabuğu (sayfa, simgeler) önbellekten hemen açılır, arkada güncellenir.
    - İlan verisi her zaman önce internetten çekilir; bağlantı yoksa son kaydedilen kopya gösterilir.
-   Sayfa kodu değişince SURUM'u güncelle. */
-const SURUM = 'kadrovar-2026-12-03-onizleme';
+   Sayfa kodu değişince SURUM'u güncelle (tools/yayinla.sh bunu otomatik yapar). */
+const SURUM = 'kadrovar-20261204-1715';
 const KABUK = [
   './',
   './index.html',
@@ -13,7 +13,11 @@ const KABUK = [
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
   './data/ilanlar.json',
-  './data/kadrolar.json'
+  './data/kadrolar.json',
+  './data/sertifika-rehberi.json',
+  './kur.html',
+  './gizlilik.html',
+  './kullanim.html'
 ];
 
 self.addEventListener('install', e => {

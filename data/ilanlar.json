@@ -2267,221 +2267,6 @@
       ]
     },
     {
-      "id": "msb-astsubay-2026",
-      "kurum": "Millî Savunma Bakanlığı",
-      "kurumKisa": "MSB",
-      "kurumTuru": "Bakanlık",
-      "ikon": "shield",
-      "baslik": "Muvazzaf astsubay alımı",
-      "kadroSayisi": 3906,
-      "posterAlt": "muvazzaf astsubay",
-      "tur": "kpssli",
-      "statu": "Muvazzaf astsubay (Kara, Deniz ve Hava Kuvvetleri)",
-      "ogrenim": [
-        "onlisans",
-        "lisans"
-      ],
-      "kpss": {
-        "gerekli": true,
-        "puanTurleri": [
-          "P93",
-          "P3"
-        ],
-        "taban": 60,
-        "yil": "Önlisans: 2026 KPSS. Lisans: 2025 veya 2026 KPSS.",
-        "aciklama": "Önlisans mezunları için 2026 KPSS P93, lisans mezunları için 2025 veya 2026 KPSS P3 puanından en az 60. Bu puan sınava çağrılmayı garanti etmez; çağrı tercih, puan ve kontenjana göre yapılır."
-      },
-      "yas": {
-        "aciklama": "1 Ocak 2026 esas alınır. Önlisans mezunları 25, lisans ve üstü mezunlar 27 yaşından büyük olmamalı (önlisans 1 Ocak 2001, lisans 1 Ocak 1999 ve sonrası doğumlu).",
-        "kurallar": [
-          {
-            "ogrenim": "onlisans",
-            "enErken": "2001-01-01"
-          },
-          {
-            "ogrenim": "lisans",
-            "enErken": "1999-01-01"
-          }
-        ]
-      },
-      "bolumTags": null,
-      "bolumAciklama": "Mezun olunan bölüm, başvurulan sınıf veya branş için kılavuzdaki kaynak okul tablosunda yer almalı.",
-      "sartlar": [
-        "En az iki yıllık yükseköğretim programından mezun olmak.",
-        "Lisans mezunlarında lisans programı esas alınır.",
-        "Kılavuzdaki boy-kilo standartlarına uymak ve sağlık kurulu raporu alabilmek.",
-        "Kadın ve erkek adaylar başvurabilir; 88 kontenjan kadın adaylara ayrıldı."
-      ],
-      "dagilim": [
-        "Kara Kuvvetleri Komutanlığı: 2.270",
-        "Hava Kuvvetleri Komutanlığı: 1.390",
-        "Deniz Kuvvetleri Komutanlığı: 246",
-        "Önlisans 3.123, lisans 783 kontenjan"
-      ],
-      "basvuru": {
-        "baslangic": "2026-11-02T00:00:00+03:00",
-        "bitis": "2026-11-23T17:30:00+03:00",
-        "yontem": "MSB Personel Temin Sistemi üzerinden, e-Devlet ile giriş yapılarak. Posta veya dilekçe ile başvuru kabul edilmez.",
-        "adres": "personeltemin.msb.gov.tr",
-        "adresUrl": "https://personeltemin.msb.gov.tr",
-        "ucret": "600 TL (son ödeme 23 Kasım 23.30)"
-      },
-      "secim": "Evrak kontrolü, fiziki değerlendirme, kişilik testi, fiziki yeterlilik testi (mekik, şınav, 400 m koşu), sağlık kurulu, mülakat (100 üzerinden en az 70) ve güvenlik soruşturması. Bazı branşlarda İngilizce, psikomotor veya özel yetenek testleri de var.",
-      "takvim": [
-        {
-          "tarih": "2026-11-23T17:30:00+03:00",
-          "olay": "Başvuru için son saat 17.30; ücret ödemesi 23.30'a kadar"
-        }
-      ],
-      "kisa": [
-        {
-          "e": "Öğrenim",
-          "d": "Önlisans ve lisans"
-        },
-        {
-          "e": "KPSS",
-          "d": "P93 veya P3, en az 60"
-        },
-        {
-          "e": "Yaş sınırı",
-          "d": "Önlisans 25, lisans 27"
-        },
-        {
-          "e": "Başvuru",
-          "d": "MSB Personel Temin"
-        }
-      ],
-      "kaynaklar": [
-        {
-          "ad": "Resmî ilan metni — MSB Personel Temin Sistemi, 2 Kasım 2026",
-          "url": "https://personeltemin.msb.gov.tr/AnaSayfa/DuyuruDetay/?id=ea5adc8d-6d1c-4945-aaf9-29c1e71411ad"
-        },
-        {
-          "ad": "Başvuru sayfası",
-          "url": "https://personeltemin.msb.gov.tr"
-        },
-        {
-          "ad": "Başvuru kılavuzu (MSB)",
-          "url": "https://personeltemin.msb.gov.tr/Genel/HVLDokuman/DosyaIndir?pDosyaNo=3961&pDokKayitNo=2841"
-        }
-      ],
-      "resmiLink": "https://personeltemin.msb.gov.tr/AnaSayfa/DuyuruDetay/?id=ea5adc8d-6d1c-4945-aaf9-29c1e71411ad",
-      "eklenme": "2026-11-02",
-      "iller": [
-        "*"
-      ],
-      "resmi": {
-        "baslik": "Türk Silahlı Kuvvetlerine Fakülte veya Yüksekokul Mezunlarından 2026 Yılı Muvazzaf Astsubay Adayı Temini",
-        "yayin": "MSB Personel Temin Sistemi",
-        "tarih": "2026-11-02",
-        "metinUrl": "https://personeltemin.msb.gov.tr/AnaSayfa/DuyuruDetay/?id=ea5adc8d-6d1c-4945-aaf9-29c1e71411ad",
-        "basvuruUrl": "https://personeltemin.msb.gov.tr",
-        "ekler": [
-          {
-            "ad": "Başvuru kılavuzu (MSB)",
-            "url": "https://personeltemin.msb.gov.tr/Genel/HVLDokuman/DosyaIndir?pDosyaNo=3961&pDokKayitNo=2841"
-          }
-        ]
-      },
-      "yerNot": "Kara, Hava ve Deniz Kuvvetleri; eğitimden sonra yurt genelindeki birliklere atanır."
-    },
-    {
-      "id": "msb-bando-astsubay-2026",
-      "kurum": "Millî Savunma Bakanlığı",
-      "kurumKisa": "MSB",
-      "kurumTuru": "Bakanlık",
-      "ikon": "shield",
-      "baslik": "Bando sınıfı muvazzaf astsubay alımı",
-      "kadroSayisi": 55,
-      "posterAlt": "bando astsubayı",
-      "tur": "kpsssiz",
-      "statu": "Muvazzaf astsubay (bando sınıfı)",
-      "ogrenim": [
-        "onlisans",
-        "lisans"
-      ],
-      "kpss": {
-        "gerekli": false,
-        "aciklama": "KPSS şartı yok. Adaylar MSB'nin yapacağı veya yaptıracağı genel kültür sınavına girer."
-      },
-      "yas": {
-        "aciklama": "Yaş sınırları kılavuzda; hesap 1 Ocak 2026'ya göre yapılır.",
-        "kurallar": []
-      },
-      "bolumTags": null,
-      "bolumAciklama": "Kabul edilen programlar başvuru kılavuzunda.",
-      "sartlar": [
-        "KPSS yerine genel kültür sınavı yapılır.",
-        "Spor testlerinde en az iki testten başarı aranır; bazı branşlarda ek sınavlar var."
-      ],
-      "dagilim": [
-        "Kara Kuvvetleri Komutanlığı: 30",
-        "Deniz Kuvvetleri Komutanlığı: 15",
-        "Kalan dağılım kılavuzda"
-      ],
-      "basvuru": {
-        "baslangic": "2026-11-02T00:00:00+03:00",
-        "bitis": "2026-11-23T17:30:00+03:00",
-        "yontem": "MSB Personel Temin Sistemi üzerinden, e-Devlet ile.",
-        "adres": "personeltemin.msb.gov.tr",
-        "adresUrl": "https://personeltemin.msb.gov.tr",
-        "ucret": "600 TL"
-      },
-      "secim": "Genel kültür sınavı, fiziki yeterlilik, mülakat ve branşa göre özel yetenek sınavları.",
-      "takvim": [],
-      "kisa": [
-        {
-          "e": "Öğrenim",
-          "d": "Önlisans ve lisans"
-        },
-        {
-          "e": "KPSS",
-          "d": "Şart yok"
-        },
-        {
-          "e": "Sınav",
-          "d": "Genel kültür sınavı"
-        },
-        {
-          "e": "Başvuru",
-          "d": "MSB Personel Temin"
-        }
-      ],
-      "kaynaklar": [
-        {
-          "ad": "Resmî ilan metni — MSB Personel Temin Sistemi, 2 Kasım 2026",
-          "url": "https://personeltemin.msb.gov.tr/AnaSayfa/DuyuruDetay/?id=2a65b23a-ac3c-4d65-8bd8-37596a5f86d3"
-        },
-        {
-          "ad": "Başvuru sayfası",
-          "url": "https://personeltemin.msb.gov.tr"
-        },
-        {
-          "ad": "Başvuru kılavuzu (MSB)",
-          "url": "https://personeltemin.msb.gov.tr/Genel/HVLDokuman/DosyaIndir?pDosyaNo=3943&pDokKayitNo=2830"
-        }
-      ],
-      "resmiLink": "https://personeltemin.msb.gov.tr/AnaSayfa/DuyuruDetay/?id=2a65b23a-ac3c-4d65-8bd8-37596a5f86d3",
-      "eklenme": "2026-11-02",
-      "iller": [
-        "*"
-      ],
-      "resmi": {
-        "baslik": "Türk Silahlı Kuvvetlerine En Az Dört Yıl Süreli Fakülte veya Yüksekokul Mezunlarından 2026 Yılı Bando Sınıfı Muvazzaf Astsubay Adayı Temini",
-        "yayin": "MSB Personel Temin Sistemi",
-        "tarih": "2026-11-02",
-        "metinUrl": "https://personeltemin.msb.gov.tr/AnaSayfa/DuyuruDetay/?id=2a65b23a-ac3c-4d65-8bd8-37596a5f86d3",
-        "basvuruUrl": "https://personeltemin.msb.gov.tr",
-        "ekler": [
-          {
-            "ad": "Başvuru kılavuzu (MSB)",
-            "url": "https://personeltemin.msb.gov.tr/Genel/HVLDokuman/DosyaIndir?pDosyaNo=3943&pDokKayitNo=2830"
-          }
-        ]
-      },
-      "yerNot": "Kara ve Deniz Kuvvetleri bandoları; eğitimden sonra yurt genelinde atanır."
-    },
-    {
       "id": "sayistay-bilisim-16",
       "kurum": "Sayıştay Başkanlığı",
       "kurumKisa": "Sayıştay",
@@ -2627,7 +2412,7 @@
           }
         ]
       },
-      "bolumTags": null,
+      "bolumTags": [],
       "bolumAciklama": "Kadroya göre aranan bölümler kılavuzda (sg.gov.tr).",
       "sartlar": [
         "657 sayılı Kanun kapsamında daha önce memur olarak çalışmamış olmak veya 97. maddedeki süreleri doldurmuş olmak.",
@@ -2854,7 +2639,7 @@
           }
         ]
       },
-      "bolumTags": null,
+      "bolumTags": [],
       "bolumAciklama": "Unvan ve kabul edilen bölümler ilandaki tabloda.",
       "sartlar": [
         "Güvenlik soruşturması ve arşiv araştırması olumlu olmak.",
@@ -3233,7 +3018,7 @@
           }
         ]
       },
-      "bolumTags": null,
+      "bolumTags": [],
       "bolumAciklama": "Unvanlar ve aranan nitelikler ilanın Ek-1 tablosunda.",
       "sartlar": [
         "Askerlik durumu uygun olmak.",
@@ -3757,104 +3542,8 @@
         "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261106-4-9.pdf",
         "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim"
       },
-      "yerNot": "SGK il müdürlükleri, Türkiye geneli."
-    },
-    {
-      "id": "kdk-uzman-10",
-      "kurum": "Kamu Denetçiliği Kurumu (Ombudsmanlık)",
-      "kurumKisa": "Kamu Denetçiliği",
-      "kurumTuru": "Bağımsız kurum",
-      "ikon": "scales",
-      "baslik": "Uzman yardımcısı alımı",
-      "kadroSayisi": 10,
-      "posterAlt": "uzman yardımcısı",
-      "tur": "kpssli",
-      "statu": "Kadrolu memur (A grubu, Ankara)",
-      "ogrenim": [
-        "lisans"
-      ],
-      "kpss": {
-        "gerekli": true,
-        "aGrubu": true,
-        "puanTurleri": [
-          "P4",
-          "P33",
-          "P38"
-        ],
-        "taban": 80,
-        "yil": "2025 veya 2026 KPSS",
-        "aciklama": "Hukuk grubu P4; siyasal bilgiler, İİBF, iktisat ve işletme grubu P33 veya P38. En az 80."
-      },
-      "yas": {
-        "aciklama": "Giriş sınavı yılının 1 Ocak'ı itibarıyla 35 yaşını doldurmamış olmak.",
-        "kurallar": [
-          {
-            "ogrenim": "*",
-            "enErken": "1991-01-01"
-          }
-        ]
-      },
-      "bolumTags": [
-        "hukuk",
-        "iibf"
-      ],
-      "bolumAciklama": "Hukuk fakültesi (7 kadro) veya siyasal bilgiler, İİBF, iktisat, işletme fakülteleri (3 kadro). Yalnızca bir gruba başvurulur.",
-      "sartlar": [
-        "Güvenlik soruşturması ve arşiv araştırması yapılır."
-      ],
-      "dagilim": [
-        "Hukuk grubu: 7 (14 aday çağrılır)",
-        "İktisadi ve idari grup: 3 (6 aday çağrılır)"
-      ],
-      "basvuru": {
-        "baslangic": "2026-11-09T00:00:00+03:00",
-        "bitis": "2026-11-22T23:59:00+03:00",
-        "yontem": "e-Devlet üzerinden Kariyer Kapısı.",
-        "adres": "kariyerkapisi.gov.tr/isealim",
-        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
-      },
-      "secim": "KPSS sıralamasıyla sözlü giriş sınavına çağrı; alan bilgisi 50 puan, diğer dört ölçüt 10'ar puan; en az 70.",
-      "takvim": [],
-      "kisa": [
-        {
-          "e": "Öğrenim",
-          "d": "Hukuk veya İİBF"
-        },
-        {
-          "e": "KPSS",
-          "d": "P4 / P33 / P38, en az 80"
-        },
-        {
-          "e": "Yaş",
-          "d": "35'i doldurmamış"
-        },
-        {
-          "e": "Başvuru",
-          "d": "Kariyer Kapısı"
-        }
-      ],
-      "kaynaklar": [
-        {
-          "ad": "Resmî ilan metni — Resmî Gazete, 9 Kasım 2026",
-          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261109-4-0.pdf"
-        },
-        {
-          "ad": "Başvuru sayfası",
-          "url": "https://kariyerkapisi.gov.tr/isealim"
-        }
-      ],
-      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261109-4-0.pdf",
-      "eklenme": "2026-11-06",
-      "iller": [
-        "Ankara"
-      ],
-      "resmi": {
-        "baslik": "Kamu Denetçiliği Uzman Yardımcılığı Giriş Sınavı İlanı",
-        "yayin": "Resmî Gazete",
-        "tarih": "2026-11-09",
-        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261109-4-0.pdf",
-        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim"
-      }
+      "yerNot": "SGK il müdürlükleri, Türkiye geneli.",
+      "surecDevam": true
     },
     {
       "id": "ndk-bilisim-8",
@@ -3970,7 +3659,8 @@
           }
         ],
         "kontrol": "2026-11-23"
-      }
+      },
+      "surecDevam": true
     },
     {
       "id": "ytu-bilisim-2",
@@ -4207,7 +3897,7 @@
           }
         ]
       },
-      "bolumTags": null,
+      "bolumTags": [],
       "bolumAciklama": "Lisans: ilanda sayılan mühendislik, kamu yönetimi vb. bölümler; inşaat, çevre, veteriner, gıda mühendisliği. Önlisans: mahalli idareler, halkla ilişkiler, acil durum ve afet yönetimi gibi programlar.",
       "sartlar": [
         "Boy: erkek en az 1,67 m, kadın en az 1,60 m; kilo ile boyun 1 metreyi aşan kısmı arasındaki fark ±10 kg'ı geçmemeli.",
@@ -4821,7 +4511,7 @@
           }
         ]
       },
-      "bolumTags": null,
+      "bolumTags": [],
       "bolumAciklama": "Lisans kadrolarının 30'u spor alanındaki belirli lisans programlarına ayrılmış; diğer kadroların bölüm şartları ilandaki tabloda.",
       "sartlar": [
         "Boy: erkek en az 1,67 m, kadın en az 1,60 m; kilo ile boyun 1 metreyi aşan kısmı arasındaki fark ±10 kg'ı geçmemeli (ölçümü belediye yapar).",
@@ -4924,7 +4614,7 @@
           }
         ]
       },
-      "bolumTags": null,
+      "bolumTags": [],
       "bolumAciklama": "1. ve 2. grup: hukuk, iktisat, siyasal bilgiler, işletme, iktisadi ve idari bilimler fakülteleri. 3. grup: inşaat ve makine mühendisliği.",
       "sartlar": [
         "En az dört yıllık lisans mezunu olmak.",
@@ -4986,7 +4676,8 @@
         "tarih": "2026-10-30",
         "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261030-4-4.pdf",
         "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim"
-      }
+      },
+      "surecDevam": true
     },
     {
       "id": "bartin-uni-sozlesmeli-1",
@@ -5015,7 +4706,7 @@
         "aciklama": "İlanda ayrı yaş sınırı belirtilmemiş.",
         "kurallar": []
       },
-      "bolumTags": null,
+      "bolumTags": [],
       "bolumAciklama": "Pozisyonun unvanı ve aranan program ilandaki tabloda.",
       "sartlar": [
         "Görev yerinde ikamet etmek.",
@@ -5129,7 +4820,7 @@
           }
         ]
       },
-      "bolumTags": null,
+      "bolumTags": [],
       "bolumAciklama": "Pozisyonlar, şehirler ve aranan bölümler ilanın Ek-1 tablosunda.",
       "sartlar": [
         "Son iki yıl içinde İngilizce, Almanca veya Fransızca YDS/e-YDS'den en az B düzeyi ya da denk belge; tamamen yabancı dilde eğitim veren lisans programı mezunları muaf. Bazı pozisyonlarda dil aranmayabilir.",
@@ -5225,7 +4916,7 @@
         "aciklama": "İlanda ayrı yaş sınırı belirtilmemiş.",
         "kurallar": []
       },
-      "bolumTags": null,
+      "bolumTags": [],
       "bolumAciklama": "Harita mühendisliği, jeodezi ve fotogrametri mühendisliği veya geomatik mühendisliği.",
       "sartlar": [
         "En az B sınıfı sürücü belgesi."
@@ -5424,7 +5115,7 @@
         "aciklama": "İlanda ayrı yaş sınırı belirtilmemiş.",
         "kurallar": []
       },
-      "bolumTags": null,
+      "bolumTags": [],
       "bolumAciklama": "Aranan program ilandaki tabloda.",
       "sartlar": [
         "En az B sınıfı sürücü belgesi."
@@ -5837,7 +5528,7 @@
           }
         ]
       },
-      "bolumTags": null,
+      "bolumTags": [],
       "bolumAciklama": "Önlisans: mahalli idareler, mahalli idareler (zabıta), yerel yönetimler, pazarlama, pazarlama ve satış, piyasa araştırmaları ve pazarlama.",
       "sartlar": [
         "Boy: erkek en az 1,67 m, kadın en az 1,60 m; kilo ile boyun 1 metreyi aşan kısmı arasındaki fark ±10 kg'ı geçmemeli. Ölçüm başvuruda belediyede yapılır.",
@@ -6240,7 +5931,7 @@
           }
         ]
       },
-      "bolumTags": null,
+      "bolumTags": [],
       "bolumAciklama": "Unvana göre değişir: arşiv uzmanı, avukat, programcı, mühendis, psikolog, tekniker, teknisyen, diğer teknik hizmet personeli (grafiker, istatistikçi vb.), büro personeli ve destek personeli (şoför vb.). Unvan ve il dağılımı ilan eklerinde (Ek-1/a, 1/b, 1/c).",
       "sartlar": [
         "En fazla 30 pozisyon unvanı için tercih yapılabilir (merkez ve/veya taşra).",
@@ -6473,7 +6164,7 @@
           }
         ]
       },
-      "bolumTags": null,
+      "bolumTags": [],
       "bolumAciklama": "Önlisans mezunları. İlan tablosunda ayrıca program adı sayılmamış; program şartını resmî metinden kontrol edin.",
       "sartlar": [
         "Son başvuru tarihinde geçerliliğinin bitmesine en az 6 ay kalmış silahlı ya da silahsız özel güvenlik görevlisi kimlik kartı.",

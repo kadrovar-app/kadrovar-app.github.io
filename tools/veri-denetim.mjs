@@ -1,0 +1,30 @@
+// Veri denetimi: node tools/veri-denetim.mjs [data/ilanlar.json]
+// Yayından önce ve her push'ta (GitHub Actions) çalışır. HATA varsa çıkış kodu 1 olur ve yayın durdurulmalıdır.
+import { readFileSync } from 'node:fs';
+const yol = process.argv[2] || 'data/ilanlar.json';
+let d;
+try { d = JSON.parse(readFileSync(yol, 'utf8')); } catch (e) { console.error('HATA: ' + yol + ' geçerli JSON değil: ' + e.message); process.exit(1); }
+const hatalar = [], uyarilar = [];
+const simdi = Date.now(), GUN = 864e5;
+const ZORUNLU = ['id', 'kurum', 'baslik', 'tur', 'ogrenim', 'iller', 'basvuru', 'resmi', 'eklenme'];
+const OGRENIM = new Set(['ortaogretim', 'onlisans', 'lisans', 'yukseklisans', 'doktora']);
+if (!Array.isArray(d.ilanlar)) { console.error('HATA: ilanlar dizisi yok'); process.exit(1); }
+const m = d.meta || {};
+if (!m.sonKontrol || isNaN(new Date(m.sonKontrol))) hatalar.push('meta.sonKontrol eksik ya da geçersiz');
+else if (new Date(m.sonKontrol) - simdi > 2 * 3600e3) hatalar.push('meta.sonKontrol gelecekte: ' + m.sonKontrol);
+for (const il of d.ilanlar) {
+  const id = il.id || '(kimliksiz)';
+  for (const k of ZORUNLU) if (il[k] == null || il[k] === '') hatalar.push(id + ': ' + k + ' alanı boş');
+  if (/işçi|ajans personeli|iş kanunu|proje bazlı/i.test(il.statu || '') || il.tur === 'isci') hatalar.push(id + ': kapsam dışı (yalnız memur ve sözleşmeli personel)');
+  for (const o of il.ogrenim || []) if (!OGRENIM.has(o)) hatalar.push(id + ': bilinmeyen öğrenim düzeyi ' + o);
+  const b = il.basvuru || {};
+  if (b.baslangic && b.bitis && new Date(b.bitis) < new Date(b.baslangic)) hatalar.push(id + ': başvuru bitişi başlangıçtan önce');
+  if (b.bitis && simdi - new Date(b.bitis) > 10 * GUN && !il.surecDevam) uyarilar.push(id + ': başvurusu 10 günden önce bitti; silinmeli ya da "surecDevam": true işaretlenmeli');
+  if (!il.yas || (!(il.yas.kurallar || []).length && !String(il.yas.aciklama || '').trim())) uyarilar.push(id + ': yaş bilgisi yok (sınır yoksa yas.aciklama ile belirt)');
+  if (b.bitis && new Date(b.bitis) > simdi && il.resmi && il.resmi.kontrol && simdi - new Date(il.resmi.kontrol) > 14 * GUN) uyarilar.push(id + ': açık ilan 14 günden uzun süredir resmî metinle yeniden karşılaştırılmadı');
+  if (il.bolumTags === null) uyarilar.push(id + ': bolumTags null (boş liste [] olmalı)');
+}
+uyarilar.forEach(u => console.log('UYARI: ' + u));
+hatalar.forEach(h => console.error('HATA: ' + h));
+console.log(`Veri denetimi: ${d.ilanlar.length} ilan, ${hatalar.length} hata, ${uyarilar.length} uyarı.`);
+process.exit(hatalar.length ? 1 : 0);

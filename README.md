@@ -1,8 +1,12 @@
 # KadroVar
 
-Kamu alım ilanları (KPSS'li, KPSS'siz, kamu işçi) ve KPSS tercih robotu. Uygulama: https://kadrovar-app.github.io/
+Memur ve sözleşmeli (4/B) kamu personeli alım ilanları, başvuru şartları, son başvuru takvimi, telefon bildirimi ve KPSS tercih robotu.
+Uygulama: https://kadrovar-app.github.io/ · Kurulum rehberi: [kur.html](https://kadrovar-app.github.io/kur.html)
 
 - iPhone/iPad: Safari'de aç → Paylaş → Ana Ekrana Ekle.
 - Android: Chrome'da aç → Yükle (ya da ⋮ → Uygulamayı yükle).
 
-İlanlar resmî kaynaklardan (Resmî Gazete, Kariyer Kapısı, MSB, ÖSYM, İŞKUR) kontrol edilerek `data/ilanlar.json` dosyasında güncellenir; yüklü uygulamalar yeni veriyi ve yeni sürümü kendiliğinden alır.
+Kapsam: yalnız memur (4/A) ve sözleşmeli personel (4/B). İşçi, ajans ve proje personeli ilanları eklenmez.
+İlanlar resmî kaynaklardan (Resmî Gazete, Kariyer Kapısı, kurumların kendi siteleri, MSB, ÖSYM) kontrol edilerek `data/ilanlar.json` dosyasına eklenir; her ilan resmî metne bağlanır.
+
+Bakım ve devir bilgileri için: [DEVIR.md](DEVIR.md)
