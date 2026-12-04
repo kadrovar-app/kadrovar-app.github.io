@@ -46,12 +46,12 @@ async function gonder(baslik, metin, url, filtre) {
 
 if (process.env.TEST === 'etiket') {
   for (const [ad, f] of [['duzey var', [{ field: 'tag', key: 'duzey', relation: 'exists' }]], ['duzey yok', [{ field: 'tag', key: 'duzey', relation: 'not_exists' }]]]) {
-    console.log('Deneme:', ad); await gonder('KadroVar', 'Bildirim hedefleme testi (' + ad + ')', SITE, f);
+    console.log('Deneme:', ad); await gonder('İlankuşu', 'Bildirim hedefleme testi (' + ad + ')', SITE, f);
   }
   process.exit();
 }
 if (process.env.TEST === 'evet') {
-  await gonder('KadroVar', 'Test bildirimi: bildirimler çalışıyor.', SITE);
+  await gonder('İlankuşu', 'Test bildirimi: bildirimler çalışıyor.', SITE);
   process.exit();
 }
 

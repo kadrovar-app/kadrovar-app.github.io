@@ -1,6 +1,6 @@
-# KadroVar devir ve bakım rehberi
+# İlankuşu devir ve bakım rehberi
 
-Bu belge KadroVar'ı devralan kişi için hazırlandı. Uygulama tek bir web sayfasıdır (PWA). Sunucu yoktur, her şey bu GitHub deposunda durur ve GitHub Pages'te yayınlanır.
+Bu belge İlankuşu'nu devralan kişi için hazırlandı. Uygulama tek bir web sayfasıdır (PWA). Sunucu yoktur, her şey bu GitHub deposunda durur ve GitHub Pages'te yayınlanır.
 
 ## 1. Hesaplar ve devir sırası
 
@@ -9,7 +9,7 @@ Bu belge KadroVar'ı devralan kişi için hazırlandı. Uygulama tek bir web say
 | GitHub (`kadrovar-app` organizasyonu) | Kod, veri, yayın (Pages), otomatik işler (Actions) | Yeni sahibi organizasyona **Owner** olarak ekle, sonra eski sahibi çıkar |
 | OneSignal (App ID `45fa98e4-…be55`) | Telefon bildirimleri | Yeni sahibi uygulamaya **Admin** ekle, yeni bir REST API anahtarı üret, GitHub'da `Settings → Secrets → Actions → ONESIGNAL_API_KEY` değerini yenisiyle değiştir, eski anahtarı sil |
 | Umami Cloud (website ID `68ce6efb-4edf-4408-942c-70db25730780`) | Anonim ziyaret istatistiği | Siteyi yeni sahibin hesabına aktar (Umami → Settings → Websites → Transfer) ya da yeni hesapta yeni site açıp `index.html` içindeki ID'yi değiştir |
-| Alan adı (kadrovar.com) | Kalıcı adres | Yeni sahibin adına kayıt (bkz. bölüm 4) |
+| Alan adı (ilankusu.com) | Kalıcı adres | Yeni sahibin adına kayıt (bkz. bölüm 4) |
 | Google Play Console | Android uygulaması | Geliştirici hesabı yeni sahibin adına açılır (bkz. bölüm 5) |
 
 Şifreler ve anahtarlar bu depoya **asla** yazılmaz. Anahtarlar yalnız GitHub Secrets'ta durur.
@@ -43,13 +43,13 @@ Kontrol 30 saatten uzun süre yapılmazsa `bayat-veri` işi depoda otomatik bir 
 
 `data/kadrolar.json`: tercih robotunun kullandığı ÖSYM merkezi yerleştirme taban/tavan puanları. Yeni yerleştirme sonuçları açıklanınca (ÖSYM "sayısal bilgiler" belgesi) güncellenir.
 
-## 4. Alan adını bağlama (kadrovar.com)
+## 4. Alan adını bağlama (ilankusu.com)
 
 1. Alan adını yeni sahibin adına bir kayıt firmasından al.
 2. DNS'te: `A` kayıtları → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` için `CNAME` → `kadrovar-app.github.io`.
-3. Depo kökünde tek satırlık `CNAME` dosyası oluştur: `kadrovar.com` (DNS çalışmadan önce ekleme; site açılmaz).
-4. GitHub → Settings → Pages → Custom domain: `kadrovar.com`, **Enforce HTTPS** işaretle.
-5. GitHub → Settings → Secrets and variables → Actions → **Variables** → `SITE_URL` = `https://kadrovar.com` (bildirim bağlantıları için).
+3. Depo kökünde tek satırlık `CNAME` dosyası oluştur: `ilankusu.com` (DNS çalışmadan önce ekleme; site açılmaz).
+4. GitHub → Settings → Pages → Custom domain: `ilankusu.com`, **Enforce HTTPS** işaretle.
+5. GitHub → Settings → Secrets and variables → Actions → **Variables** → `SITE_URL` = `https://ilankusu.com` (bildirim bağlantıları için).
 6. `index.html` içindeki `og:url`/`og:image`, `robots.txt` ve `sitemap.xml` adreslerini yeni adresle değiştir.
 7. OneSignal → Settings → Web: Site URL'yi yeni adres yap. (Eski adresteki aboneler GitHub'ın otomatik yönlendirmesiyle siteye gelir ama bildirime yeniden izin vermeleri gerekebilir.)
 
@@ -58,10 +58,10 @@ Bu adımlar **Play Store'a çıkmadan önce** yapılmalı; Play uygulaması alan
 ## 5. Google Play (TWA)
 
 1. Play Console'da yeni sahibin adına kişisel geliştirici hesabı (bir kerelik ücret, kimlik doğrulaması).
-2. pwabuilder.com → site adresi → Android paketi. Paket adı: `com.kadrovar.app`. İmza anahtarını (keystore) ve şifresini **yalnız yeni sahip** saklar.
+2. pwabuilder.com → site adresi → Android paketi. Paket adı: `com.ilankusu.app`. İmza anahtarını (keystore) ve şifresini **yalnız yeni sahip** saklar.
 3. PWABuilder'ın verdiği `assetlinks.json` dosyasını depoda `.well-known/assetlinks.json` olarak ekle. Play App Signing açıksa Play Console → Uygulama bütünlüğü bölümündeki SHA-256 parmak izini de bu dosyaya ekle.
 4. Kişisel hesaplarda üretime çıkmadan önce en az 12 test kullanıcısıyla 14 gün **kapalı test** gerekir.
-5. Mağaza açıklamasına "KadroVar resmî bir kurum uygulaması değildir; ilanlar resmî kaynaklardan derlenir" uyarısını ve gizlilik politikası bağlantısını (`/gizlilik.html`) ekle. Veri güvenliği formunu gizlilik politikasıyla tutarlı doldur (hesap yok, anonim istatistik, bildirim kimliği).
+5. Mağaza açıklamasına "İlankuşu resmî bir kurum uygulaması değildir; ilanlar resmî kaynaklardan derlenir" uyarısını ve gizlilik politikası bağlantısını (`/gizlilik.html`) ekle. Veri güvenliği formunu gizlilik politikasıyla tutarlı doldur (hesap yok, anonim istatistik, bildirim kimliği).
 
 ## 6. Dosyalar
 

@@ -1,8 +1,8 @@
-/* KadroVar service worker
+/* İlankuşu service worker
    - Uygulama kabuğu (sayfa, simgeler) önbellekten hemen açılır, arkada güncellenir.
    - İlan verisi her zaman önce internetten çekilir; bağlantı yoksa son kaydedilen kopya gösterilir.
    Sayfa kodu değişince SURUM'u güncelle (tools/yayinla.sh bunu otomatik yapar). */
-const SURUM = 'kadrovar-20261204-1715';
+const SURUM = 'ilankusu-20261205-0041';
 const KABUK = [
   './',
   './index.html',

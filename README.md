@@ -1,4 +1,4 @@
-# KadroVar
+# İlankuşu
 
 Memur ve sözleşmeli (4/B) kamu personeli alım ilanları, başvuru şartları, son başvuru takvimi, telefon bildirimi ve KPSS tercih robotu.
 Uygulama: https://kadrovar-app.github.io/ · Kurulum rehberi: [kur.html](https://kadrovar-app.github.io/kur.html)

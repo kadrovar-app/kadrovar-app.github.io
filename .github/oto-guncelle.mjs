@@ -1,9 +1,9 @@
-// KadroVar günlük otomatik güncelleme (GitHub Actions'ta çalışır).
+// İlankuşu günlük otomatik güncelleme (GitHub Actions'ta çalışır).
 // Kariyer Kapısı ilan listesini data/canli.json'a, ÖSYM (KPSS) ve MSB personel temin duyurularını data/duyurular.json'a yazar.
 // Ayrıntılı ilan kayıtları (data/ilanlar.json) burada DEĞİŞTİRİLMEZ; onları resmî metni okuyarak elle ekliyoruz.
 import { readFile, writeFile } from 'node:fs/promises';
 
-const UA = 'Mozilla/5.0 (KadroVar otomatik guncelleme; +https://kadrovar-app.github.io)';
+const UA = 'Mozilla/5.0 (İlankuşu otomatik guncelleme; +https://kadrovar-app.github.io)';
 const simdi = new Date().toISOString();
 const oku = async (yol, varsayilan) => { try { return JSON.parse(await readFile(yol, 'utf8')); } catch { return varsayilan; } };
 const yaz = (yol, veri) => writeFile(yol, JSON.stringify(veri, null, 1) + '\n');

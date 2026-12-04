@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KadroVar</title>
+<title>İlankuşu</title>
 <meta name="description" content="Memur ve sözleşmeli kamu personeli alım ilanları, başvuru şartları, son başvuru takvimi, anında bildirim ve KPSS tercih robotu.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="KadroVar">
+<meta property="og:site_name" content="İlankuşu">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="KadroVar: memur ve sözleşmeli personel alım ilanları">
+<meta property="og:title" content="İlankuşu: memur ve sözleşmeli personel ilanları">
 <meta property="og:description" content="Memur ve sözleşmeli kamu personeli alım ilanları, başvuru şartları, son başvuru takvimi, anında bildirim ve KPSS tercih robotu.">
 <meta property="og:url" content="https://kadrovar-app.github.io/">
-<meta property="og:image" content="https://kadrovar-app.github.io/icons/icon-512.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
+<meta property="og:image" content="https://kadrovar-app.github.io/icons/og-ilankusu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161D2D">
 <link rel="manifest" href="manifest.json">
@@ -21,13 +22,13 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="KadroVar">
+<meta name="apple-mobile-web-app-title" content="İlankuşu">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* KadroVar: kamu ilan panosu + optik form. Sol: son başvuru cetvelli ilan listesi, sağ: ilan dosyası. Robot: optik form gibi işaretlenen form, yanında sonuç. */
+/* İlankuşu: kamu ilan panosu + optik form. Sol: son başvuru cetvelli ilan listesi, sağ: ilan dosyası. Robot: optik form gibi işaretlenen form, yanında sonuç. */
 :root {
   --paper: #EEF1F6;
   --sheet: #FFFFFF;
@@ -161,7 +162,7 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; le
 .pencere p { margin: 0; color: var(--ink-2); font-size: 14px; }
 @media (min-width: 761px) { .perde { place-items: center; } }
 .marka { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-.marka svg { width: 30px; height: 30px; flex: none; }
+.marka svg, .marka img { width: 30px; height: 30px; flex: none; border-radius: 8px; }
 .marka b { font-family: var(--font-display); font-stretch: 118%; font-weight: 850; font-size: 22px; letter-spacing: -0.02em; }
 .sekmeler { display: flex; gap: 4px; flex-wrap: wrap; }
 .sekmeler a { text-decoration: none; color: var(--ink-2); font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 999px; }
@@ -849,7 +850,7 @@ a.sayac { cursor: pointer; }
   .alt-bilgi { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .tost { bottom: calc(84px + env(safe-area-inset-bottom)); }
   .marka b { font-size: 19px; }
-  .marka svg { width: 26px; height: 26px; }
+  .marka svg, .marka img { width: 26px; height: 26px; }
   .yukle-btn { padding: 7px 11px; font-size: 13px; }
 }
 @media (max-width: 420px) {
@@ -1125,9 +1126,9 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
 <body>
 <header class="ustbar">
   <div class="ustbar-ic">
-    <a class="marka" href="#ilanlar" aria-label="KadroVar ana sayfa">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><path d="M16 16 L27 9" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/><circle cx="22.5" cy="20.5" r="2.4" fill="var(--crit)"/></svg>
-      <b>KadroVar</b>
+    <a class="marka" href="#ilanlar" aria-label="İlankuşu ana sayfa">
+      <img src="icons/icon-192.png" alt="" width="30" height="30">
+      <b>İlankuşu</b>
     </a>
     <nav class="sekmeler" aria-label="Bölümler">
       <a href="#ilanlar" data-sekme="ilanlar">İlanlar</a>
@@ -1293,7 +1294,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
 </nav>
 <div class="perde" id="yukle-perde" hidden>
   <div class="pencere" role="dialog" aria-modal="true" aria-labelledby="yukle-baslik">
-    <h2 id="yukle-baslik">KadroVar'ı ana ekranına ekle</h2>
+    <h2 id="yukle-baslik">İlankuşu'nu ana ekranına ekle</h2>
     <div id="yukle-metin"></div>
     <button type="button" class="btn ana" id="yukle-kapat">Tamam</button>
   </div>
@@ -2056,7 +2057,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
   }
   async function gorselIndir(il) {
     const bicim = S.posterBicim;
-    const ad = 'kadrovar-' + il.id + (bicim === 'hikaye' ? '-hikaye' : '') + '.png';
+    const ad = 'ilankusu-' + il.id + (bicim === 'hikaye' ? '-hikaye' : '') + '.png';
     let blob = S.posterler.get(il.id + ':' + bicim) || null;
     let paylasimDenendi = false;
     // Hazır görsel varsa paylaşım menüsünü beklemeden aç (iOS dokunuştan hemen sonra ister)
@@ -2145,7 +2146,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     c.lineWidth = 4; c.strokeStyle = '#FFFFFF';
     c.beginPath(); c.arc(M + 22, 98 + U, 22, 0, Math.PI * 2); c.stroke();
     c.beginPath(); c.moveTo(M + 22, 98 + U); c.lineTo(M + 40, 86 + U); c.stroke();
-    yaziTipi(c, 850, 40, 'display', true); c.fillText('KadroVar', M + 60, 112 + U);
+    yaziTipi(c, 850, 40, 'display', true); c.fillText('İlankuşu', M + 60, 112 + U);
     // Tür etiketi
     yaziTipi(c, 700, 30, 'body');
     const etk = t.uzun;
@@ -2203,14 +2204,14 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       c.strokeStyle = '#D5DCE8'; c.lineWidth = 2; c.stroke();
       c.fillStyle = t.renk; yuvarlak(c, M + 30, cy + 35, 80, 80, 18); c.fill();
       ikonCiz(c, 'onay', M + 46, cy + 51, 48, '#FFFFFF');
-      c.fillStyle = '#131A2B'; yaziTipi(c, 800, 36, 'display'); c.fillText('Sana uygun mu? KadroVar\'da bak', M + 136, cy + 70);
+      c.fillStyle = '#131A2B'; yaziTipi(c, 800, 36, 'display'); c.fillText('Sana uygun mu? İlankuşu\'nda bak', M + 136, cy + 70);
       c.fillStyle = '#5A6478'; yaziTipi(c, 600, 28, 'body'); c.fillText('Profilini oluştur, şartlarını tek tek kontrol et.', M + 136, cy + 112);
     }
     // Alt not
     const altNot = hikaye ? H - 230 : H - 32;
     c.fillStyle = '#5A6478'; yaziTipi(c, 600, 24, 'body');
     c.fillText('Şartlar ve başvuru için resmi ilanı okuyun.', M, altNot);
-    const imza = 'KadroVar, ' + gunAyYil(simdi());
+    const imza = 'İlankuşu, ' + gunAyYil(simdi());
     c.fillText(imza, W - M - c.measureText(imza).width, altNot);
   }
   function posterHazirla(il) {
@@ -3170,10 +3171,10 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     const utc = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const gunKod = d => tf(d, { year: 'numeric' }) + tf(d, { month: '2-digit' }) + tf(d, { day: '2-digit' });
     const ad = (il.kurumKisa || il.kurum) + ': ' + (il.kadroSayisi != null ? sayi(il.kadroSayisi) + ' ' : '') + (il.posterAlt || il.baslik);
-    const aciklama = ad + '\n' + (b.yontem || '') + (il.resmiLink ? '\nResmi ilan: ' + il.resmiLink : '') + '\nKadroVar hatırlatması. Tarih ve şartlarda resmi ilan esastır.';
+    const aciklama = ad + '\n' + (b.yontem || '') + (il.resmiLink ? '\nResmi ilan: ' + il.resmiLink : '') + '\nİlankuşu hatırlatması. Tarih ve şartlarda resmi ilan esastır.';
     const olay = (uid, d, baslik, alarmlar) => {
       const tumGun = !saatVarMi(d);
-      const satir = ['BEGIN:VEVENT', 'UID:' + uid + '@kadrovar', 'DTSTAMP:' + utc(new Date())];
+      const satir = ['BEGIN:VEVENT', 'UID:' + uid + '@ilankusu', 'DTSTAMP:' + utc(new Date())];
       if (tumGun) {
         const ertesi = new Date(d.getTime() + GUN);
         satir.push('DTSTART;VALUE=DATE:' + gunKod(d), 'DTEND;VALUE=DATE:' + gunKod(ertesi));
@@ -3184,7 +3185,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       satir.push('END:VEVENT');
       return satir;
     };
-    let satirlar = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//KadroVar//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    let satirlar = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//İlankuşu//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
     const bas = tarih(b.baslangic), bit = tarih(b.bitis);
     if (bas && bas > simdi()) satirlar = satirlar.concat(olay(il.id + '-acilis', bas, 'Başvuru açılıyor: ' + ad, [[saatVarMi(bas) ? '-PT1H' : 'PT9H', 'Bugün başvurular açılıyor: ' + ad]]));
     if (bit) satirlar = satirlar.concat(olay(il.id + '-son', bit, 'Son başvuru: ' + ad, saatVarMi(bit) ? [['-P1D', 'Yarın son başvuru: ' + ad], ['-PT3H', '3 saat sonra başvuru kapanıyor: ' + ad]] : [['-PT15H', 'Yarın son başvuru: ' + ad], ['PT9H', 'Bugün son başvuru günü: ' + ad]]));
@@ -3195,7 +3196,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
   async function takvimeEkle(il) {
     if (!(il.basvuru && (il.basvuru.bitis || il.basvuru.baslangic))) { tost('Bu ilanın tarihleri henüz açıklanmadı'); return; }
     const blob = new Blob([icsMetni(il)], { type: 'text/calendar;charset=utf-8' });
-    await dosyaVer(blob, 'kadrovar-' + il.id + '.ics', { paylasma: false, basari: 'Takvim dosyası hazır; açınca telefonunun takvimine eklenir' });
+    await dosyaVer(blob, 'ilankusu-' + il.id + '.ics', { paylasma: false, basari: 'Takvim dosyası hazır; açınca telefonunun takvimine eklenir' });
   }
   // Ortak dosya verme: Claude içinde indirme izni, uygulamada paylaşım menüsü veya indirme
   async function dosyaVer(blob, ad, o) {
@@ -3207,7 +3208,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     }
     if (GOMULU) { tost('Bu görünümde indirme yapılamıyor'); return; }
     if (o.paylasma && DOSYA_PAYLASIM) {
-      try { await navigator.share({ files: [new File([blob], ad, { type: blob.type })], title: o.baslik || 'KadroVar', text: o.metin || '' }); return; }
+      try { await navigator.share({ files: [new File([blob], ad, { type: blob.type })], title: o.baslik || 'İlankuşu', text: o.metin || '' }); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
     }
     const url = URL.createObjectURL(blob);
@@ -3499,7 +3500,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     c.fillStyle = '#FFFFFF'; c.lineWidth = 4; c.strokeStyle = '#FFFFFF';
     c.beginPath(); c.arc(M + 22, 228, 22, 0, Math.PI * 2); c.stroke();
     c.beginPath(); c.moveTo(M + 22, 228); c.lineTo(M + 40, 216); c.stroke();
-    yaziTipi(c, 850, 40, 'display', true); c.fillText('KadroVar', M + 60, 242);
+    yaziTipi(c, 850, 40, 'display', true); c.fillText('İlankuşu', M + 60, 242);
     yaziTipi(c, 850, 92, 'display', true); c.fillText('Bugünün kamu', M - 4, 380); c.fillText('ilanları', M - 4, 478);
     const now = simdi();
     yaziTipi(c, 600, 38, 'body'); c.fillStyle = 'rgba(255,255,255,0.86)';
@@ -3539,7 +3540,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     const kalan = ds.length - secim.length;
     c.fillStyle = '#131A2B'; yuvarlak(c, M, H - 330, W - 2 * M, 150, 26); c.fill();
     c.fillStyle = '#FFFFFF'; yaziTipi(c, 800, 40, 'display');
-    c.fillText(kalan > 0 ? '+' + kalan + ' ilan daha KadroVar\'da' : 'Tüm şartlar KadroVar\'da', M + 34, H - 248);
+    c.fillText(kalan > 0 ? '+' + kalan + ' ilan daha İlankuşu\'nda' : 'Tüm şartlar İlankuşu\'nda', M + 34, H - 248);
     c.fillStyle = '#AEB7CA'; yaziTipi(c, 600, 28, 'body');
     const adres = !GOMULU && /^https?:/.test(location.protocol) && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1' ? location.host + location.pathname.replace(/index\.html$/, '') : 'Profilini oluştur, sana uygun ilanları gör';
     c.fillText(sigdir(adres, W - 2 * M - 68), M + 34, H - 205);
@@ -3551,14 +3552,14 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     $('#gorsel-baslik').textContent = tur === 'ozet' ? 'Günün ilanları görseli' : 'Hikâye görseli';
     perde.hidden = false;
     if (tur === 'ozet') await gunlukOzetCiz(cv); else await posterCiz(cv, il, 'hikaye');
-    const ad = tur === 'ozet' ? 'kadrovar-gunun-ilanlari.png' : 'kadrovar-' + il.id + '-hikaye.png';
+    const ad = tur === 'ozet' ? 'ilankusu-gunun-ilanlari.png' : 'ilankusu-' + il.id + '-hikaye.png';
     const btn = $('#gorsel-ver');
     btn.textContent = DOSYA_PAYLASIM && !S.dl ? 'Paylaş' : 'İndir';
     btn.hidden = !S.dl && GOMULU;
     btn.onclick = async () => {
       const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
       if (!blob) { tost('Görsel oluşturulamadı'); return; }
-      await dosyaVer(blob, ad, { paylasma: true, baslik: 'KadroVar', metin: tur === 'ozet' ? 'Bugünün kamu ilanları' : paylasimMetni(il), basari: 'Görsel kaydedildi' });
+      await dosyaVer(blob, ad, { paylasma: true, baslik: 'İlankuşu', metin: tur === 'ozet' ? 'Bugünün kamu ilanları' : paylasimMetni(il), basari: 'Görsel kaydedildi' });
     };
     $('#gorsel-kapat').focus();
   }
@@ -3764,7 +3765,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
   const ILETISIM_EPOSTA = '';
   function hataBildirHtml(il) {
     if (!ILETISIM_EPOSTA) return '';
-    const konu = encodeURIComponent('KadroVar ilan hatası: ' + il.id);
+    const konu = encodeURIComponent('İlankuşu ilan hatası: ' + il.id);
     const govde = encodeURIComponent('İlan: ' + (il.kurum || '') + ' — ' + (il.baslik || '') + '\nHatalı bilgi:\nDoğrusu ve kaynağı:\n');
     return '<p class="hata-bildir"><a href="mailto:' + ILETISIM_EPOSTA + '?subject=' + konu + '&body=' + govde + '">Bu ilanda hata mı var? Bize bildir</a></p>';
   }
@@ -3893,8 +3894,8 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       try {
         const r = await navigator.serviceWorker.ready;
         if (r.periodicSync) { const pz = await navigator.permissions.query({ name: 'periodic-background-sync' }).catch(() => null); if (!pz || pz.state === 'granted') await r.periodicSync.register('kr-ilan', { minInterval: 6 * 3600 * 1000 }).catch(() => {}); }
-        r.showNotification('KadroVar bildirimleri açık', { body: 'Yeni ilan ve takip ettiğin ilanların duyuruları burada görünecek.', icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'kr-hosgeldin' });
-      } catch (e) { new Notification('KadroVar bildirimleri açık'); }
+        r.showNotification('İlankuşu bildirimleri açık', { body: 'Yeni ilan ve takip ettiğin ilanların duyuruları burada görünecek.', icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', tag: 'kr-hosgeldin' });
+      } catch (e) { new Notification('İlankuşu bildirimleri açık'); }
       if ($('#ar-b-telefon')) araclarCiz('bildirim'); bildirimSeritGuncelle(); osEtiketGuncelle();
       if (!aktifProfil()) { tost('Bildirimler açıldı. Sadece sana uygun ilanlar için profilini oluştur.'); try { localStorage.removeItem('kr-hp-erte'); } catch (e) {} hizliProfilGuncelle(); const hp = $('#hizli-profil'); if (hp && !hp.hidden) hp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       else tost('Telefon bildirimi açıldı. Profiline uyan yeni ilanlar için haber vereceğiz.');
@@ -4077,8 +4078,8 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
   }
 
   /* ---------- Anında telefon bildirimi (OneSignal web push; yalnızca yayındaki uygulamada) ---------- */
-  // Yayındaki adresler: GitHub Pages ve (bağlanınca) kadrovar.com. Bildirim ve istatistik yalnız bunlarda çalışır.
-  const YAYIN = ['kadrovar-app.github.io', 'kadrovar.com', 'www.kadrovar.com'].includes(location.hostname);
+  // Yayındaki adresler: GitHub Pages ve (bağlanınca) ilankusu.com. Bildirim ve istatistik yalnız bunlarda çalışır.
+  const YAYIN = ['kadrovar-app.github.io', 'ilankusu.com', 'www.ilankusu.com'].includes(location.hostname);
   const OS_APP_ID = '45fa98e4-e855-459f-8f2f-b2826e92be55';
   let osHazir = null;
   if (YAYIN) {
@@ -4291,7 +4292,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     kb.innerHTML = (cevrimdisi ? '<span class="cevrimdisi">Çevrimdışı</span>' : '') + '<span class="nabiz" aria-hidden="true"></span><span><span class="k-etiket">Son kontrol </span>' + (son ? esc(gunAyKisa(son) + ' ' + saat(son)) : '–') + '</span>' + (sonraki && sonraki > simdi() ? '<span class="sonraki">Sonraki ' + esc((gunNo(sonraki) === gunNo(simdi()) ? '' : gunAyKisa(sonraki) + ' ') + saat(sonraki)) + '</span>' : '');
     if (MASAUSTU && S.sonYukleme) kb.insertAdjacentHTML('beforeend', '<span class="k-yenilendi">· yenilendi ' + esc(saat(new Date(S.sonYukleme))) + '</span>');
     kb.title = (cevrimdisi ? 'Çevrimdışısın; son kaydedilen ilanlar gösteriliyor. ' : '') + 'Son kontrol ' + (son ? gunAyKisa(son) + ' ' + saat(son) : '–') + '. Yenilemek için dokun.';
-    $('#alt-bilgi').innerHTML = '<p>KadroVar resmî bir kurum sitesi değildir. İlanlar resmî kaynaklardan derlenir: ' + (m.kaynaklar || []).map(k => '<a href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(k.ad) + '</a>').join(', ') + '. Her ilanda resmî ilan metninin bağlantısı var.</p>' +
+    $('#alt-bilgi').innerHTML = '<p>İlankuşu resmî bir kurum sitesi değildir. İlanlar resmî kaynaklardan derlenir: ' + (m.kaynaklar || []).map(k => '<a href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(k.ad) + '</a>').join(', ') + '. Her ilanda resmî ilan metninin bağlantısı var.</p>' +
       '<p>Yeni ilanlar ' + esc(m.kontrolSikligi || 'düzenli aralıklarla') + ' kontrol edilip eklenir. Tarih ve şartlarda her zaman resmi ilan metni esastır.</p>' +
       '<p><a href="kur.html" target="_blank" rel="noopener">Telefona ekleme rehberi (iPhone / Android)</a> — arkadaşına bu bağlantıyı gönderebilirsin.</p>' +
       '<p>Gizlilik: Profilin yalnızca bu cihazda saklanır. Uygulamayı geliştirmek için çerezsiz ve anonim kullanım istatistiği tutulur; adın, iletişim bilgin, tam doğum tarihin ve tam puanın gönderilmez, yalnızca yaş ve puan aralığı gibi kimseyi tanımlamayan özetler sayılır.' + (ISTAT_ACIK ? ' <button type="button" class="istat-dugme" id="istat-dugme">' + (istatKapali() ? 'Anonim istatistik kapalı · aç' : 'Anonim istatistik açık · kapat') + '</button>' : '') + '</p>' +
@@ -4429,7 +4430,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
       btn.hidden = !goster;
     };
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.kurulumOlayi = e; guncelle(); });
-    window.addEventListener('appinstalled', () => { istatistik('kurulum'); S.kurulumOlayi = null; btn.hidden = true; kurulumKapat(); tost('KadroVar ana ekranına eklendi'); });
+    window.addEventListener('appinstalled', () => { istatistik('kurulum'); S.kurulumOlayi = null; btn.hidden = true; kurulumKapat(); tost('İlankuşu ana ekranına eklendi'); });
     btn.addEventListener('click', async () => {
       if (S.kurulumOlayi) {
         const olay = S.kurulumOlayi; S.kurulumOlayi = null;
@@ -4446,10 +4447,10 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
   function kurulumAc() {
     const ipad = IOS && !/iphone|ipod/i.test(navigator.userAgent);
     const adimlar = IOS
-      ? ['Safari\'de (veya Chrome\'da) ' + (ipad ? 'adres çubuğunun yanındaki' : 'alttaki') + ' <b>Paylaş</b> düğmesine dokun (yukarı oklu kare).', 'Listeyi kaydırıp <b>Ana Ekrana Ekle</b>\'ye dokun.', 'Sağ üstteki <b>Ekle</b>\'ye dokun. KadroVar simgesi ana ekranında belirir.']
+      ? ['Safari\'de (veya Chrome\'da) ' + (ipad ? 'adres çubuğunun yanındaki' : 'alttaki') + ' <b>Paylaş</b> düğmesine dokun (yukarı oklu kare).', 'Listeyi kaydırıp <b>Ana Ekrana Ekle</b>\'ye dokun.', 'Sağ üstteki <b>Ekle</b>\'ye dokun. İlankuşu simgesi ana ekranında belirir.']
       : MAC_SAFARI
         ? ['Safari menüsünden <b>Dosya</b>\'yı aç.', '<b>Dock\'a Ekle</b>\'yi seç ve <b>Ekle</b>\'ye tıkla.']
-        : ['Tarayıcı menüsünü aç (sağ üstteki üç nokta).', '<b>Uygulamayı yükle</b> veya <b>Ana ekrana ekle</b>\'yi seç.', 'Onayla. KadroVar ayrı bir uygulama olarak açılır.'];
+        : ['Tarayıcı menüsünü aç (sağ üstteki üç nokta).', '<b>Uygulamayı yükle</b> veya <b>Ana ekrana ekle</b>\'yi seç.', 'Onayla. İlankuşu ayrı bir uygulama olarak açılır.'];
     $('#yukle-metin').innerHTML = '<ol>' + adimlar.map(a => '<li>' + a + '</li>').join('') + '</ol><p>Yüklenen uygulama tam ekran açılır; internet yokken de son kaydedilen ilanları ve tercih robotunu kullanabilirsin.</p>';
     $('#yukle-perde').hidden = false;
     $('#yukle-kapat').focus();
@@ -4485,7 +4486,7 @@ li[data-dtur="itiraz"] .ar-dtur { background: #E8720C; } li[data-dtur="belge"] .
     if (!yeni.length) { el.innerHTML = ''; return; }
     const acik = el.open;
     const zaman = S.canli.zaman ? new Date(S.canli.zaman) : null;
-    el.innerHTML = '<summary>Kariyer Kapısı\'nda ' + yeni.length + ' yeni ilan var, KadroVar\'a henüz eklenmedi</summary><ul>' +
+    el.innerHTML = '<summary>Kariyer Kapısı\'nda ' + yeni.length + ' yeni ilan var, İlankuşu\'na henüz eklenmedi</summary><ul>' +
       yeni.map(x => '<li><a href="https://kariyerkapisi.gov.tr/IlanDetay?i=' + encodeURIComponent(x.guid) + '" target="_blank" rel="noopener">' + esc(x.ilanBaslik || x.kurumAdi || 'İlan') + '</a>' +
         (x.bitTarih ? '<span>Son başvuru ' + esc(gunAyKisa(new Date(String(x.bitTarih).slice(0, 19) + '+03:00'))) + '</span>' : '') + '</li>').join('') + '</ul>' +
       '<p class="canli-not">Bu liste Kariyer Kapısı\'ndan ' + (MASAUSTU ? 'saat başı' : 'günde birkaç kez') + ' kendiliğinden alınır' + (zaman && !isNaN(zaman) ? ' (son alım ' + esc(saat(zaman)) + ')' : '') + '. İlan incelenip şartlarıyla eklenince ilan listesinde görünür.</p>';

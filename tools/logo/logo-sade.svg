@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150"><rect width="150" height="150" rx="34" fill="#F4E3C3"/><g transform="translate(0.0,0.0) scale(1.0)"><g transform="translate(1,3) scale(0.95)"><g fill="#E2C998"><circle cx="18" cy="22" r="2"/><circle cx="42" cy="12" r="1.6"/><circle cx="132" cy="20" r="2"/><circle cx="20" cy="134" r="1.8"/><circle cx="130" cy="132" r="2"/><circle cx="110" cy="138" r="1.6"/><circle cx="140" cy="100" r="1.6"/><circle cx="10" cy="54" r="1.6"/></g>
+<g stroke="#2B2118" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M70,114 L66,128 M60,128 H72"/><path d="M88,112 L90,128 M84,128 H96"/></g>
+<polygon points="2,50 50,52 44,112" fill="#4C7FE8" stroke="#2B2118" stroke-width="2.4" stroke-linejoin="round"/>
+<g transform="rotate(-7 76 92)">
+<rect x="36" y="69" width="80" height="46" rx="3" fill="#FF7F98" stroke="#2B2118" stroke-width="2.4"/>
+<rect x="66" y="64" width="20" height="8" fill="#FFF6E0" stroke="#2B2118" stroke-width="1.2" transform="rotate(4 76 68)"/>
+</g>
+<g transform="rotate(14 82 46)">
+<rect x="56" y="22" width="52" height="48" rx="3" fill="#FFD43D" stroke="#2B2118" stroke-width="2.4"/>
+<path d="M66,58 q16,4 32,0" fill="none" stroke="#E2312B" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="73" y="17" width="18" height="8" fill="#FFF6E0" stroke="#2B2118" stroke-width="1.2" transform="rotate(-6 82 21)"/>
+</g>
+<polygon points="98,52 136,67 102,96" fill="#5FCB9C" stroke="#2B2118" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="133,61 149,70 132,79" fill="#FF8A1F" stroke="#2B2118" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="113" cy="70" r="7.5" fill="#E2312B" stroke="#2B2118" stroke-width="2.2"/>
+<circle cx="111" cy="67.8" r="2.4" fill="#FFC2B8"/>
+</g></g></svg>

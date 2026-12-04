@@ -1,6 +1,6 @@
 {
-  "name": "KadroVar: Kamu İlanları ve KPSS Tercih Robotu",
-  "short_name": "KadroVar",
+  "name": "İlankuşu: Kamu İlanları ve KPSS Tercih Robotu",
+  "short_name": "İlankuşu",
   "description": "Memur ve sözleşmeli kamu personeli alım ilanları, başvuru şartları, son başvuru takvimi, anında bildirim ve KPSS tercih robotu.",
   "lang": "tr",
   "dir": "ltr",
@@ -9,7 +9,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#EEF1F6",
+  "background_color": "#F4E3C3",
   "theme_color": "#FFFFFF",
   "categories": ["education", "productivity", "government"],
   "icons": [
