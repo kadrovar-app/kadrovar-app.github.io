@@ -1,7 +1,7 @@
 {
   "meta": {
-    "sonKontrol": "2026-12-04T17:05:00+03:00",
-    "sonrakiKontrol": "2026-12-04T21:00:00+03:00",
+    "sonKontrol": "2026-12-04T22:55:00+03:00",
+    "sonrakiKontrol": "2026-12-05T09:00:00+03:00",
     "kontrolSikligi": "her gün 09.00, 17.00 ve 21.00",
     "kaynaklar": [
       {
@@ -7095,6 +7095,105 @@
         {
           "ad": "Gerede Belediyesi",
           "url": "https://www.gerede.bel.tr"
+        }
+      ]
+    },
+    {
+      "id": "egm-sozlesmeli-pilot-1",
+      "kurum": "Emniyet Genel Müdürlüğü",
+      "kurumKisa": "EGM",
+      "kurumTuru": "Bakanlık bağlı kuruluşu",
+      "ikon": "shield",
+      "baslik": "Sözleşmeli uçak pilotu alımı",
+      "kadroSayisi": 1,
+      "posterAlt": "sözleşmeli pilot",
+      "tur": "kpsssiz",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel (merkez teşkilatı, Polis Havacılık)",
+      "ogrenim": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": false,
+        "aciklama": "KPSS şartı yok; sözlü ve/veya uygulamalı sınavla seçilir."
+      },
+      "yas": {
+        "aciklama": "İlanda yaş sınırı belirtilmemiş; 657 sayılı Kanun'un 48. maddesindeki genel şartlar aranır.",
+        "kurallar": []
+      },
+      "bolumTags": [],
+      "bolumAciklama": "Öğrenim düzeyi şartı yok; pilotluk lisansı ve uçuş deneyimi aranır.",
+      "sartlar": [
+        "Pilotluk lisansına sahip olmak.",
+        "Turbofan motorlu uçaklarda en az 300 saati 1. pilot (PIC) olmak üzere toplam en az 2.000 saat uçuş.",
+        "Tercihen Cessna Citation XLS+ veya çok pilota sertifikalı turbofan uçak tiplerinde kaptan pilot olmak.",
+        "ICAO Annex 1 / JAR FCL-3 ticari pilot sağlık şartları; Sınıf 1 'uçuşa elverişlidir' sağlık kurulu raporu (sınava gelirken).",
+        "Askerlik hizmetini yapmış veya tamamlamış sayılmak; tüm uçuşlarda görevlendirmeyi kabul etmek.",
+        "EGM sitesindeki 'Sözleşmeli Pilot Nitelikleri' formunu doldurup başvuruya yüklemek."
+      ],
+      "dagilim": [
+        "Sözleşmeli uçak pilotu (tam zamanlı), merkez teşkilatı: 1"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-14T00:01:00+03:00",
+        "bitis": "2026-12-18T23:59:00+03:00",
+        "yontem": "e-Devlet'te 'Emniyet Genel Müdürlüğü - Kariyer Kapısı Kamu İşe Alım' hizmeti ya da Kariyer Kapısı üzerinden; şahsen, kargo veya posta ile başvuru kabul edilmez.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=9e1c1ab0-0c95-417a-989a-6a18168c1f8a"
+      },
+      "secim": "Şartları taşıyanlar sözlü ve/veya uygulamalı sınava çağrılır; sıralama sınav puanına göre yapılır. Sınav yeri ve tarihi Kariyer Kapısı'nda duyurulur.",
+      "takvim": [
+        {
+          "tarih": "2026-12-14T00:01:00+03:00",
+          "olay": "Başvuru başlıyor"
+        },
+        {
+          "tarih": "2026-12-18T23:59:00+03:00",
+          "olay": "Son başvuru"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "KPSS",
+          "d": "Yok"
+        },
+        {
+          "e": "Şart",
+          "d": "Pilot lisansı, 2.000 saat"
+        },
+        {
+          "e": "Sınav",
+          "d": "Sözlü/uygulamalı"
+        },
+        {
+          "e": "Başvuru",
+          "d": "14–18 Aralık"
+        }
+      ],
+      "iller": [
+        "Ankara"
+      ],
+      "yerNot": "Emniyet Genel Müdürlüğü merkez teşkilatı; EGM'nin uygun göreceği Polis Havacılık birimlerinde görev.",
+      "eklenme": "2026-12-04",
+      "resmi": {
+        "baslik": "Emniyet Genel Müdürlüğü - Sözleşmeli Pilot (Uçak) Alım İlanı",
+        "yayin": "Kariyer Kapısı",
+        "tarih": "2026-12-04",
+        "metinUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=9e1c1ab0-0c95-417a-989a-6a18168c1f8a",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=9e1c1ab0-0c95-417a-989a-6a18168c1f8a",
+        "ekler": [],
+        "kontrol": "2026-12-04"
+      },
+      "resmiLink": "https://kariyerkapisi.gov.tr/IlanDetay?i=9e1c1ab0-0c95-417a-989a-6a18168c1f8a",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=9e1c1ab0-0c95-417a-989a-6a18168c1f8a"
+        },
+        {
+          "ad": "Emniyet Genel Müdürlüğü",
+          "url": "https://www.egm.gov.tr"
         }
       ]
     }
