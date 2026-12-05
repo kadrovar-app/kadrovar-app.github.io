@@ -8,7 +8,7 @@ const d = JSON.parse(readFileSync(yol, 'utf8'));
 // Resmî sayılan alan adları: kamu uzantıları ve kamu tüzel kişiliği olan kurumların kendi alan adları
 const RESMI_UZANTI = ['.gov.tr', '.bel.tr', '.edu.tr', '.tsk.tr', '.pol.tr', '.k12.tr'];
 const RESMI_ALAN = new Set([
-  'dika.org.tr', 'iski.istanbul', 'turkak.org.tr', 'istka.org.tr', 'oka.org.tr', 'doka.org.tr', 'oran.org.tr', 'zafer.org.tr'
+  'dika.org.tr', 'iski.istanbul', 'zeytinburnu.istanbul', 'turkak.org.tr', 'istka.org.tr', 'oka.org.tr', 'doka.org.tr', 'oran.org.tr', 'zafer.org.tr'
 ]);
 const YASAK = ['memurlar.net', 'kadroatlasi', 'kamuilan', 'isinolsa', 'milligazete', 'politikam', 'haber', 'memurlarnet', 'kamudanhaber', 'sozcu', 'hurriyet', 'sabah.com', 'ntv.com', 'cnnturk', 'aa.com.tr'];
 
