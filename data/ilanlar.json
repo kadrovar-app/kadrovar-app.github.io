@@ -1,7 +1,7 @@
 {
   "meta": {
-    "sonKontrol": "2026-12-06T21:05:00+03:00",
-    "sonrakiKontrol": "2026-12-07T09:00:00+03:00",
+    "sonKontrol": "2026-12-07T12:20:00+03:00",
+    "sonrakiKontrol": "2026-12-07T17:00:00+03:00",
     "kontrolSikligi": "her gün 09.00, 17.00 ve 21.00",
     "kaynaklar": [
       {
@@ -6436,7 +6436,7 @@
         "bitis": "2026-12-23T23:59:00+03:00",
         "yontem": "e-Devlet üzerinden Kültür ve Turizm Bakanlığı hizmetiyle ya da Kariyer Kapısı (kariyerkapisi.gov.tr/isealim) üzerinden elektronik ortamda.",
         "adres": "kariyerkapisi.gov.tr",
-        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=6d916fc5-05d8-4480-b0ba-fde8bce2c571"
       },
       "secim": "KPSS puan sırasına göre her bölüm için kadronun 4 katı aday Ankara'da yapılacak sözlü sınava çağrılır. Başarı için kurul üyelerinin verdiği puanların ortalaması en az 70 olmalı; asil aday sayısının yarısı kadar yedek belirlenir.",
       "takvim": [],
@@ -6468,7 +6468,13 @@
         "tarih": "2026-11-24",
         "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261124-4-6.pdf",
         "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
-        "kontrol": "2026-11-25"
+        "kontrol": "2026-11-25",
+        "ekler": [
+          {
+            "ad": "İlan ve başvuru — Kariyer Kapısı",
+            "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=6d916fc5-05d8-4480-b0ba-fde8bce2c571"
+          }
+        ]
       },
       "kaynaklar": [
         {
@@ -7556,6 +7562,259 @@
         {
           "ad": "Basın İlan Kurumu ilan portalı",
           "url": "https://www.ilan.gov.tr"
+        }
+      ]
+    },
+    {
+      "id": "kgm-mufettis-yrd-2",
+      "kurum": "Karayolları Genel Müdürlüğü",
+      "kurumKisa": "KGM",
+      "kurumTuru": "Genel Müdürlük",
+      "ikon": "building",
+      "baslik": "Müfettiş yardımcılığı giriş sınavı",
+      "kadroSayisi": 2,
+      "posterAlt": "müfettiş yardımcısı",
+      "tur": "kpssli",
+      "sadeceDuzey": true,
+      "statu": "657 sayılı Kanun 4/A kadrolu memur (GİH, 9. derece), Teftiş Kurulu Başkanlığı",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P2",
+          "P48"
+        ],
+        "taban": 80,
+        "yil": "2025 veya 2026 KPSS (A)",
+        "aciklama": "İnşaat mühendisliği: KPSS P2 en az 80. Hukuk, iktisat, siyasal bilgiler, işletme, İİBF: KPSS P48 en az 80. Kadronun 5 katı aday sözlü sınava çağrılır."
+      },
+      "yas": {
+        "aciklama": "Sınavın yapıldığı yılın 1 Ocak günü itibarıyla 35 yaşını doldurmamış olmak (sınav 2027'de: 1 Ocak 1992 ve sonrası doğanlar).",
+        "kurallar": [
+          {
+            "ogrenim": "lisans",
+            "enErken": "1992-01-01",
+            "metin": "1 Ocak 1992 ve sonrası doğanlar"
+          }
+        ]
+      },
+      "bolumTags": [
+        "iibf",
+        "hukuk",
+        "muhendislik"
+      ],
+      "bolumAciklama": "1 kadro inşaat mühendisliği; 1 kadro hukuk, iktisat, siyasal bilgiler, işletme veya iktisadi ve idari bilimler fakültesi mezunları.",
+      "sartlar": [
+        "Son beş yıl içinde YDS/e-YDS İngilizceden en az 60 puan ya da ÖSYM'nin eşdeğer saydığı belge.",
+        "Erkek adaylar için askerlikle ilişiği olmamak.",
+        "Sağlık durumunun yurdun her yerinde görev ve yolculuk yapmaya elverişli olduğunu beyan etmek.",
+        "Elle yazılmış özgeçmiş taranarak Kariyer Kapısı'na yüklenir."
+      ],
+      "dagilim": [
+        "Müfettiş yardımcısı — inşaat mühendisliği (P2 ≥ 80): 1",
+        "Müfettiş yardımcısı — hukuk/iktisat/siyasal/işletme/İİBF (P48 ≥ 80): 1"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-07T09:00:00+03:00",
+        "bitis": "2026-12-18T23:59:00+03:00",
+        "yontem": "e-Devlet'te 'Karayolları Genel Müdürlüğü - Kariyer Kapısı Kamu İşe Alım' hizmeti ya da Kariyer Kapısı üzerinden.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=4799e236-0689-457d-bc93-4f3117dd773f"
+      },
+      "secim": "KPSS puan sırasına göre kadronun 5 katı aday sözlü giriş sınavına çağrılır; liste Kariyer Kapısı ve kgm.gov.tr'de ilan edilir.",
+      "takvim": [
+        {
+          "tarih": "2026-12-07T09:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2026-12-18T23:59:00+03:00",
+          "olay": "Son başvuru"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "İnşaat müh., hukuk, İİBF"
+        },
+        {
+          "e": "KPSS",
+          "d": "P2/P48 en az 80"
+        },
+        {
+          "e": "Dil",
+          "d": "YDS 60"
+        },
+        {
+          "e": "Son başvuru",
+          "d": "18 Aralık"
+        }
+      ],
+      "iller": [
+        "Ankara"
+      ],
+      "yerNot": "KGM Teftiş Kurulu Başkanlığı, Ankara (görev yurt genelinde).",
+      "eklenme": "2026-12-07",
+      "resmi": {
+        "baslik": "Karayolları Genel Müdürlüğünden: Müfettiş Yardımcılığı Giriş Sınavı İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-07",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261207-4-1.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=4799e236-0689-457d-bc93-4f3117dd773f",
+        "ekler": [
+          {
+            "ad": "İlan ve başvuru — Kariyer Kapısı",
+            "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=4799e236-0689-457d-bc93-4f3117dd773f"
+          }
+        ],
+        "kontrol": "2026-12-07"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261207-4-1.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Resmî Gazete",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261207-4-1.pdf"
+        },
+        {
+          "ad": "İlan ve başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=4799e236-0689-457d-bc93-4f3117dd773f"
+        }
+      ]
+    },
+    {
+      "id": "tob-uzman-yrd-24",
+      "kurum": "Tarım ve Orman Bakanlığı",
+      "kurumKisa": "Tarım ve Orman",
+      "kurumTuru": "Bakanlık",
+      "ikon": "building",
+      "baslik": "Tarım ve orman uzman yardımcılığı yarışma sınavı",
+      "kadroSayisi": 24,
+      "posterAlt": "uzman yardımcısı",
+      "tur": "kpssli",
+      "sadeceDuzey": true,
+      "statu": "657 sayılı Kanun 4/A kadrolu memur (GİH, 8-9. derece)",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3",
+          "P12",
+          "P14",
+          "P19",
+          "P24",
+          "P29",
+          "P39",
+          "P1"
+        ],
+        "taban": 70,
+        "yil": "2025 veya 2026 KPSS",
+        "aciklama": "Bölüme göre belirlenen puan türünden en az 70. Kontenjanın 10 katı aday yazılı sınava çağrılır."
+      },
+      "yas": {
+        "aciklama": "Sınavın yapıldığı yılın 1 Ocak günü itibarıyla 35 yaşını doldurmamış olmak (sınav 2027'de: 1 Ocak 1992 ve sonrası doğanlar).",
+        "kurallar": [
+          {
+            "ogrenim": "lisans",
+            "enErken": "1992-01-01",
+            "metin": "1 Ocak 1992 ve sonrası doğanlar"
+          }
+        ]
+      },
+      "bolumTags": [
+        "muhendislik",
+        "veteriner",
+        "istatistik",
+        "matematik",
+        "iibf",
+        "bilisim"
+      ],
+      "bolumAciklama": "Ziraat mühendisliği (6, P3), gıda mühendisliği (2, P3), veterinerlik (6, P3), istatistik (4, P12), kamu yönetimi/iktisat/maliye/işletme/çalışma ekonomisi/siyaset bilimi (3, P14-P19-P24-P29-P39), matematik (1, P1), bilgisayar mühendisliği (2, P3).",
+      "sartlar": [
+        "Son beş yıl içinde YDS/e-YDS İngilizce, Rusça veya Çinceden en az (D) düzeyi ya da eşdeğer belge.",
+        "Nitelik tablosundaki alanlardan yalnız birine başvurulabilir.",
+        "Örnek özgeçmiş doldurulup Kariyer Kapısı'na yüklenir."
+      ],
+      "dagilim": [
+        "Ziraat mühendisliği (P3): 6",
+        "Veteriner (P3): 6",
+        "İstatistik (P12): 4",
+        "Kamu yönetimi, iktisat, maliye, işletme, çalışma ekonomisi, siyaset bilimi: 3",
+        "Gıda mühendisliği (P3): 2",
+        "Bilgisayar mühendisliği (P3): 2",
+        "Matematik (P1): 1"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-14T09:00:00+03:00",
+        "bitis": "2026-12-31T17:00:00+03:00",
+        "yontem": "Kariyer Kapısı üzerinden elektronik başvuru; posta veya şahsen başvuru kabul edilmez.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=0c36199b-a675-4ed5-b418-7df9decea6fa"
+      },
+      "secim": "Yazılı (21 Şubat 2027, Ankara; en az 70 puan) ve sözlü sınav. Yazılı sınava çağrılanlar tarimorman.gov.tr'de sınavdan en az 10 gün önce ilan edilir.",
+      "takvim": [
+        {
+          "tarih": "2026-12-14T09:00:00+03:00",
+          "olay": "Başvuru başlıyor"
+        },
+        {
+          "tarih": "2026-12-31T17:00:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2027-02-21T10:00:00+03:00",
+          "olay": "Yazılı sınav (Ankara)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lisans (7 alan)"
+        },
+        {
+          "e": "KPSS",
+          "d": "en az 70"
+        },
+        {
+          "e": "Dil",
+          "d": "YDS (D)"
+        },
+        {
+          "e": "Son başvuru",
+          "d": "31 Aralık"
+        }
+      ],
+      "iller": [
+        "Ankara"
+      ],
+      "yerNot": "Tarım ve Orman Bakanlığı merkez teşkilatı, Ankara.",
+      "eklenme": "2026-12-07",
+      "resmi": {
+        "baslik": "Tarım ve Orman Bakanlığından: Tarım ve Orman Uzman Yardımcılığı Yarışma Sınav İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-07",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261207-4-2.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=0c36199b-a675-4ed5-b418-7df9decea6fa",
+        "ekler": [
+          {
+            "ad": "İlan ve başvuru — Kariyer Kapısı",
+            "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=0c36199b-a675-4ed5-b418-7df9decea6fa"
+          }
+        ],
+        "kontrol": "2026-12-07"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261207-4-2.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Resmî Gazete",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261207-4-2.pdf"
+        },
+        {
+          "ad": "İlan ve başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=0c36199b-a675-4ed5-b418-7df9decea6fa"
         }
       ]
     }
