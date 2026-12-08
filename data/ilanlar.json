@@ -824,7 +824,7 @@
       ],
       "basvuru": {
         "baslangic": "2026-12-21T00:00:00+03:00",
-        "bitis": "2026-12-28T23:59:59+03:00",
+        "bitis": "2026-12-28T23:59:00+03:00",
         "yontem": "e-Devlet üzerindeki İSKİ başvuru ekranından; posta veya şahsen kabul edilmez.",
         "adres": "iski.istanbul",
         "adresUrl": "https://www.iski.istanbul"
@@ -2051,8 +2051,8 @@
         "kurallar": [
           {
             "ogrenim": "lisans",
-            "enErken": "1980-12-11",
-            "metin": "son başvuru günü (10 Aralık 2026) itibarıyla 45 yaşından gün almamış olanlar"
+            "enErken": "1981-12-10",
+            "metin": "son başvuru günü (10 Aralık 2026) itibarıyla 45 yaşından gün almamış olanlar (10 Aralık 1981 ve sonrası doğanlar)"
           }
         ]
       },
@@ -2190,8 +2190,8 @@
         "kurallar": [
           {
             "ogrenim": "lisans",
-            "enGec": "2008-11-26",
-            "metin": "başvuru tarihinde 18 yaşını tamamlamış olanlar"
+            "enGec": "2008-12-25",
+            "metin": "son başvuru tarihinde (25 Aralık 2026) 18 yaşını tamamlamış olanlar"
           }
         ]
       },
@@ -2274,346 +2274,6 @@
           "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261126-4-10.pdf"
         }
       ]
-    },
-    {
-      "id": "sayistay-bilisim-16",
-      "kurum": "Sayıştay Başkanlığı",
-      "kurumKisa": "Sayıştay",
-      "kurumTuru": "Anayasal kurum",
-      "ikon": "code",
-      "baslik": "Sözleşmeli çözümleyici ve programcı alımı",
-      "kadroSayisi": 16,
-      "posterAlt": "bilişim personeli",
-      "tur": "kpssli",
-      "statu": "Sözleşmeli bilişim personeli",
-      "ogrenim": [
-        "onlisans",
-        "lisans"
-      ],
-      "kpss": {
-        "gerekli": true,
-        "puanTurleri": [
-          "P1",
-          "P93"
-        ],
-        "taban": 60,
-        "yil": "2026 KPSS",
-        "aciklama": "Lisans mezunları KPSSP1, önlisans mezunları KPSSP93 puan türünden en az 60."
-      },
-      "yas": {
-        "aciklama": "İlanda ayrıca yaş sınırı belirtilmemiş.",
-        "kurallar": []
-      },
-      "bolumTags": [
-        "bilisim",
-        "muhendislik",
-        "matematik",
-        "istatistik",
-        "iibf",
-        "bilgisayar"
-      ],
-      "bolumAciklama": "Çözümleyici ve lisans programcı için bilgisayar, elektrik-elektronik, endüstri mühendisliği, matematik, istatistik ve ilanda sayılan diğer bölümler; önlisans programcı için bilgisayar programcılığıyla ilgili programlar.",
-      "sartlar": [
-        "En az iki programlama dili bildiğini belgelemek (biri güncel olmalı).",
-        "İlanda yabancı dil belgesi şartı da var; düzeyi resmi metinden kontrol edin.",
-        "Emeklilik veya yaşlılık aylığı almıyor olmak.",
-        "Yalnızca bir pozisyona başvurulabilir."
-      ],
-      "dagilim": [
-        "Sözleşmeli çözümleyici: 3",
-        "Sözleşmeli programcı (lisans): 9",
-        "Sözleşmeli programcı (önlisans): 4"
-      ],
-      "basvuru": {
-        "baslangic": "2026-11-11T00:00:00+03:00",
-        "bitis": "2026-11-25T23:59:00+03:00",
-        "yontem": "e-Devlet üzerinden Kariyer Kapısı Kamu İşe Alım. Şahsen veya posta ile başvuru kabul edilmez.",
-        "adres": "kariyerkapisi.gov.tr",
-        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=ff6084a1-bbdd-45d7-b62e-a649a026a2b2"
-      },
-      "secim": "KPSS sıralamasına göre pozisyon sayısının 10 katı aday sözlü sınava çağrılır; sözlüde 70 ve üzeri başarılı sayılır.",
-      "takvim": [],
-      "kisa": [
-        {
-          "e": "Öğrenim",
-          "d": "Önlisans ve lisans"
-        },
-        {
-          "e": "KPSS",
-          "d": "P1 / P93 en az 60"
-        },
-        {
-          "e": "Şart",
-          "d": "2 programlama dili"
-        },
-        {
-          "e": "Başvuru",
-          "d": "Kariyer Kapısı"
-        }
-      ],
-      "kaynaklar": [
-        {
-          "ad": "Resmî ilan metni — Kariyer Kapısı, 10 Kasım 2026",
-          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=ff6084a1-bbdd-45d7-b62e-a649a026a2b2"
-        },
-        {
-          "ad": "Başvuru sayfası",
-          "url": "https://www.turkiye.gov.tr/sayistay-kariyer-kapisi-kamu-ise-alim"
-        },
-        {
-          "ad": "Resmî Gazete ilanı (PDF, 10 Kasım 2026)",
-          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261110-4-2.pdf"
-        }
-      ],
-      "resmiLink": "https://kariyerkapisi.gov.tr/IlanDetay?i=ff6084a1-bbdd-45d7-b62e-a649a026a2b2",
-      "eklenme": "2026-11-10",
-      "iller": [
-        "Ankara"
-      ],
-      "resmi": {
-        "baslik": "Sözleşmeli Çözümleyici & Sözleşmeli Programcı Alım İlanı",
-        "yayin": "Kariyer Kapısı",
-        "tarih": "2026-11-10",
-        "metinUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=ff6084a1-bbdd-45d7-b62e-a649a026a2b2",
-        "ilanNo": "ILN00002999",
-        "basvuruUrl": "https://www.turkiye.gov.tr/sayistay-kariyer-kapisi-kamu-ise-alim",
-        "ekler": [
-          {
-            "ad": "Resmî Gazete ilanı (PDF, 10 Kasım 2026)",
-            "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261110-4-2.pdf"
-          }
-        ],
-        "kontrol": "2026-11-23"
-      }
-    },
-    {
-      "id": "sahil-guvenlik-memur-10",
-      "kurum": "İçişleri Bakanlığı Sahil Güvenlik Komutanlığı",
-      "kurumKisa": "Sahil Güvenlik",
-      "kurumTuru": "Komutanlık",
-      "ikon": "anchor",
-      "baslik": "Devlet memuru alımı",
-      "kadroSayisi": 10,
-      "posterAlt": "devlet memuru",
-      "tur": "kpssli",
-      "statu": "Devlet memuru (açıktan atama)",
-      "ogrenim": [
-        "onlisans",
-        "lisans"
-      ],
-      "kpss": {
-        "gerekli": true,
-        "puanTurleri": [
-          "P3",
-          "P93"
-        ],
-        "taban": null,
-        "yil": "2026 KPSS",
-        "aciklama": "Mali işler uzmanı, psikolog, yabancı dil öğretmeni ve tedarik uzmanı için KPSSP3; video montaj teknikeri ve muhasebeci için KPSSP93. Asgari puan kılavuzda."
-      },
-      "yas": {
-        "aciklama": "Son başvuru gününde 18 yaşını tamamlamış (27 Kasım 2008 ve öncesi doğumlu) ve 1 Ocak 2026 itibarıyla 36 yaşından gün almamış olmak (ilana göre 1 Ocak 1991 ve sonrası doğanlar).",
-        "kurallar": [
-          {
-            "ogrenim": "*",
-            "enErken": "1991-01-01",
-            "enGec": "2008-11-27"
-          }
-        ]
-      },
-      "bolumTags": [],
-      "bolumAciklama": "Kadroya göre aranan bölümler kılavuzda (sg.gov.tr).",
-      "sartlar": [
-        "657 sayılı Kanun kapsamında daha önce memur olarak çalışmamış olmak veya 97. maddedeki süreleri doldurmuş olmak.",
-        "Daha önce sözleşmeli subay, astsubay, uzman erbaş ya da sözleşmeli er olarak sözleşmesi idarece tek taraflı feshedilmemiş ve hâlen bu statüde çalışmıyor olmak.",
-        "Askerlik durumu uygun olmak.",
-        "Kılavuzdaki kadro niteliklerini taşımak."
-      ],
-      "dagilim": [
-        "Mali işler uzmanı (merkez/taşra)",
-        "Psikolog (merkez/taşra)",
-        "Yabancı dil öğretmeni, İngilizce (merkez)",
-        "Tedarik uzmanı (merkez)",
-        "Video montaj teknikeri (merkez)",
-        "Muhasebeci (merkez)"
-      ],
-      "basvuru": {
-        "baslangic": "2026-11-16T00:00:00+03:00",
-        "bitis": "2026-11-27T14:00:00+03:00",
-        "yontem": "e-Devlet üzerinden \"Sahil Güvenlik Komutanlığı İş Başvurusu\" hizmetiyle. Bilgi hattı: 0 312 416 45 60 (hafta içi 09.00–12.30 ve 13.30–18.00).",
-        "adres": "turkiye.gov.tr (e-Devlet)",
-        "adresUrl": "https://www.turkiye.gov.tr/sahil-guvenlik-komutanligi-is-basvurusu"
-      },
-      "secim": "KPSS puanı ve kılavuzdaki değerlendirme esaslarına göre.",
-      "takvim": [],
-      "kisa": [
-        {
-          "e": "Öğrenim",
-          "d": "Önlisans ve lisans"
-        },
-        {
-          "e": "KPSS",
-          "d": "2026 P3 / P93"
-        },
-        {
-          "e": "Yaş",
-          "d": "1991 ve sonrası doğumlu"
-        },
-        {
-          "e": "Başvuru",
-          "d": "e-Devlet"
-        }
-      ],
-      "kaynaklar": [
-        {
-          "ad": "Resmî ilan metni — Resmî Gazete, 13 Kasım 2026",
-          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261113-4-5.pdf"
-        },
-        {
-          "ad": "Başvuru sayfası",
-          "url": "https://www.turkiye.gov.tr/sahil-guvenlik-komutanligi-is-basvurusu"
-        },
-        {
-          "ad": "Kariyer Kapısı ilanı (ILN00003013)",
-          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=069150d6-ad89-4973-9410-25ae1fa56d67"
-        },
-        {
-          "ad": "Bilgilendirme kılavuzu: Sahil Güvenlik Komutanlığı sitesi",
-          "url": "https://www.sg.gov.tr"
-        }
-      ],
-      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261113-4-5.pdf",
-      "eklenme": "2026-11-13",
-      "iller": [
-        "*"
-      ],
-      "resmi": {
-        "baslik": "2026 Yılı Açıktan Devlet Memuru Alım İlanı",
-        "yayin": "Resmî Gazete",
-        "tarih": "2026-11-13",
-        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261113-4-5.pdf",
-        "basvuruUrl": "https://www.turkiye.gov.tr/sahil-guvenlik-komutanligi-is-basvurusu",
-        "ekler": [
-          {
-            "ad": "Kariyer Kapısı ilanı (ILN00003013)",
-            "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=069150d6-ad89-4973-9410-25ae1fa56d67"
-          },
-          {
-            "ad": "Bilgilendirme kılavuzu: Sahil Güvenlik Komutanlığı sitesi",
-            "url": "https://www.sg.gov.tr"
-          }
-        ],
-        "kontrol": "2026-11-23"
-      },
-      "yerNot": "Sahil Güvenlik Komutanlığı merkez (Ankara) ve taşra birlikleri; pozisyona göre değişir."
-    },
-    {
-      "id": "btu-psikolog-1",
-      "kurum": "Bursa Teknik Üniversitesi",
-      "kurumKisa": "BTÜ",
-      "kurumTuru": "Üniversite",
-      "ikon": "graduation",
-      "baslik": "Sözleşmeli psikolog alımı",
-      "kadroSayisi": 1,
-      "posterAlt": "sözleşmeli psikolog",
-      "tur": "kpssli",
-      "statu": "Sözleşmeli personel (4/B)",
-      "ogrenim": [
-        "lisans"
-      ],
-      "kpss": {
-        "gerekli": true,
-        "puanTurleri": [
-          "P3"
-        ],
-        "taban": null,
-        "yil": "2026 KPSS (B)",
-        "aciklama": "Yerleştirme 2026 KPSS (B) P3 puan sıralamasına göre yapılır; yazılı veya sözlü sınav yok."
-      },
-      "yas": {
-        "aciklama": "18 yaşını doldurmuş olmak; üst sınır yok.",
-        "kurallar": [
-          {
-            "ogrenim": "*",
-            "enGec": "2008-11-27",
-            "metin": "son başvuru gününde 18 yaşını doldurmuş olanlar"
-          }
-        ]
-      },
-      "bolumTags": [
-        "psikoloji"
-      ],
-      "bolumAciklama": "Psikoloji lisans; ilanda klinik psikolog tescil belgesi de isteniyor.",
-      "sartlar": [
-        "Emeklilik veya yaşlılık aylığı almıyor olmak.",
-        "Kamu görevinden çıkarılmamış olmak.",
-        "Barkodlu SGK hizmet dökümü yüklenecek.",
-        "Puan eşitliğinde önce mezuniyet tarihi, sonra yaşça büyük olan öne geçer."
-      ],
-      "dagilim": [
-        "Psikolog: 1"
-      ],
-      "basvuru": {
-        "baslangic": "2026-11-13T09:00:00+03:00",
-        "bitis": "2026-11-27T13:00:00+03:00",
-        "yontem": "e-Devlet üzerinden Kariyer Kapısı Kamu İşe Alım.",
-        "adres": "kariyerkapisi.gov.tr",
-        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=dea72757-7130-466f-bcf2-8d316d02add1"
-      },
-      "secim": "Sınav yok; KPSS (B) P3 sıralaması. Asıl sayısının 10 katı yedek belirlenir.",
-      "takvim": [],
-      "kisa": [
-        {
-          "e": "Öğrenim",
-          "d": "Psikoloji lisans"
-        },
-        {
-          "e": "KPSS",
-          "d": "2026 P3 sıralaması"
-        },
-        {
-          "e": "Sınav",
-          "d": "Yok"
-        },
-        {
-          "e": "Başvuru",
-          "d": "Kariyer Kapısı"
-        }
-      ],
-      "kaynaklar": [
-        {
-          "ad": "Resmî ilan metni — Kariyer Kapısı, 13 Kasım 2026",
-          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=dea72757-7130-466f-bcf2-8d316d02add1"
-        },
-        {
-          "ad": "Başvuru sayfası",
-          "url": "https://www.turkiye.gov.tr/bursa-teknik-universitesi-kariyer-kapisi-kamu-ise-alim"
-        },
-        {
-          "ad": "Resmî Gazete ilanı (PDF, 13 Kasım 2026)",
-          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261113-4-6.pdf"
-        }
-      ],
-      "resmiLink": "https://kariyerkapisi.gov.tr/IlanDetay?i=dea72757-7130-466f-bcf2-8d316d02add1",
-      "eklenme": "2026-11-13",
-      "iller": [
-        "Bursa"
-      ],
-      "resmi": {
-        "baslik": "1 Sözleşmeli Psikolog Alımı",
-        "yayin": "Kariyer Kapısı",
-        "tarih": "2026-11-13",
-        "metinUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=dea72757-7130-466f-bcf2-8d316d02add1",
-        "ilanNo": "ILN00003001",
-        "basvuruUrl": "https://www.turkiye.gov.tr/bursa-teknik-universitesi-kariyer-kapisi-kamu-ise-alim",
-        "ekler": [
-          {
-            "ad": "Resmî Gazete ilanı (PDF, 13 Kasım 2026)",
-            "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261113-4-6.pdf"
-          }
-        ],
-        "kontrol": "2026-11-23"
-      }
     },
     {
       "id": "anadolu-uni-1",
@@ -7848,9 +7508,10 @@
         "aciklama": "Mühendis ve tekniker pozisyonlarında son başvuru tarihi (22 Aralık 2026) itibarıyla 35 yaşını doldurmamış olmak; diğer pozisyonlarda yaş sınırı ilan tablosunda belirtilmemiş.",
         "kurallar": [
           {
-            "ogrenim": "onlisans",
+            "ogrenim": "*",
+            "kapsam": "Mühendis ve tekniker",
             "enErken": "1991-12-23",
-            "metin": "Tekniker pozisyonları: 23 Aralık 1991 ve sonrası doğanlar"
+            "metin": "Mühendis ve tekniker pozisyonları: 23 Aralık 1991 ve sonrası doğanlar"
           }
         ]
       },

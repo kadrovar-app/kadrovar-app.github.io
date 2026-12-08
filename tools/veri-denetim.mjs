@@ -19,7 +19,12 @@ for (const il of d.ilanlar) {
   for (const o of il.ogrenim || []) if (!OGRENIM.has(o)) hatalar.push(id + ': bilinmeyen öğrenim düzeyi ' + o);
   const b = il.basvuru || {};
   if (b.baslangic && b.bitis && new Date(b.bitis) < new Date(b.baslangic)) hatalar.push(id + ': başvuru bitişi başlangıçtan önce');
-  if (b.bitis && simdi - new Date(b.bitis) > 10 * GUN && !il.surecDevam) uyarilar.push(id + ': başvurusu 10 günden önce bitti; silinmeli ya da "surecDevam": true işaretlenmeli');
+  if (b.bitis && simdi - new Date(b.bitis) > 10 * GUN && !il.surecDevam) hatalar.push(id + ': başvurusu 10 günden önce bitti; silinmeli ya da "surecDevam": true işaretlenmeli');
+  for (const k of (il.yas && il.yas.kurallar) || []) {
+    if (/pozisyon|kadro|unvan/i.test(k.metin || '') && !k.kapsam && k.ogrenim !== '*') uyarilar.push(id + ': yaş kuralı belirli pozisyonlar için ama "kapsam" alanı yok (tüm adaylara uygulanır)');
+    const m = /(\d{2}) yaş/.exec(k.metin || (il.yas.aciklama || ''));
+    if (m && k.enErken && b.bitis) { const fark = (new Date(b.bitis) - new Date(k.enErken)) / (365.25 * GUN); if (Math.abs(fark - +m[1]) > 1.05) uyarilar.push(id + ': yaş kuralı (' + m[1] + ' yaş) ile enErken (' + k.enErken + ') tutarsız görünüyor'); }
+  }
   if (!il.yas || (!(il.yas.kurallar || []).length && !String(il.yas.aciklama || '').trim())) uyarilar.push(id + ': yaş bilgisi yok (sınır yoksa yas.aciklama ile belirt)');
   if (b.bitis && new Date(b.bitis) > simdi && il.resmi && il.resmi.kontrol && simdi - new Date(il.resmi.kontrol) > 14 * GUN) uyarilar.push(id + ': açık ilan 14 günden uzun süredir resmî metinle yeniden karşılaştırılmadı');
   if (il.bolumTags === null) uyarilar.push(id + ': bolumTags null (boş liste [] olmalı)');

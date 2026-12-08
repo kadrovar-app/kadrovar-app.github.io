@@ -33,7 +33,7 @@ Kontrol 30 saatten uzun süre yapılmazsa `bayat-veri` işi depoda otomatik bir 
 - `id`: benzersiz, küçük harf, tireli (ör. `gerede-bld-zabita-1`). Eklemeden önce aynı id ya da aynı kurum+başlık var mı bak.
 - `kurum`, `kurumKisa`, `kurumTuru`, `baslik`, `kadroSayisi`
 - `tur`: `kpssli` / `kpsssiz`; `statu`: ör. "657 sayılı Kanun 4/B sözleşmeli personel"
-- `ogrenim`: `ortaogretim` / `onlisans` / `lisans` listesi. İlan yalnız kendi düzeyindekilere açıksa `"sadeceDuzey": true` (yoksa bildirim üst düzey mezunlarına da gider).
+- `ogrenim`: `ortaogretim` / `onlisans` / `lisans` listesi. Başvurabilecek tüm düzeyleri listele; bildirim yalnız bu düzeylere gider. İlan üst düzey mezunlarını da açıkça kabul ediyorsa `"ustDuzeyKabul": true` ekle.
 - `kpss`: `puanTurleri` (P3, P93, P94 …), `taban` (en düşük puan), `aciklama`
 - `yas`: `aciklama` ve `kurallar` (`ogrenim`, `enErken` doğum tarihi). Yaş sınırı yoksa açıklamada belirt.
 - `basvuru`: `baslangic`, `bitis` (ISO tarih-saat, +03:00), `yontem`, `adresUrl`

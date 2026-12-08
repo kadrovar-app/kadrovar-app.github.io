@@ -2,7 +2,7 @@
    - Uygulama kabuğu (sayfa, simgeler) önbellekten hemen açılır, arkada güncellenir.
    - İlan verisi her zaman önce internetten çekilir; bağlantı yoksa son kaydedilen kopya gösterilir.
    Sayfa kodu değişince SURUM'u güncelle (tools/yayinla.sh bunu otomatik yapar). */
-const SURUM = 'ilankusu-20261207-1214';
+const SURUM = 'ilankusu-20261208-1254';
 const KABUK = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const KABUK = [
   './data/ilanlar.json',
   './data/kadrolar.json',
   './data/sertifika-rehberi.json',
+  './data/duyurular.json',
   './kur.html',
   './gizlilik.html',
   './kullanim.html'
@@ -123,7 +124,7 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   const hedef = new URL('./' + ((e.notification.data && e.notification.data.url) || ''), self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => {
-    for (const w of ws) { if ('focus' in w) { w.navigate(hedef).catch(() => {}); return w.focus(); } }
+    for (const w of ws) { if ('focus' in w) { return w.focus().then(() => w.navigate(hedef)).catch(() => self.clients.openWindow(hedef)); } }
     return self.clients.openWindow(hedef);
   }));
 });

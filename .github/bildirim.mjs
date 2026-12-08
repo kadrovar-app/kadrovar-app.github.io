@@ -12,10 +12,11 @@ const slug = t => String(t || '').toLocaleLowerCase('tr').replace(/ç/g, 'c').re
 // Etiketi olmayanlar (eski aboneler) ve 'hepsi'/'tum' seçenler her ilanı alır.
 function hedefFiltre(il) {
   // Lisans mezunu önlisans/ortaöğretim ilanlarına, önlisans mezunu ortaöğretim ilanlarına da başvurabildiği için
-  // üst düzeydekilere de bildirim gider. İlan yalnızca kendi düzeyine açıksa veride "sadeceDuzey": true işaretlenir.
+  // üst düzeydekilere de bildirim gider; ancak yalnızca ilan bunu açıkça kabul ediyorsa ("ustDuzeyKabul": true).
+  // Varsayılan: bildirim yalnız ilanın ogrenim listesindeki düzeylere gider (uygulamadaki uygunluk değerlendirmesiyle aynı).
   const SIRA = ['ortaogretim', 'onlisans', 'lisans'];
   const duzeyler = new Set(il.ogrenim || []);
-  if (!il.sadeceDuzey) {
+  if (il.ustDuzeyKabul === true) {
     const enAlt = Math.min(...[...duzeyler].map(d => SIRA.indexOf(d)).filter(i => i >= 0));
     if (isFinite(enAlt)) SIRA.slice(enAlt).forEach(d => duzeyler.add(d));
   }
