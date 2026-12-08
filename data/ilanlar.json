@@ -1,7 +1,7 @@
 {
   "meta": {
-    "sonKontrol": "2026-12-07T21:05:00+03:00",
-    "sonrakiKontrol": "2026-12-08T09:00:00+03:00",
+    "sonKontrol": "2026-12-08T09:30:00+03:00",
+    "sonrakiKontrol": "2026-12-08T17:00:00+03:00",
     "kontrolSikligi": "her gün 09.00, 17.00 ve 21.00",
     "kaynaklar": [
       {
@@ -7815,6 +7815,567 @@
         {
           "ad": "İlan ve başvuru — Kariyer Kapısı",
           "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=0c36199b-a675-4ed5-b418-7df9decea6fa"
+        }
+      ]
+    },
+    {
+      "id": "alku-sozlesmeli-23",
+      "kurum": "Alanya Alaaddin Keykubat Üniversitesi",
+      "kurumKisa": "ALKÜ",
+      "kurumTuru": "Üniversite",
+      "ikon": "building",
+      "baslik": "Sözleşmeli sağlık teknikeri, büro, destek personeli ve diğer pozisyonlar",
+      "kadroSayisi": 23,
+      "posterAlt": "sözleşmeli personel",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3",
+          "P93",
+          "P94"
+        ],
+        "yil": "2026 KPSS (B)",
+        "aciklama": "Sınavsız, 2026 KPSS (B) puan sıralamasıyla. Psikolog ve mühendis P3 en az 70; büro personeli P3 en az 60; teknikerler P93 en az 60; destek personeli P94 en az 60."
+      },
+      "yas": {
+        "aciklama": "Mühendis ve tekniker pozisyonlarında son başvuru tarihi (22 Aralık 2026) itibarıyla 35 yaşını doldurmamış olmak; diğer pozisyonlarda yaş sınırı ilan tablosunda belirtilmemiş.",
+        "kurallar": [
+          {
+            "ogrenim": "onlisans",
+            "enErken": "1991-12-23",
+            "metin": "Tekniker pozisyonları: 23 Aralık 1991 ve sonrası doğanlar"
+          }
+        ]
+      },
+      "bolumTags": [
+        "saglik",
+        "iibf",
+        "psikoloji",
+        "muhendislik"
+      ],
+      "bolumAciklama": "Psikolog (klinik psikolog tescili), makine mühendisi, biyomedikal tekniker, ağız ve diş sağlığı / tıbbi laboratuvar / ilk ve acil yardım teknikerleri, kamu yönetimi-iktisat-işletme-maliye-uluslararası ilişkiler mezunu büro personeli, lise mezunu destek personeli (temizlik, kadın).",
+      "sartlar": [
+        "Önlisans ve büro pozisyonlarında örgün öğretim öğrencisi olmamak (açık öğretim hariç).",
+        "Destek personeli için üst öğrenim mezunu ya da öğrencisi olmamak.",
+        "Emeklilik veya yaşlılık aylığı almıyor olmak."
+      ],
+      "dagilim": [
+        "Sağlık teknikeri — ağız ve diş sağlığı (P93): 6",
+        "Büro personeli (lisans, P3 ≥ 60): 5 + 1 (Akseki MYO)",
+        "Destek personeli — temizlik, kadın (lise, P94): 5",
+        "Sağlık teknikeri — tıbbi laboratuvar (P93): 2",
+        "Sağlık teknikeri — ilk ve acil yardım (P93): 1",
+        "Tekniker — biyomedikal (P93): 1",
+        "Mühendis — makine (P3 ≥ 70): 1",
+        "Psikolog (P3 ≥ 70): 1"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-08T09:00:00+03:00",
+        "bitis": "2026-12-22T13:00:00+03:00",
+        "yontem": "e-Devlet ya da Kariyer Kapısı üzerinden elektronik başvuru.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=c77b691f-b201-4bca-885b-a8fc19ce6b6e"
+      },
+      "secim": "Sınav yapılmaz; 2026 KPSS (B) puan sıralamasına göre yerleştirme.",
+      "takvim": [
+        {
+          "tarih": "2026-12-08T09:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2026-12-22T13:00:00+03:00",
+          "olay": "Son başvuru (saat 13.00)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lise, önlisans, lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 (B), sıralama"
+        },
+        {
+          "e": "Sınav",
+          "d": "Yok"
+        },
+        {
+          "e": "Son başvuru",
+          "d": "22 Aralık, 13.00"
+        }
+      ],
+      "iller": [
+        "Antalya"
+      ],
+      "yerNot": "Alanya ve Akseki, Antalya.",
+      "eklenme": "2026-12-08",
+      "resmi": {
+        "baslik": "Alanya Alaaddin Keykubat Üniversitesi Rektörlüğünden: Sözleşmeli Personel Alım İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-08",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4-9.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=c77b691f-b201-4bca-885b-a8fc19ce6b6e",
+        "ekler": [
+          {
+            "ad": "İlan ve başvuru — Kariyer Kapısı",
+            "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=c77b691f-b201-4bca-885b-a8fc19ce6b6e"
+          }
+        ],
+        "kontrol": "2026-12-08"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4-9.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Resmî Gazete",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4-9.pdf"
+        },
+        {
+          "ad": "İlan ve başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=c77b691f-b201-4bca-885b-a8fc19ce6b6e"
+        }
+      ]
+    },
+    {
+      "id": "sbtu-sozlesmeli-teknisyen-2",
+      "kurum": "Sivas Bilim ve Teknoloji Üniversitesi",
+      "kurumKisa": "SBTÜ",
+      "kurumTuru": "Üniversite",
+      "ikon": "building",
+      "baslik": "Sözleşmeli teknisyen alımı (makine teknolojisi)",
+      "kadroSayisi": 2,
+      "posterAlt": "sözleşmeli teknisyen",
+      "tur": "kpssli",
+      "sadeceDuzey": true,
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "ortaogretim"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P94"
+        ],
+        "taban": 60,
+        "yil": "2026 KPSS (B)",
+        "aciklama": "Sınavsız, 2026 KPSS P94 en az 60, puan sıralamasıyla."
+      },
+      "yas": {
+        "aciklama": "Son başvuru tarihi (22 Aralık 2026) itibarıyla 35 yaşını doldurmamış olmak.",
+        "kurallar": [
+          {
+            "ogrenim": "ortaogretim",
+            "enErken": "1991-12-23",
+            "metin": "23 Aralık 1991 ve sonrası doğanlar"
+          }
+        ]
+      },
+      "bolumTags": [],
+      "bolumAciklama": "Ortaöğretimin Makine Teknolojisi veya Makine ve Tasarım Teknolojisi alanlarından mezun olmak.",
+      "sartlar": [
+        "Yalnız erkek adaylar.",
+        "Yükseköğretimde önlisans/lisans örgün öğrencisi olmamak (açık ve uzaktan öğretim hariç).",
+        "Vardiyalı çalışmaya engel durumu olmamak; atamada 'tehlikeli işlerde çalışabilir' ibareli sağlık raporu.",
+        "TS2 pozisyonu için CNC/freze operatörlüğünde en az 2 yıl belgelenmiş deneyim."
+      ],
+      "dagilim": [
+        "Teknisyen TS1 (makine teknolojisi): 1",
+        "Teknisyen TS2 (makine, en az 2 yıl CNC/freze deneyimi): 1"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-08T09:00:00+03:00",
+        "bitis": "2026-12-22T13:00:00+03:00",
+        "yontem": "e-Devlet ya da Kariyer Kapısı üzerinden elektronik başvuru.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=7ea1c008-810a-4f76-bd26-a673d1d7ed4c"
+      },
+      "secim": "Sınav yapılmaz; 2026 KPSS P94 puan sıralamasına göre yerleştirme.",
+      "takvim": [
+        {
+          "tarih": "2026-12-08T09:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2026-12-22T13:00:00+03:00",
+          "olay": "Son başvuru (saat 13.00)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lise (makine alanı)"
+        },
+        {
+          "e": "KPSS",
+          "d": "P94 en az 60"
+        },
+        {
+          "e": "Yaş",
+          "d": "35 altı"
+        },
+        {
+          "e": "Son başvuru",
+          "d": "22 Aralık, 13.00"
+        }
+      ],
+      "iller": [
+        "Sivas"
+      ],
+      "yerNot": "Sivas Bilim ve Teknoloji Üniversitesi, Sivas.",
+      "eklenme": "2026-12-08",
+      "resmi": {
+        "baslik": "Sivas Bilim ve Teknoloji Üniversitesi Rektörlüğünden: Sözleşmeli (4/B) Personel Alım İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-08",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4-15.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=7ea1c008-810a-4f76-bd26-a673d1d7ed4c",
+        "ekler": [
+          {
+            "ad": "İlan ve başvuru — Kariyer Kapısı",
+            "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=7ea1c008-810a-4f76-bd26-a673d1d7ed4c"
+          }
+        ],
+        "kontrol": "2026-12-08"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4-15.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Resmî Gazete",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4-15.pdf"
+        },
+        {
+          "ad": "İlan ve başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=7ea1c008-810a-4f76-bd26-a673d1d7ed4c"
+        }
+      ]
+    },
+    {
+      "id": "tcdd-mufettis-yrd-3",
+      "kurum": "TCDD İşletmesi Genel Müdürlüğü",
+      "kurumKisa": "TCDD",
+      "kurumTuru": "Genel Müdürlük",
+      "ikon": "building",
+      "baslik": "Müfettiş yardımcılığı giriş sınavı",
+      "kadroSayisi": 3,
+      "posterAlt": "müfettiş yardımcısı",
+      "tur": "kpssli",
+      "sadeceDuzey": true,
+      "statu": "Teftiş Kurulu Başkanlığı müfettiş yardımcısı",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P48"
+        ],
+        "taban": 70,
+        "yil": "2025 veya 2026 KPSS (A)",
+        "aciklama": "KPSS P48 en az 70; puan sırasına göre ilk 60 aday yazılı sınava alınır."
+      },
+      "yas": {
+        "aciklama": "1 Ocak 2027 itibarıyla 35 yaşını doldurmamış olmak (1 Ocak 1992 ve sonrası doğanlar).",
+        "kurallar": [
+          {
+            "ogrenim": "lisans",
+            "enErken": "1992-01-01",
+            "metin": "1 Ocak 1992 ve sonrası doğanlar"
+          }
+        ]
+      },
+      "bolumTags": [
+        "hukuk",
+        "iibf"
+      ],
+      "bolumAciklama": "Hukuk, siyasal bilgiler, iktisat, işletme veya iktisadi ve idari bilimler fakültesi mezunu olmak.",
+      "sartlar": [
+        "Sınava ilk veya ikinci defa giriyor olmak.",
+        "Yurdun her yerinde görev yapmaya sağlık yönünden elverişli olmak.",
+        "Başvuru formu TCDD Teftiş Kurulu Başkanlığı'na mesai saati sonuna kadar teslim edilir."
+      ],
+      "dagilim": [
+        "Müfettiş yardımcısı (hukuk/iktisat/İİBF, P48 ≥ 70): 3"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-09T08:30:00+03:00",
+        "bitis": "2027-01-08T17:30:00+03:00",
+        "yontem": "Başvuru formu ve belgelerle TCDD Genel Müdürlüğü Teftiş Kurulu Başkanlığı'na başvuru (Altındağ/Ankara).",
+        "adres": "tcdd.gov.tr",
+        "adresUrl": "https://www.tcdd.gov.tr"
+      },
+      "secim": "Yazılı sınav 24 Ocak 2027, 10.00-12.15, TCDD Genel Müdürlüğü (Ankara); ardından sözlü sınav. Kesin aday listesi 12 Ocak 2027'de, sınav giriş belgesi 18 Ocak'tan itibaren.",
+      "takvim": [
+        {
+          "tarih": "2027-01-08T17:30:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2027-01-12T00:00:00+03:00",
+          "olay": "Yazılı sınava girecekler ilan edilir"
+        },
+        {
+          "tarih": "2027-01-24T10:00:00+03:00",
+          "olay": "Yazılı sınav (Ankara)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Hukuk, İİBF"
+        },
+        {
+          "e": "KPSS",
+          "d": "P48 en az 70"
+        },
+        {
+          "e": "Yaş",
+          "d": "35 altı"
+        },
+        {
+          "e": "Son başvuru",
+          "d": "8 Ocak"
+        }
+      ],
+      "iller": [
+        "Ankara"
+      ],
+      "yerNot": "TCDD Teftiş Kurulu Başkanlığı, Ankara (görev yurt genelinde).",
+      "eklenme": "2026-12-08",
+      "resmi": {
+        "baslik": "TCDD İşletmesi Genel Müdürlüğünden: Müfettiş Yardımcılığı Giriş Sınavı İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-08",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4-13.pdf",
+        "basvuruUrl": "https://www.tcdd.gov.tr",
+        "ekler": [],
+        "kontrol": "2026-12-08"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4-13.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni — Resmî Gazete",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4-13.pdf"
+        },
+        {
+          "ad": "TCDD",
+          "url": "https://www.tcdd.gov.tr"
+        }
+      ]
+    },
+    {
+      "id": "ktb-sozlesmeli-restorator-6",
+      "kurum": "Kültür ve Turizm Bakanlığı",
+      "kurumKisa": "Kültür ve Turizm",
+      "kurumTuru": "Bakanlık",
+      "ikon": "building",
+      "baslik": "Sözleşmeli restoratör alımı",
+      "kadroSayisi": 6,
+      "posterAlt": "sözleşmeli restoratör",
+      "tur": "kpsssiz",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel (taşra teşkilatı)",
+      "ogrenim": [
+        "onlisans",
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": false,
+        "aciklama": "Mesleki uygulamalı sınavla alım yapılır."
+      },
+      "yas": {
+        "aciklama": "Son başvuru tarihi itibarıyla 18 yaşını tamamlamış olmak; üst yaş sınırı belirtilmemiş.",
+        "kurallar": []
+      },
+      "bolumTags": [],
+      "bolumAciklama": "Kültür varlıklarını koruma ve onarım, restorasyon ve konservasyon, rölöve-restorasyon, eser koruma, mimari restorasyon gibi önlisans/lisans (Restoratör-2 için yüksek lisans da) programları.",
+      "sartlar": [
+        "Restoratör-1: koruma-onarım alanında en az 1 yıl belgelenmiş restoratör deneyimi ya da en az iki kazı sezonunda çalışma.",
+        "Restoratör-2: kağıt koruma ve onarımı alanında belgelenmiş bilgi, eğitim veya deneyim.",
+        "Emeklilik veya yaşlılık aylığı almıyor olmak."
+      ],
+      "dagilim": [
+        "Restoratör-1: 3",
+        "Restoratör-2 (kağıt koruma ve onarım): 3"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-16T00:00:00+03:00",
+        "bitis": "2026-12-30T23:59:00+03:00",
+        "yontem": "e-Devlet'te Kültür ve Turizm Bakanlığı - Kariyer Kapısı hizmeti ya da Kariyer Kapısı üzerinden.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "secim": "Mesleki uygulamalı sınav.",
+      "takvim": [
+        {
+          "tarih": "2026-12-16T00:00:00+03:00",
+          "olay": "Başvuru başlıyor"
+        },
+        {
+          "tarih": "2026-12-30T23:59:00+03:00",
+          "olay": "Son başvuru"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Restorasyon (önlisans/lisans)"
+        },
+        {
+          "e": "KPSS",
+          "d": "Yok"
+        },
+        {
+          "e": "Sınav",
+          "d": "Uygulamalı"
+        },
+        {
+          "e": "Başvuru",
+          "d": "16–30 Aralık"
+        }
+      ],
+      "iller": [
+        "*"
+      ],
+      "yerNot": "Kültür ve Turizm Bakanlığı taşra teşkilatı birimleri; görev yerleri ilan metninde.",
+      "eklenme": "2026-12-08",
+      "resmi": {
+        "baslik": "Kültür ve Turizm Bakanlığından: 6 Sözleşmeli Restoratör Alım İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-08",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4.htm",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "ekler": [],
+        "kontrol": "2026-12-08"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4.htm",
+      "kaynaklar": [
+        {
+          "ad": "Resmî Gazete, 8 Aralık 2026 Çeşitli İlanlar (Kültür ve Turizm Bakanlığından)",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4.htm"
+        },
+        {
+          "ad": "Başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/isealim"
+        }
+      ]
+    },
+    {
+      "id": "bozkoy-bld-zabita-1",
+      "kurum": "Niğde Bozköy Belediyesi",
+      "kurumKisa": "Bozköy Bld.",
+      "kurumTuru": "Belediye",
+      "ikon": "shield",
+      "baslik": "Zabıta memuru alımı",
+      "kadroSayisi": 1,
+      "posterAlt": "zabıta memuru",
+      "tur": "kpssli",
+      "sadeceDuzey": true,
+      "statu": "657 sayılı Kanun 4/A kadrolu memur (GİH, 11. derece)",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3"
+        ],
+        "taban": 65,
+        "yil": "2026 KPSS (B)",
+        "aciklama": "2026 KPSS P3 en az 65; kadronun 5 katı aday sözlü ve uygulamalı sınava çağrılır."
+      },
+      "yas": {
+        "aciklama": "Sınavın yapıldığı tarihte (4 Şubat 2027) 30 yaşını doldurmamış olmak.",
+        "kurallar": [
+          {
+            "ogrenim": "lisans",
+            "enErken": "1997-02-05",
+            "metin": "4 Şubat 2027'de 30 yaşını doldurmamış olanlar (5 Şubat 1997 ve sonrası doğumlular)"
+          }
+        ]
+      },
+      "bolumTags": [],
+      "bolumAciklama": "Antrenörlük eğitimi, beden eğitimi ve spor öğretmenliği, spor yöneticiliği, egzersiz ve spor bilimleri, rekreasyon, engellilerde beden eğitimi ve spor lisans programları.",
+      "sartlar": [
+        "En az B sınıfı sürücü belgesi.",
+        "Erkeklerde en az 1,67 m, kadınlarda en az 1,60 m boy; boy-kilo farkı en fazla 10 kg (ölçüm başvuruda).",
+        "Kadın veya erkek adaylar başvurabilir; başvuru şahsen yapılır."
+      ],
+      "dagilim": [
+        "Zabıta memuru (spor bilimleri lisans, P3 ≥ 65): 1"
+      ],
+      "basvuru": {
+        "baslangic": "2027-01-18T08:30:00+03:00",
+        "bitis": "2027-01-20T17:30:00+03:00",
+        "yontem": "Mesai saatlerinde belgelerle Bozköy Belediyesi'ne şahsen başvuru.",
+        "adres": "bozkoy.bel.tr",
+        "adresUrl": "https://www.bozkoy.bel.tr"
+      },
+      "secim": "Sözlü ve uygulamalı sınav 4 Şubat 2027, 10.00, Bozköy Belediyesi. Sınava çağrılanlar 26 Ocak 2027'de belediye sitesinde ilan edilir.",
+      "takvim": [
+        {
+          "tarih": "2027-01-18T08:30:00+03:00",
+          "olay": "Başvuru başlıyor (şahsen)"
+        },
+        {
+          "tarih": "2027-01-20T17:30:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2027-01-26T00:00:00+03:00",
+          "olay": "Sınava çağrılanlar ilan edilir"
+        },
+        {
+          "tarih": "2027-02-04T10:00:00+03:00",
+          "olay": "Sözlü ve uygulamalı sınav"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Spor bilimleri (lisans)"
+        },
+        {
+          "e": "KPSS",
+          "d": "P3 en az 65"
+        },
+        {
+          "e": "Yaş",
+          "d": "30 altı"
+        },
+        {
+          "e": "Başvuru",
+          "d": "18–20 Ocak, şahsen"
+        }
+      ],
+      "iller": [
+        "Niğde"
+      ],
+      "yerNot": "Bozköy, Niğde.",
+      "eklenme": "2026-12-08",
+      "resmi": {
+        "baslik": "Bozköy Belediye Başkanlığına İlk Defa Atanmak Üzere Zabıta Memuru Alım İlanı",
+        "yayin": "Bozköy Belediyesi / ilan.gov.tr",
+        "tarih": "2026-12-08",
+        "metinUrl": "https://www.bozkoy.bel.tr",
+        "basvuruUrl": "https://www.bozkoy.bel.tr",
+        "ekler": [],
+        "kontrol": "2026-12-08"
+      },
+      "resmiLink": "https://www.bozkoy.bel.tr",
+      "kaynaklar": [
+        {
+          "ad": "Bozköy Belediyesi (ilan ve başvuru formu)",
+          "url": "https://www.bozkoy.bel.tr"
+        },
+        {
+          "ad": "Basın İlan Kurumu ilan portalı",
+          "url": "https://www.ilan.gov.tr"
         }
       ]
     }
