@@ -1202,6 +1202,29 @@ body { background:
   .ara-serit { margin: -14px -16px 10px; padding: 8px 16px 10px; }
   .ara-kutu { max-width: none; }
 }
+/* İşçi ve diğer ilanlar sekmesi */
+.ana-sekme { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--sheet); border: 2px solid var(--kontur, var(--rule)); border-radius: 14px; padding: 4px; margin: 0 0 12px; }
+.ana-sekme button { font: inherit; font-weight: 800; font-size: 15px; padding: 10px 8px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); cursor: pointer; }
+.ana-sekme button[aria-selected="true"] { background: var(--ink); color: var(--sheet); }
+#v-ilanlar.diger-modu > :not(.ara-serit):not(.ana-sekme):not(#diger-panel) { display: none !important; }
+.diger-panel { display: grid; gap: 10px; }
+.diger-not { margin: 0; font-size: 14px; color: var(--ink-2); }
+.diger-kat { display: flex; flex-wrap: wrap; border-radius: 14px; }
+@media (max-width: 960px) { .diger-kat { display: flex; } }
+.diger-liste { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.dk { background: var(--sheet); border: 1.6px solid var(--kontur, var(--rule)); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; box-shadow: 3px 3px 0 var(--kontur, transparent); }
+.dk-ust { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+.dk-kat { font-weight: 800; padding: 2px 9px; border-radius: 999px; color: #1C1612; }
+.dk-kat[data-k="isci"] { background: var(--not-turuncu, #FFB46B); } .dk-kat[data-k="kit"] { background: var(--not-mavi, #9CC9FF); }
+.dk-kat[data-k="ajans"] { background: var(--not-nane, #9BE3C4); } .dk-kat[data-k="akademik"] { background: var(--not-pembe, #FFB3C7); }
+.dk-kurum { font-weight: 700; color: var(--ink-2); }
+.dk h3 { margin: 0; font-size: 17px; line-height: 1.3; color: var(--ink); }
+.dk-bilgi { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+.dk-bilgi span { background: color-mix(in srgb, var(--ink) 7%, transparent); padding: 2px 8px; border-radius: 6px; color: var(--ink); }
+.dk-alt { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
+.dk-alt b.acil { color: var(--crit); }
+.dk p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.dk a.dk-git { font-weight: 800; text-decoration: none; padding: 7px 14px; border-radius: 999px; border: 2px solid var(--kontur, var(--ink)); background: var(--not-sari, #FFD43D); color: #1C1612; white-space: nowrap; }
 .liste-ozet { scroll-margin-top: calc(var(--ustbar-h, 60px) + 76px); margin: 0 0 10px; font-size: 14px; color: var(--ink-2); }
 .liste-ozet b { color: var(--ink); }
 .yeni-bugun { font: inherit; font-weight: 700; color: #3A2A00; background: var(--not-sari); border: 1.4px solid var(--kontur); border-radius: 999px; padding: 1px 10px; cursor: pointer; box-shadow: 2px 2px 0 var(--kontur); }
@@ -1238,6 +1261,10 @@ body { background:
           <input type="search" id="f-ara" placeholder="Kurum, unvan veya şehir ara" enterkeyhint="search">
           <button type="button" id="ara-dugme" class="ara-dugme">Ara</button>
         </div>
+    <div class="ana-sekme" role="tablist" aria-label="İlan türü">
+      <button type="button" role="tab" id="sekme-memur" aria-selected="true" data-sekme="memur">Memur ve sözleşmeli</button>
+      <button type="button" role="tab" id="sekme-diger" aria-selected="false" data-sekme="diger">İşçi ve diğer</button>
+    </div>
     </div>
     <section class="duyuru-serit" id="duyuru-serit" hidden aria-label="Son duyurular"></section>
     <section class="hizli-profil" id="hizli-profil" hidden aria-labelledby="hp-b">
@@ -1302,6 +1329,18 @@ body { background:
     <div class="iki-panel">
       <div class="liste" id="liste" role="list"></div>
       <aside class="detay" id="detay" aria-label="İlan ayrıntısı"></aside>
+    </div>
+    <div id="diger-panel" class="diger-panel" hidden>
+      <p class="diger-not">Kamu işçisi, KİT, kalkınma ajansı ve devlet üniversitelerinin <b>daimi</b> kadroları; yalnızca aylık net geliri yaklaşık 65 bin TL ve üstü olanlar. Geçici (TYP, İUP, mevsimlik) ve belediye şirketi ilanları yer almaz. Başvurudan önce resmî ilanı mutlaka oku.</p>
+      <div class="segment diger-kat" id="diger-kat" role="group" aria-label="İlan kategorisi">
+        <button type="button" data-k="hepsi" aria-pressed="true">Tümü</button>
+        <button type="button" data-k="isci" aria-pressed="false">Kamu işçisi</button>
+        <button type="button" data-k="kit" aria-pressed="false">KİT / şirket</button>
+        <button type="button" data-k="ajans" aria-pressed="false">Kalkınma ajansı</button>
+        <button type="button" data-k="akademik" aria-pressed="false">Akademik</button>
+      </div>
+      <p class="liste-ozet" id="diger-ozet" aria-live="polite"></p>
+      <div class="diger-liste" id="diger-liste" role="list"></div>
     </div>
   </section>
 
@@ -4503,7 +4542,47 @@ body { background:
     ustbarOlc(); addEventListener('resize', ustbarOlc);
     { const ser = $('.ara-serit'); const gz = document.createElement('div'); gz.style.height = '1px'; ser.before(gz);
       new IntersectionObserver(([e]) => ser.classList.toggle('yapisik', !e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-' + (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--ustbar-h')) || 60) + 'px 0px 0px 0px' }).observe(gz); }
-    const araYap = () => { const g = $('#f-ara'); S.filtre.ara = g.value; listeCiz(); g.blur(); const l = $('#liste-ozet'); if (l && g.value.trim()) l.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    // İşçi ve diğer ilanlar
+    const D = { liste: null, kat: 'hepsi' };
+    const DK_AD = { isci: 'Kamu işçisi', kit: 'KİT / şirket', ajans: 'Kalkınma ajansı', akademik: 'Akademik' };
+    const dTarih = t => new Date(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
+    async function digerYukle() {
+      if (D.liste) return;
+      try { const r = await fetch('data/diger-ilanlar.json?v=' + Date.now(), { cache: 'no-store' }); D.liste = (await r.json()).ilanlar || []; }
+      catch (e) { D.liste = []; $('#diger-ozet').textContent = 'İlanlar yüklenemedi; bağlantını kontrol edip sayfayı yenile.'; }
+    }
+    function digerCiz() {
+      if (!D.liste) return;
+      const now = Date.now(), q = katla(($('#f-ara').value || '').trim());
+      let arr = D.liste.filter(x => !x.bitis || new Date(x.bitis).getTime() >= now);
+      if (D.kat !== 'hepsi') arr = arr.filter(x => x.kategori === D.kat);
+      if (q) arr = arr.filter(x => q.split(/\s+/).every(w => katla([x.kurum, x.baslik, (x.iller || []).join(' '), x.aciklama, DK_AD[x.kategori]].join(' ')).includes(w)));
+      arr.sort((a, b) => (a.bitis ? new Date(a.bitis) : 9e15) - (b.bitis ? new Date(b.bitis) : 9e15));
+      $('#diger-ozet').textContent = arr.length ? arr.length + ' ilan gösteriliyor' : (q ? 'Aramana uyan ilan yok.' : 'Bu kategoride şu an açık ilan yok.');
+      $('#diger-liste').innerHTML = arr.map(x => {
+        const gun0 = t => { const d = new Date(t); d.setHours(0,0,0,0); return d.getTime(); }; const kalan = x.bitis ? Math.round((gun0(x.bitis) - gun0(now)) / 864e5) : null;
+        const kalanMetin = kalan == null ? '' : kalan <= 0 ? 'Bugün son gün' : kalan + ' gün kaldı';
+        return '<article class="dk" role="listitem"><div class="dk-ust"><span class="dk-kat" data-k="' + esc(x.kategori) + '">' + esc(DK_AD[x.kategori] || '') + '</span><span class="dk-kurum">' + esc(x.kurum) + '</span></div>' +
+          '<h3>' + (x.kadroSayisi ? esc(x.kadroSayisi) + ' · ' : '') + esc(x.baslik) + '</h3>' +
+          '<div class="dk-bilgi">' + (x.iller || []).map(i => '<span>📍 ' + esc(i) + '</span>').join('') + (x.ogrenimMetin ? '<span>' + esc(x.ogrenimMetin) + '</span>' : '') + (x.secim ? '<span>' + esc(x.secim) + '</span>' : '') + '</div>' +
+          (x.aciklama ? '<p>' + esc(x.aciklama) + '</p>' : '') +
+          '<div class="dk-alt"><span>' + (x.bitis ? '<b class="' + (kalan <= 3 ? 'acil' : '') + '">' + esc(kalanMetin) + '</b> · Son başvuru ' + esc(dTarih(x.bitis)) : 'Tarih ilanda') + '</span>' +
+          '<a class="dk-git" href="' + esc(x.kaynakUrl) + '" target="_blank" rel="noopener">İlana git</a></div></article>';
+      }).join('');
+    }
+    async function sekmeSec(ad) {
+      const dg = ad === 'diger';
+      $('#v-ilanlar').classList.toggle('diger-modu', dg);
+      $('#diger-panel').hidden = !dg;
+      document.querySelectorAll('.ana-sekme button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.sekme === ad)));
+      try { sessionStorage.setItem('ilankusu-sekme', ad); } catch (e) {}
+      if (dg) { await digerYukle(); digerCiz(); }
+    }
+    document.querySelectorAll('.ana-sekme button').forEach(b => b.addEventListener('click', () => sekmeSec(b.dataset.sekme)));
+    $('#diger-kat').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; D.kat = b.dataset.k; $('#diger-kat').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); digerCiz(); });
+    $('#f-ara').addEventListener('input', () => { if (!$('#diger-panel').hidden) digerCiz(); });
+    try { if (sessionStorage.getItem('ilankusu-sekme') === 'diger') sekmeSec('diger'); } catch (e) {}
+    const araYap = () => { const g = $('#f-ara'); S.filtre.ara = g.value; listeCiz(); g.blur(); const l = $('#diger-panel').hidden ? $('#liste-ozet') : $('#diger-ozet'); if (!$('#diger-panel').hidden) digerCiz(); if (l && g.value.trim()) l.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     $('#ara-dugme').addEventListener('click', araYap);
     $('#f-ara').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); araYap(); } });
     let z; $('#f-ara').addEventListener('input', e => { clearTimeout(z); z = setTimeout(() => { S.filtre.ara = e.target.value; listeCiz(); }, 150); });

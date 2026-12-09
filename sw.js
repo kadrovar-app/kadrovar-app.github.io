@@ -2,7 +2,7 @@
    - Uygulama kabuğu (sayfa, simgeler) önbellekten hemen açılır, arkada güncellenir.
    - İlan verisi her zaman önce internetten çekilir; bağlantı yoksa son kaydedilen kopya gösterilir.
    Sayfa kodu değişince SURUM'u güncelle (tools/yayinla.sh bunu otomatik yapar). */
-const SURUM = 'ilankusu-20261209-1648';
+const SURUM = 'ilankusu-20261209-1700';
 const KABUK = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const KABUK = [
   './data/ilanlar.json',
   './data/kadrolar.json',
   './data/sertifika-rehberi.json',
+  './data/diger-ilanlar.json',
   './data/duyurular.json',
   './kur.html',
   './gizlilik.html',
