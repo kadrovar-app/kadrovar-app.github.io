@@ -8043,6 +8043,135 @@
           "url": "https://www.ilan.gov.tr"
         }
       ]
+    },
+    {
+      "id": "munzur-uni-sozlesmeli-10",
+      "kurum": "Munzur Üniversitesi",
+      "kurumKisa": "Munzur Üni.",
+      "kurumTuru": "Üniversite",
+      "ikon": "building",
+      "baslik": "Sözleşmeli mühendis, tekniker ve destek personeli (temizlik, şoför, aşçı)",
+      "kadroSayisi": 10,
+      "posterAlt": "sözleşmeli personel",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3",
+          "P93",
+          "P94"
+        ],
+        "yil": "2026 KPSS (B)",
+        "aciklama": "Sınavsız, 2026 KPSS (B) puan sıralamasıyla; tüm pozisyonlarda en az 60 puan. Mühendis P3, tekniker P93, destek personeli P94."
+      },
+      "yas": {
+        "aciklama": "Son başvuru tarihi itibarıyla 18 yaşını doldurmuş olmak; üst yaş sınırı belirtilmemiş.",
+        "kurallar": []
+      },
+      "bolumTags": [
+        "muhendislik"
+      ],
+      "bolumAciklama": "Bilgisayar mühendisi (lisans), makine teknikeri (önlisans), lise mezunu destek personeli: temizlik, ısı merkezi, şoför ve aşçı.",
+      "sartlar": [
+        "Örgün öğretim öğrencisi olmamak (açık öğretim hariç).",
+        "Şoför: E ve G sınıfı sürücü belgesi ile kepçe operatörlüğü belgesi.",
+        "Isı merkezi temizlik personeli: MEB onaylı kalorifer ateşçisi belgesi.",
+        "Aşçı: MEB onaylı aşçılık belgesi.",
+        "Bazı pozisyonlar yalnız erkek ya da yalnız kadın adaylara açık; ayrıntı ilan tablosunda.",
+        "Kariyer Kapısı'ndan alınan Aday Başvuru Bilgileri çıktısı 25 Aralık 2026 saat 17.00'ye kadar Personel Daire Başkanlığına şahsen teslim edilmeli."
+      ],
+      "dagilim": [
+        "Destek personeli — temizlik, erkek (P94): 4",
+        "Destek personeli — temizlik, kadın (P94): 1",
+        "Destek personeli — temizlik, ısı merkezi, erkek (P94): 1",
+        "Destek personeli — şoför, erkek (P94): 1",
+        "Destek personeli — aşçı, erkek (P94): 1",
+        "Tekniker — makine, erkek (P93): 1",
+        "Mühendis — bilgisayar (P3): 1"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-09T09:00:00+03:00",
+        "bitis": "2026-12-23T13:00:00+03:00",
+        "yontem": "e-Devlet (Munzur Üniversitesi - Kariyer Kapısı Kamu İşe Alım) ya da Kariyer Kapısı üzerinden elektronik başvuru; ardından belge çıktısı şahsen teslim.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "secim": "Sınav yapılmaz; 2026 KPSS (B) puan sıralamasına göre yerleştirme.",
+      "takvim": [
+        {
+          "tarih": "2026-12-09T09:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2026-12-23T13:00:00+03:00",
+          "olay": "Son başvuru (saat 13.00)"
+        },
+        {
+          "tarih": "2026-12-25T17:00:00+03:00",
+          "olay": "Aday Başvuru Bilgileri çıktısının şahsen teslimi için son gün"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lise, önlisans, lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 (B), en az 60"
+        },
+        {
+          "e": "Sınav",
+          "d": "Yok"
+        },
+        {
+          "e": "Yer",
+          "d": "Tunceli"
+        }
+      ],
+      "iller": [
+        "Tunceli"
+      ],
+      "yerNot": "Tunceli merkez ve ilçeleri.",
+      "eklenme": "2026-12-09",
+      "resmi": {
+        "baslik": "Munzur Üniversitesi Rektörlüğü: 657/4-B Sözleşmeli Personel Alım İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-09",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4.htm",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "ekler": [
+          {
+            "ad": "İlan ve başvuru — Kariyer Kapısı",
+            "url": "https://kariyerkapisi.gov.tr/isealim"
+          },
+          {
+            "ad": "Munzur Üniversitesi",
+            "url": "https://www.munzur.edu.tr"
+          }
+        ]
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4.htm",
+      "kaynaklar": [
+        {
+          "ad": "Resmî Gazete, 9 Aralık 2026 Çeşitli İlanlar (Munzur Üniversitesi Rektörlüğünden)",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4.htm"
+        },
+        {
+          "ad": "İlan ve başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/isealim"
+        },
+        {
+          "ad": "Munzur Üniversitesi",
+          "url": "https://www.munzur.edu.tr"
+        }
+      ]
     }
   ]
 }
