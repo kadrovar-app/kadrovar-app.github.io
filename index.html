@@ -1186,6 +1186,16 @@ body { background:
   :root:not([data-theme="light"]) .isd-kutu h4 { color: color-mix(in srgb, var(--r) 55%, #fff); }
   :root:not([data-theme="light"]) .gun-grup.bugun h2 { color: #1C1612; }
 }
+/* Belirgin arama kutusu */
+.filtre .ara-kutu { position: relative; display: flex; align-items: center; flex: 1 1 260px; min-width: 0; background: var(--sheet); border: 2px solid var(--kontur, var(--ink)); border-radius: 999px; box-shadow: 3px 3px 0 var(--kontur, rgba(0,0,0,.25)); padding: 3px 3px 3px 40px; }
+.filtre .ara-kutu:focus-within { outline: 3px solid color-mix(in srgb, var(--not-sari, #FFD43D) 70%, transparent); outline-offset: 2px; }
+.filtre .ara-kutu .ara-ikon { position: absolute; left: 13px; color: var(--ink); pointer-events: none; }
+.filtre .ara-kutu input[type="search"] { flex: 1 1 auto; min-width: 0; width: 100%; border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 8px 6px; font-weight: 600; color: var(--ink); outline: none; }
+.filtre .ara-kutu input[type="search"]::placeholder { color: var(--ink-2); font-weight: 500; }
+.ara-dugme { flex: 0 0 auto; font: inherit; font-weight: 800; font-size: 15px; padding: 9px 20px; border-radius: 999px; border: 2px solid var(--kontur, #1C1612); background: var(--not-sari, #FFD43D); color: #1C1612; cursor: pointer; }
+.ara-dugme:hover { filter: brightness(1.05); } .ara-dugme:active { transform: translate(1px,1px); }
+.ara-dugme:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .filtre .ara-kutu { flex-basis: 100%; } }
 .liste-ozet { margin: 0 0 10px; font-size: 14px; color: var(--ink-2); }
 .liste-ozet b { color: var(--ink); }
 .yeni-bugun { font: inherit; font-weight: 700; color: #3A2A00; background: var(--not-sari); border: 1.4px solid var(--kontur); border-radius: 999px; padding: 1px 10px; cursor: pointer; box-shadow: 2px 2px 0 var(--kontur); }
@@ -1240,7 +1250,11 @@ body { background:
         <button type="button" data-v="kpsssiz" aria-pressed="false">KPSS'siz</button>
       </div>
       <label class="gizli" for="f-ara">İlanlarda ara</label>
-      <input type="search" id="f-ara" placeholder="Kurum, unvan veya şehir ara" enterkeyhint="search">
+      <div class="ara-kutu">
+        <svg class="ara-ikon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+        <input type="search" id="f-ara" placeholder="Kurum, unvan veya şehir ara" enterkeyhint="search">
+        <button type="button" id="ara-dugme" class="ara-dugme">Ara</button>
+      </div>
       <div class="filtre-secim">
         <label class="gizli" for="f-durum">Başvuru durumu</label>
         <select id="f-durum">
@@ -4477,6 +4491,9 @@ body { background:
     $('#f-il').addEventListener('change', e => { S.filtre.il = e.target.value; istatistik('filtre', { tur: 'il', deger: e.target.value }); listeCiz(); yonlendir(); });
     $('#gorsel-kapat').addEventListener('click', gorselKapat);
     $('#gorsel-perde').addEventListener('click', e => { if (e.target.id === 'gorsel-perde') gorselKapat(); });
+    const araYap = () => { const g = $('#f-ara'); S.filtre.ara = g.value; listeCiz(); g.blur(); const l = $('#liste-ozet'); if (l && g.value.trim()) l.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    $('#ara-dugme').addEventListener('click', araYap);
+    $('#f-ara').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); araYap(); } });
     let z; $('#f-ara').addEventListener('input', e => { clearTimeout(z); z = setTimeout(() => { S.filtre.ara = e.target.value; listeCiz(); }, 150); });
     window.addEventListener('hashchange', e => {
       // Uygulama içinde açılan her ekrana, nereden gelindiğini not et (mobil "Geri" için)
