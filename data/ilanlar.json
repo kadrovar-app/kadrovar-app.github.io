@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sonKontrol": "2026-12-10T08:45:00+03:00",
+    "sonKontrol": "2026-12-10T17:05:00+03:00",
     "sonrakiKontrol": "2026-12-08T17:00:00+03:00",
     "kontrolSikligi": "her gün 09.00, 17.00 ve 21.00",
     "kaynaklar": [
@@ -2276,112 +2276,6 @@
       ]
     },
     {
-      "id": "anadolu-uni-1",
-      "kurum": "Anadolu Üniversitesi",
-      "kurumKisa": "Anadolu Üni.",
-      "kurumTuru": "Üniversite",
-      "ikon": "graduation",
-      "baslik": "Sözleşmeli personel alımı",
-      "kadroSayisi": 1,
-      "posterAlt": "sözleşmeli personel",
-      "tur": "kpssli",
-      "statu": "Sözleşmeli personel (4/B)",
-      "ogrenim": [
-        "lisans"
-      ],
-      "kpss": {
-        "gerekli": true,
-        "puanTurleri": [
-          "P3"
-        ],
-        "taban": 60,
-        "yil": "2026 KPSS (B)",
-        "aciklama": "2026 KPSS (B) P3 puanından en az 60; sıralama en yüksek puandan başlar."
-      },
-      "yas": {
-        "aciklama": "18 yaşını doldurmuş olmak; üst sınır yok.",
-        "kurallar": [
-          {
-            "ogrenim": "*",
-            "enGec": "2008-11-30",
-            "metin": "son başvuru gününde 18 yaşını doldurmuş olanlar"
-          }
-        ]
-      },
-      "bolumTags": [],
-      "bolumAciklama": "Unvan ve kabul edilen bölümler ilandaki tabloda.",
-      "sartlar": [
-        "Güvenlik soruşturması ve arşiv araştırması olumlu olmak.",
-        "Emeklilik veya yaşlılık aylığı almıyor olmak.",
-        "Aynı unvanda kamuda sözleşmeli çalışmıyor olmak.",
-        "Mesai dışı ve hafta sonu çalışmaya engeli olmamak."
-      ],
-      "dagilim": [
-        "1 pozisyon (unvan ilan tablosunda)"
-      ],
-      "basvuru": {
-        "baslangic": "2026-11-16T09:00:00+03:00",
-        "bitis": "2026-11-30T13:00:00+03:00",
-        "yontem": "e-Devlet üzerinden Kariyer Kapısı Kamu İşe Alım.",
-        "adres": "kariyerkapisi.gov.tr",
-        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=31b4b404-05cb-4298-9460-1ab3b13b33e8"
-      },
-      "secim": "Sınav yok; KPSS P3 sıralaması. 3 katı yedek aday belirlenir.",
-      "takvim": [],
-      "kisa": [
-        {
-          "e": "Öğrenim",
-          "d": "Lisans"
-        },
-        {
-          "e": "KPSS",
-          "d": "2026 P3 en az 60"
-        },
-        {
-          "e": "Sınav",
-          "d": "Yok"
-        },
-        {
-          "e": "Başvuru",
-          "d": "Kariyer Kapısı"
-        }
-      ],
-      "kaynaklar": [
-        {
-          "ad": "Resmî ilan metni — Kariyer Kapısı, 16 Kasım 2026",
-          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=31b4b404-05cb-4298-9460-1ab3b13b33e8"
-        },
-        {
-          "ad": "Başvuru sayfası",
-          "url": "https://www.turkiye.gov.tr/anadolu-universitesi-kariyer-kapisi-kamu-ise-alim"
-        },
-        {
-          "ad": "Resmî Gazete ilanı (PDF, 16 Kasım 2026)",
-          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261116-4-4.pdf"
-        }
-      ],
-      "resmiLink": "https://kariyerkapisi.gov.tr/IlanDetay?i=31b4b404-05cb-4298-9460-1ab3b13b33e8",
-      "eklenme": "2026-11-16",
-      "iller": [
-        "Eskişehir"
-      ],
-      "resmi": {
-        "baslik": "Sözleşmeli Personel Alımı İlanı 2026 - 2",
-        "yayin": "Kariyer Kapısı",
-        "tarih": "2026-11-16",
-        "metinUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=31b4b404-05cb-4298-9460-1ab3b13b33e8",
-        "ilanNo": "ILN00002836",
-        "basvuruUrl": "https://www.turkiye.gov.tr/anadolu-universitesi-kariyer-kapisi-kamu-ise-alim",
-        "ekler": [
-          {
-            "ad": "Resmî Gazete ilanı (PDF, 16 Kasım 2026)",
-            "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261116-4-4.pdf"
-          }
-        ],
-        "kontrol": "2026-11-23"
-      }
-    },
-    {
       "id": "afad-20",
       "kurum": "Afet ve Acil Durum Yönetimi Başkanlığı (AFAD)",
       "kurumKisa": "AFAD",
@@ -2522,7 +2416,8 @@
           }
         ],
         "kontrol": "2026-11-23"
-      }
+      },
+      "surecDevam": true
     },
     {
       "id": "hmb-hazine-kontrolor-10",
