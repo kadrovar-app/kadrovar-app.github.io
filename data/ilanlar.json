@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sonKontrol": "2026-12-08T21:05:00+03:00",
+    "sonKontrol": "2026-12-10T08:45:00+03:00",
     "sonrakiKontrol": "2026-12-08T17:00:00+03:00",
     "kontrolSikligi": "her gün 09.00, 17.00 ve 21.00",
     "kaynaklar": [
@@ -666,7 +666,7 @@
     {
       "id": "bandirma-oeu-destek-7",
       "kurum": "Bandırma Onyedi Eylül Üniversitesi",
-      "kurumKisa": "Bandırma 17 Eylül Üni.",
+      "kurumKisa": "Bandırma Onyedi Eylül Üni.",
       "kurumTuru": "Üniversite",
       "ikon": "building",
       "baslik": "Sözleşmeli destek personeli (temizlik)",
@@ -8077,7 +8077,7 @@
       "bolumTags": [
         "muhendislik"
       ],
-      "bolumAciklama": "Bilgisayar mühendisi (lisans), makine teknikeri (önlisans), lise mezunu destek personeli: temizlik, ısı merkezi, şoför ve aşçı.",
+      "bolumAciklama": "Mühendis: bilgisayar, yazılım ve ilgili mühendislik lisans programları. Tekniker: makine, mekatronik ve ilgili önlisans. Destek personeli: herhangi bir ortaöğretim.",
       "sartlar": [
         "Örgün öğretim öğrencisi olmamak (açık öğretim hariç).",
         "Şoför: E ve G sınıfı sürücü belgesi ile kepçe operatörlüğü belgesi.",
@@ -8100,7 +8100,7 @@
         "bitis": "2026-12-23T13:00:00+03:00",
         "yontem": "e-Devlet (Munzur Üniversitesi - Kariyer Kapısı Kamu İşe Alım) ya da Kariyer Kapısı üzerinden elektronik başvuru; ardından belge çıktısı şahsen teslim.",
         "adres": "kariyerkapisi.gov.tr",
-        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=1ddda58f-e0b0-4fd3-b59c-9c988e0b7fe5"
       },
       "secim": "Sınav yapılmaz; 2026 KPSS (B) puan sıralamasına göre yerleştirme.",
       "takvim": [
@@ -8115,6 +8115,10 @@
         {
           "tarih": "2026-12-25T17:00:00+03:00",
           "olay": "Aday Başvuru Bilgileri çıktısının şahsen teslimi için son gün"
+        },
+        {
+          "tarih": "2027-01-14T09:00:00+03:00",
+          "olay": "Değerlendirme sonuçları (Kariyer Kapısı ve munzur.edu.tr)"
         }
       ],
       "kisa": [
@@ -8144,32 +8148,248 @@
         "baslik": "Munzur Üniversitesi Rektörlüğü: 657/4-B Sözleşmeli Personel Alım İlanı",
         "yayin": "Resmî Gazete",
         "tarih": "2026-12-09",
-        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4.htm",
-        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4-11.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=1ddda58f-e0b0-4fd3-b59c-9c988e0b7fe5",
         "ekler": [
           {
             "ad": "İlan ve başvuru — Kariyer Kapısı",
-            "url": "https://kariyerkapisi.gov.tr/isealim"
+            "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=1ddda58f-e0b0-4fd3-b59c-9c988e0b7fe5"
           },
           {
             "ad": "Munzur Üniversitesi",
             "url": "https://www.munzur.edu.tr"
           }
-        ]
+        ],
+        "kontrol": "2026-12-10"
       },
-      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4.htm",
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4-11.pdf",
       "kaynaklar": [
         {
-          "ad": "Resmî Gazete, 9 Aralık 2026 Çeşitli İlanlar (Munzur Üniversitesi Rektörlüğünden)",
-          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4.htm"
+          "ad": "Resmî Gazete ilanı (PDF, 9 Aralık 2026)",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4-11.pdf"
         },
         {
           "ad": "İlan ve başvuru — Kariyer Kapısı",
-          "url": "https://kariyerkapisi.gov.tr/isealim"
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=1ddda58f-e0b0-4fd3-b59c-9c988e0b7fe5"
         },
         {
           "ad": "Munzur Üniversitesi",
           "url": "https://www.munzur.edu.tr"
+        }
+      ]
+    },
+    {
+      "id": "btu-sozlesmeli-destek-2",
+      "kurum": "Bursa Teknik Üniversitesi",
+      "kurumKisa": "BTÜ",
+      "kurumTuru": "Üniversite",
+      "ikon": "building",
+      "baslik": "Sözleşmeli destek personeli (kadın)",
+      "kadroSayisi": 2,
+      "posterAlt": "destek personeli",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "ortaogretim"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P94"
+        ],
+        "yil": "2026 KPSS (B)",
+        "aciklama": "Sınavsız, 2026 KPSS (B) P94 puan sıralamasıyla. İlanda asgari puan belirtilmemiş."
+      },
+      "yas": {
+        "aciklama": "18 yaşını doldurmuş olmak; üst yaş sınırı yok.",
+        "kurallar": []
+      },
+      "bolumTags": [],
+      "bolumAciklama": "Ortaöğretim (lise ve dengi) mezunu olmak.",
+      "sartlar": [
+        "Yalnız kadın adaylar başvurabilir.",
+        "Herhangi bir sosyal güvenlik kurumundan emeklilik veya yaşlılık aylığı almıyor olmak.",
+        "Başvuruda barkodlu SGK tescil ve hizmet dökümü istenir."
+      ],
+      "dagilim": [
+        "Destek personeli, kadın (P94): 2"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-10T09:00:00+03:00",
+        "bitis": "2026-12-28T13:00:00+03:00",
+        "yontem": "e-Devlet (Bursa Teknik Üniversitesi - Kariyer Kapısı Kamu İşe Alım) ya da Kariyer Kapısı üzerinden; şahsen veya postayla başvuru kabul edilmez.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=821e19f7-68cb-4a86-ab43-808a1aa7ee69"
+      },
+      "secim": "Sınav yapılmaz; 2026 KPSS (B) P94 sıralaması. Asilin 10 katı yedek belirlenir.",
+      "takvim": [
+        {
+          "tarih": "2026-12-10T09:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2026-12-28T13:00:00+03:00",
+          "olay": "Son başvuru (saat 13.00)"
+        },
+        {
+          "tarih": "2027-01-06T09:00:00+03:00",
+          "olay": "Sonuçlar (btu.edu.tr)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lise"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 P94"
+        },
+        {
+          "e": "Sınav",
+          "d": "Yok"
+        },
+        {
+          "e": "Yer",
+          "d": "Bursa"
+        }
+      ],
+      "iller": [
+        "Bursa"
+      ],
+      "yerNot": "Üniversitenin herhangi bir biriminde görevlendirilebilir.",
+      "eklenme": "2026-12-10",
+      "resmi": {
+        "baslik": "Bursa Teknik Üniversitesi Rektörlüğünden: Sözleşmeli Personel Alım İlanı (2026/3-1)",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-10",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-13.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=821e19f7-68cb-4a86-ab43-808a1aa7ee69",
+        "ekler": [
+          {
+            "ad": "İlan ve başvuru — Kariyer Kapısı",
+            "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=821e19f7-68cb-4a86-ab43-808a1aa7ee69"
+          }
+        ],
+        "kontrol": "2026-12-10",
+        "ilanNo": "ILN00003069"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-13.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî Gazete ilanı (PDF, 10 Aralık 2026)",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-13.pdf"
+        },
+        {
+          "ad": "İlan ve başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=821e19f7-68cb-4a86-ab43-808a1aa7ee69"
+        }
+      ]
+    },
+    {
+      "kurum": "Nükleer Düzenleme Kurumu",
+      "kurumKisa": "NDK",
+      "kurumTuru": "Bağımsız kurum",
+      "iller": [
+        "Ankara"
+      ],
+      "id": "ndk-vhki-7",
+      "ikon": "building",
+      "baslik": "Veri hazırlama ve kontrol işletmeni alımı (giriş sınavı)",
+      "kadroSayisi": 7,
+      "posterAlt": "VHKİ",
+      "tur": "kpssli",
+      "statu": "Kadrolu memur (NDK İnsan Kaynakları Yönetmeliği, merkez teşkilatı)",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3"
+        ],
+        "taban": 80,
+        "yil": "2026 KPSS",
+        "aciklama": "2026 KPSS P3 en az 80. B grubu bir kadroya bu puanla yerleştirilmemiş olmak."
+      },
+      "yas": {
+        "aciklama": "İlanda yaş sınırı yok.",
+        "kurallar": []
+      },
+      "bolumTags": [
+        "iibf"
+      ],
+      "bolumAciklama": "En az dört yıllık iktisadi ve idari bilimler, iktisat, işletme, siyasal bilgiler, sosyal ve beşerî bilimler, insan ve toplum bilimleri, yönetim bilimleri fakülteleri ve dengi.",
+      "sartlar": [
+        "657 sayılı Kanunun 48. maddesindeki genel şartları taşımak.",
+        "Başvuruda Ek-1 özgeçmiş formu yüklenmeli; denk bölüm mezunları denklik belgesi yüklemeli."
+      ],
+      "dagilim": [
+        "Veri hazırlama ve kontrol işletmeni (P3, en az 80): 7"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-21T14:00:00+03:00",
+        "bitis": "2026-12-31T23:59:00+03:00",
+        "yontem": "e-Devlet (Nükleer Düzenleme Kurumu - Kariyer Kapısı Kamu İşe Alım) ya da Kariyer Kapısı üzerinden.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "secim": "P3 sıralamasıyla kadronun 4 katı (28 aday) sözlü giriş sınavına çağrılır; sınav 25–29 Ocak 2027, Ankara.",
+      "takvim": [
+        {
+          "tarih": "2026-12-21T14:00:00+03:00",
+          "olay": "Başvuru başlıyor"
+        },
+        {
+          "tarih": "2026-12-31T23:59:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2027-01-25T09:00:00+03:00",
+          "olay": "Sözlü sınav (25–29 Ocak, Ankara)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "İİBF ve ilgili lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "P3, en az 80"
+        },
+        {
+          "e": "Sınav",
+          "d": "Sözlü"
+        },
+        {
+          "e": "Yer",
+          "d": "Ankara"
+        }
+      ],
+      "eklenme": "2026-12-10",
+      "resmi": {
+        "baslik": "Nükleer Düzenleme Kurumu Personel Alımı Giriş Sınavı İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-10",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-18.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "ekler": [
+          {
+            "ad": "Başvuru — Kariyer Kapısı",
+            "url": "https://kariyerkapisi.gov.tr/isealim"
+          }
+        ]
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-18.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî Gazete ilanı (PDF, 10 Aralık 2026)",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-18.pdf"
+        },
+        {
+          "ad": "Başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/isealim"
         }
       ]
     }
