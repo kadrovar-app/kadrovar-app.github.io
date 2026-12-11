@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sonKontrol": "2026-12-10T21:05:00+03:00",
+    "sonKontrol": "2026-12-11T09:15:00+03:00",
     "sonrakiKontrol": "2026-12-08T17:00:00+03:00",
     "kontrolSikligi": "her gün 09.00, 17.00 ve 21.00",
     "kaynaklar": [
@@ -8285,6 +8285,450 @@
         {
           "ad": "Başvuru — Kariyer Kapısı",
           "url": "https://kariyerkapisi.gov.tr/isealim"
+        }
+      ]
+    },
+    {
+      "id": "marmara-uni-sofor-3",
+      "kurum": "Marmara Üniversitesi",
+      "kurumKisa": "Marmara Üni.",
+      "kurumTuru": "Üniversite",
+      "ikon": "building",
+      "baslik": "Sözleşmeli destek personeli (şoför, erkek)",
+      "kadroSayisi": 3,
+      "posterAlt": "şoför",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "ortaogretim"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P94"
+        ],
+        "yil": "2026 KPSS (B)",
+        "aciklama": "2026 KPSS (B) P94 sıralamasıyla kadronun 3 katına kadar aday sözlü sınava çağrılır."
+      },
+      "yas": {
+        "aciklama": "Son başvuru tarihi (25 Aralık 2026) itibarıyla 35 yaşını doldurmamış olmak.",
+        "kurallar": [
+          {
+            "ogrenim": "*",
+            "enErken": "1991-12-26",
+            "metin": "35 yaşını doldurmamış olmak"
+          }
+        ]
+      },
+      "bolumTags": [],
+      "bolumAciklama": "Ortaöğretim mezunu olmak; lisans veya önlisans mezuniyeti ya da örgün lisans kaydı olmamak.",
+      "sartlar": [
+        "Yalnız erkek adaylar.",
+        "B veya E sınıfı ya da yeni tip D sınıfı sürücü belgesi.",
+        "Şoförlükte en az 2 yıl tecrübe (SGK hizmet dökümüyle).",
+        "Vardiyalı çalışmaya engel durumu olmamak; göreve başlarken sağlık kurulu raporu istenir.",
+        "Erkek adaylar için askerlikle ilişiği olmamak."
+      ],
+      "dagilim": [
+        "Destek personeli — şoför, erkek (P94): 3"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-11T00:00:00+03:00",
+        "bitis": "2026-12-25T23:59:00+03:00",
+        "yontem": "Kariyer Kapısı üzerinden; posta ile başvuru kabul edilmez.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "secim": "KPSS P94 sıralamasıyla kadronun 3 katına kadar aday sözlü sınava çağrılır.",
+      "takvim": [
+        {
+          "tarih": "2026-12-11T09:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2026-12-25T23:59:00+03:00",
+          "olay": "Son başvuru"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lise"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 P94"
+        },
+        {
+          "e": "Sınav",
+          "d": "Sözlü"
+        },
+        {
+          "e": "Yer",
+          "d": "İstanbul"
+        }
+      ],
+      "iller": [
+        "İstanbul"
+      ],
+      "yerNot": "Üniversitenin tüm yerleşkelerinde görevlendirilebilir.",
+      "eklenme": "2026-12-11",
+      "resmi": {
+        "baslik": "Marmara Üniversitesi Rektörlüğünden: Sözleşmeli Personel Alım İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-11",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-15.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "ekler": [
+          {
+            "ad": "Başvuru — Kariyer Kapısı",
+            "url": "https://kariyerkapisi.gov.tr/isealim"
+          }
+        ]
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-15.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî Gazete ilanı (PDF, 11 Aralık 2026)",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-15.pdf"
+        },
+        {
+          "ad": "Başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/isealim"
+        }
+      ]
+    },
+    {
+      "id": "comu-psikolog-2",
+      "kurum": "Çanakkale Onsekiz Mart Üniversitesi",
+      "kurumKisa": "ÇOMÜ",
+      "kurumTuru": "Üniversite",
+      "ikon": "building",
+      "baslik": "Sözleşmeli psikolog",
+      "kadroSayisi": 2,
+      "posterAlt": "psikolog",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3"
+        ],
+        "taban": 60,
+        "yil": "2026 KPSS (B)",
+        "aciklama": "Sınavsız, 2026 KPSS (B) P3 sıralamasıyla; en az 60 puan."
+      },
+      "yas": {
+        "aciklama": "İlanda yaş sınırı yok.",
+        "kurallar": []
+      },
+      "bolumTags": [
+        "psikoloji"
+      ],
+      "bolumAciklama": "Psikoloji lisans programı mezunu olmak.",
+      "sartlar": [
+        "Sağlık Bakanlığınca klinik psikolog olarak tescilli olmak (belgelendirmek şartıyla).",
+        "Nöbet usulü çalışmaya engel durumu olmamak.",
+        "Erkek adaylar için askerlikle ilişiği olmamak."
+      ],
+      "dagilim": [
+        "Psikolog (P3, en az 60): 2"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-11T00:00:00+03:00",
+        "bitis": "2026-12-25T23:59:00+03:00",
+        "yontem": "İlan metninde belirtilen yöntemle (Kariyer Kapısı/e-Devlet); ayrıntı için resmî ilana bakın.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "secim": "Sınav yapılmaz; 2026 KPSS (B) P3 sıralaması.",
+      "takvim": [
+        {
+          "tarih": "2026-12-11T09:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2026-12-25T23:59:00+03:00",
+          "olay": "Son başvuru"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Psikoloji lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "P3, en az 60"
+        },
+        {
+          "e": "Sınav",
+          "d": "Yok"
+        },
+        {
+          "e": "Yer",
+          "d": "Çanakkale"
+        }
+      ],
+      "iller": [
+        "Çanakkale"
+      ],
+      "yerNot": "Rektörlük.",
+      "eklenme": "2026-12-11",
+      "resmi": {
+        "baslik": "Çanakkale Onsekiz Mart Üniversitesi Rektörlüğünden: Sözleşmeli Personel (4/B) Alım İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-11",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-13.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "ekler": []
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-13.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî Gazete ilanı (PDF, 11 Aralık 2026)",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-13.pdf"
+        }
+      ]
+    },
+    {
+      "kurum": "Hazine ve Maliye Bakanlığı",
+      "kurumKisa": "HMB",
+      "kurumTuru": "Bakanlık",
+      "iller": [
+        "Ankara"
+      ],
+      "id": "hmb-muhasebat-kontrolor-10",
+      "ikon": "building",
+      "baslik": "Stajyer muhasebat kontrolörü giriş sınavı",
+      "kadroSayisi": 10,
+      "posterAlt": "muhasebat kontrolörü",
+      "tur": "kpssli",
+      "statu": "Kadrolu memur (Muhasebat Kontrolörleri Başkanlığı)",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P48"
+        ],
+        "taban": 80,
+        "yil": "2025 veya 2026 KPSS",
+        "aciklama": "2025 veya 2026 KPSS P48 en az 80."
+      },
+      "yas": {
+        "aciklama": "1 Ocak 2027 itibarıyla 35 yaşını doldurmamış olmak (1 Ocak 1992 ve sonrası doğumlular).",
+        "kurallar": [
+          {
+            "ogrenim": "lisans",
+            "enErken": "1992-01-01",
+            "metin": "1 Ocak 1992 ve sonrası doğumlular"
+          }
+        ]
+      },
+      "bolumTags": [
+        "iibf",
+        "hukuk"
+      ],
+      "bolumAciklama": "En az dört yıllık iktisadi ve idari bilimler, siyasal bilgiler, iktisat, işletme veya hukuk fakültesi ya da dengi.",
+      "sartlar": [
+        "Giriş sınavına daha önce ikiden fazla katılmamış olmak.",
+        "657 sayılı Kanunun 48. maddesindeki genel şartlar."
+      ],
+      "dagilim": [
+        "Stajyer muhasebat kontrolörü (P48, en az 80): 10"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-28T08:30:00+03:00",
+        "bitis": "2027-01-08T23:59:00+03:00",
+        "yontem": "Kariyer Kapısı üzerinden elektronik başvuru.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "secim": "Yazılı (11 Nisan 2027, Ankara) ve sözlü sınav.",
+      "takvim": [
+        {
+          "tarih": "2026-12-28T08:30:00+03:00",
+          "olay": "Başvuru başlıyor"
+        },
+        {
+          "tarih": "2027-01-08T23:59:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2027-04-11T10:00:00+03:00",
+          "olay": "Yazılı sınav (Ankara)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "İİBF, hukuk ve dengi"
+        },
+        {
+          "e": "KPSS",
+          "d": "P48, en az 80"
+        },
+        {
+          "e": "Sınav",
+          "d": "Yazılı + sözlü"
+        },
+        {
+          "e": "Yaş",
+          "d": "35 altı"
+        }
+      ],
+      "eklenme": "2026-12-11",
+      "resmi": {
+        "baslik": "Hazine ve Maliye Bakanlığından: Stajyer Muhasebat Kontrolörlüğü Giriş Sınavı İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-11",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-14.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "ekler": [
+          {
+            "ad": "Başvuru — Kariyer Kapısı",
+            "url": "https://kariyerkapisi.gov.tr/isealim"
+          }
+        ]
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-14.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî Gazete ilanı (PDF, 11 Aralık 2026)",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-14.pdf"
+        },
+        {
+          "ad": "Başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/isealim"
+        }
+      ]
+    },
+    {
+      "kurum": "Türk İşbirliği ve Koordinasyon Ajansı Başkanlığı",
+      "kurumKisa": "TİKA",
+      "kurumTuru": "Bağlı kuruluş",
+      "iller": [
+        "Ankara"
+      ],
+      "id": "tika-alan-uzmani-20",
+      "ikon": "building",
+      "baslik": "Sözleşmeli alan uzmanı (KPSS şartı yok)",
+      "kadroSayisi": 20,
+      "posterAlt": "alan uzmanı",
+      "tur": "kpsssiz",
+      "statu": "657/4-B sözleşmeli alan uzmanı",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": false,
+        "puanTurleri": [],
+        "yil": null,
+        "aciklama": "KPSS puanı aranmaz; yazılı ve sözlü sınav."
+      },
+      "yas": {
+        "aciklama": "18 yaşını doldurmuş olmak; üst yaş sınırı yok.",
+        "kurallar": []
+      },
+      "bolumTags": [
+        "hukuk",
+        "iibf",
+        "iletisim",
+        "muhendislik",
+        "bilisim"
+      ],
+      "bolumAciklama": "Grup 1: hukuk, İİBF, siyasal bilgiler, iktisat, işletme ve ilgili programlar. Grup 2: Arapça, Fransızca, İspanyolca, Rusça dil-edebiyat/mütercim-tercümanlık. Grup 3: iletişim ve ilgili programlar. Grup 4: elektrik, elektronik, bilgisayar, yazılım, makine mühendisliği, iç mimarlık, kültür varlıklarını koruma ve ilgili programlar.",
+      "sartlar": [
+        "Mesleki tecrübe: Grup 1 ve 3 için en az 3 yıl, Grup 2 için en az 1 yıl, Grup 4 için en az 5 yıl.",
+        "Yabancı dil: Grup 2 için Rusça, Fransızca, İspanyolca veya Arapçadan en az 90; diğer gruplar için bu dillerden ya da İngilizceden en az 80 YDS/e-YDS (son 5 yıl).",
+        "Yurt içi ve yurt dışı saha çalışmalarına ve seyahatlere katılabilmek.",
+        "Emeklilik veya yaşlılık aylığı almıyor olmak.",
+        "Yalnız bir pozisyon grubu, bir mezuniyet ve bir dil seçilebilir."
+      ],
+      "dagilim": [
+        "Alan uzmanı 1 (hukuk, İİBF vb.): 10",
+        "Alan uzmanı 2 (dil ve çeviri): 3",
+        "Alan uzmanı 3 (iletişim): 3",
+        "Alan uzmanı 4 (mühendislik, bilişim, iç mimarlık): 4"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-14T09:00:00+03:00",
+        "bitis": "2026-12-23T23:59:00+03:00",
+        "yontem": "e-Devlet (TİKA - Kariyer Kapısı Kamu İşe Alım) ya da Kariyer Kapısı üzerinden ön başvuru; kesin kayıt Ankara Üniversitesinde.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=976153f5-4389-4e48-bbc9-15e646572b48"
+      },
+      "secim": "Ön inceleme, ardından Ankara'da yazılı sınav (7 Şubat 2027: test ve kompozisyon) ve sözlü sınav.",
+      "takvim": [
+        {
+          "tarih": "2026-12-14T09:00:00+03:00",
+          "olay": "Ön başvuru başlıyor"
+        },
+        {
+          "tarih": "2026-12-23T23:59:00+03:00",
+          "olay": "Son ön başvuru"
+        },
+        {
+          "tarih": "2026-12-28T09:00:00+03:00",
+          "olay": "Ön inceleme sonuçları"
+        },
+        {
+          "tarih": "2027-01-18T10:00:00+03:00",
+          "olay": "Kesin kayıt (18–24 Ocak)"
+        },
+        {
+          "tarih": "2027-02-07T10:00:00+03:00",
+          "olay": "Yazılı sınav (Ankara)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lisans (4 grup)"
+        },
+        {
+          "e": "KPSS",
+          "d": "Aranmaz"
+        },
+        {
+          "e": "Dil",
+          "d": "YDS 80/90"
+        },
+        {
+          "e": "Tecrübe",
+          "d": "1–5 yıl"
+        }
+      ],
+      "eklenme": "2026-12-11",
+      "resmi": {
+        "baslik": "TİKA Sözleşmeli Alan Uzmanı Alım İlanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-11",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-18.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=976153f5-4389-4e48-bbc9-15e646572b48",
+        "ilanNo": "ILN00003045",
+        "ekler": [
+          {
+            "ad": "İlan ve başvuru — Kariyer Kapısı",
+            "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=976153f5-4389-4e48-bbc9-15e646572b48"
+          }
+        ],
+        "kontrol": "2026-12-11"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-18.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî Gazete ilanı (PDF, 11 Aralık 2026)",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-18.pdf"
+        },
+        {
+          "ad": "İlan ve başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=976153f5-4389-4e48-bbc9-15e646572b48"
         }
       ]
     }

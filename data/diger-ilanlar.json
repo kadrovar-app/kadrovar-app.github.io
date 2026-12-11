@@ -1,7 +1,7 @@
 {
   "meta": {
     "aciklama": "İşçi ve diğer daimi kamu ilanları (aylık net yaklaşık 65 bin TL ve üstü). Geçici, TYP/İUP ve belediye şirketi ilanları yer almaz.",
-    "sonKontrol": "2026-12-10T21:05:00+03:00"
+    "sonKontrol": "2026-12-11T09:15:00+03:00"
   },
   "ilanlar": [
     {
@@ -281,6 +281,21 @@
       "aciklama": "Başvuru personelilan.sinop.edu.tr üzerinden.",
       "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-21.pdf",
       "eklenme": "2026-12-10"
+    },
+    {
+      "id": "bogazici-ogretim-uyesi",
+      "kategori": "akademik",
+      "kurum": "Boğaziçi Üniversitesi",
+      "baslik": "Öğretim üyesi",
+      "iller": [
+        "İstanbul"
+      ],
+      "ogrenimMetin": "Doktora",
+      "secim": "Bilimsel değerlendirme",
+      "bitis": "2026-12-25T23:59:00+03:00",
+      "aciklama": "Son başvuru tarihi için resmî ilana bakın (yayımdan itibaren 15 gün).",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-16.pdf",
+      "eklenme": "2026-12-11"
     }
   ]
 }
