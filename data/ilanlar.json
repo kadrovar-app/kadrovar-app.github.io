@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sonKontrol": "2026-12-11T09:15:00+03:00",
+    "sonKontrol": "2026-12-11T17:10:00+03:00",
     "sonrakiKontrol": "2026-12-08T17:00:00+03:00",
     "kontrolSikligi": "her gün 09.00, 17.00 ve 21.00",
     "kaynaklar": [
@@ -8227,7 +8227,7 @@
         "bitis": "2026-12-31T23:59:00+03:00",
         "yontem": "e-Devlet (Nükleer Düzenleme Kurumu - Kariyer Kapısı Kamu İşe Alım) ya da Kariyer Kapısı üzerinden.",
         "adres": "kariyerkapisi.gov.tr",
-        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=378b8c4b-4957-4880-98fb-008725c4f164"
       },
       "secim": "P3 sıralamasıyla kadronun 4 katı (28 aday) sözlü giriş sınavına çağrılır; sınav 25–29 Ocak 2027, Ankara.",
       "takvim": [
@@ -8268,7 +8268,7 @@
         "yayin": "Resmî Gazete",
         "tarih": "2026-12-10",
         "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-18.pdf",
-        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=378b8c4b-4957-4880-98fb-008725c4f164",
         "ekler": [
           {
             "ad": "Başvuru — Kariyer Kapısı",
@@ -8285,6 +8285,10 @@
         {
           "ad": "Başvuru — Kariyer Kapısı",
           "url": "https://kariyerkapisi.gov.tr/isealim"
+        },
+        {
+          "ad": "İlan ve başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=378b8c4b-4957-4880-98fb-008725c4f164"
         }
       ]
     },
@@ -8334,10 +8338,10 @@
       ],
       "basvuru": {
         "baslangic": "2026-12-11T00:00:00+03:00",
-        "bitis": "2026-12-25T23:59:00+03:00",
+        "bitis": "2026-12-25T13:00:00+03:00",
         "yontem": "Kariyer Kapısı üzerinden; posta ile başvuru kabul edilmez.",
         "adres": "kariyerkapisi.gov.tr",
-        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=a2f9194e-d8e2-4525-97a9-452b8e2d2f18"
       },
       "secim": "KPSS P94 sıralamasıyla kadronun 3 katına kadar aday sözlü sınava çağrılır.",
       "takvim": [
@@ -8346,8 +8350,8 @@
           "olay": "Başvuru başladı"
         },
         {
-          "tarih": "2026-12-25T23:59:00+03:00",
-          "olay": "Son başvuru"
+          "tarih": "2026-12-25T13:00:00+03:00",
+          "olay": "Son başvuru (saat 13.00)"
         }
       ],
       "kisa": [
@@ -8378,7 +8382,7 @@
         "yayin": "Resmî Gazete",
         "tarih": "2026-12-11",
         "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-15.pdf",
-        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=a2f9194e-d8e2-4525-97a9-452b8e2d2f18",
         "ekler": [
           {
             "ad": "Başvuru — Kariyer Kapısı",
@@ -8395,6 +8399,10 @@
         {
           "ad": "Başvuru — Kariyer Kapısı",
           "url": "https://kariyerkapisi.gov.tr/isealim"
+        },
+        {
+          "ad": "İlan ve başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=a2f9194e-d8e2-4525-97a9-452b8e2d2f18"
         }
       ]
     },
@@ -8438,11 +8446,11 @@
         "Psikolog (P3, en az 60): 2"
       ],
       "basvuru": {
-        "baslangic": "2026-12-11T00:00:00+03:00",
-        "bitis": "2026-12-25T23:59:00+03:00",
-        "yontem": "İlan metninde belirtilen yöntemle (Kariyer Kapısı/e-Devlet); ayrıntı için resmî ilana bakın.",
+        "baslangic": "2026-12-11T08:00:00+03:00",
+        "bitis": "2026-12-25T13:00:00+03:00",
+        "yontem": "e-Devlet ya da Kariyer Kapısı üzerinden elektronik başvuru.",
         "adres": "kariyerkapisi.gov.tr",
-        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=01f35120-635f-49f9-9d46-3dc18e983087"
       },
       "secim": "Sınav yapılmaz; 2026 KPSS (B) P3 sıralaması.",
       "takvim": [
@@ -8451,8 +8459,8 @@
           "olay": "Başvuru başladı"
         },
         {
-          "tarih": "2026-12-25T23:59:00+03:00",
-          "olay": "Son başvuru"
+          "tarih": "2026-12-25T13:00:00+03:00",
+          "olay": "Son başvuru (saat 13.00)"
         }
       ],
       "kisa": [
@@ -8483,7 +8491,7 @@
         "yayin": "Resmî Gazete",
         "tarih": "2026-12-11",
         "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-13.pdf",
-        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=01f35120-635f-49f9-9d46-3dc18e983087",
         "ekler": []
       },
       "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-13.pdf",
@@ -8491,6 +8499,10 @@
         {
           "ad": "Resmî Gazete ilanı (PDF, 11 Aralık 2026)",
           "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-13.pdf"
+        },
+        {
+          "ad": "İlan ve başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=01f35120-635f-49f9-9d46-3dc18e983087"
         }
       ]
     },
@@ -8547,7 +8559,7 @@
         "bitis": "2027-01-08T23:59:00+03:00",
         "yontem": "Kariyer Kapısı üzerinden elektronik başvuru.",
         "adres": "kariyerkapisi.gov.tr",
-        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=28d3c018-8533-4786-914c-4566328ad160"
       },
       "secim": "Yazılı (11 Nisan 2027, Ankara) ve sözlü sınav.",
       "takvim": [
@@ -8588,7 +8600,7 @@
         "yayin": "Resmî Gazete",
         "tarih": "2026-12-11",
         "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-14.pdf",
-        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=28d3c018-8533-4786-914c-4566328ad160",
         "ekler": [
           {
             "ad": "Başvuru — Kariyer Kapısı",
@@ -8605,6 +8617,10 @@
         {
           "ad": "Başvuru — Kariyer Kapısı",
           "url": "https://kariyerkapisi.gov.tr/isealim"
+        },
+        {
+          "ad": "İlan ve başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=28d3c018-8533-4786-914c-4566328ad160"
         }
       ]
     },
@@ -8729,6 +8745,133 @@
         {
           "ad": "İlan ve başvuru — Kariyer Kapısı",
           "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=976153f5-4389-4e48-bbc9-15e646572b48"
+        }
+      ]
+    },
+    {
+      "id": "tob-sozlesmeli-128",
+      "kurum": "Tarım ve Orman Bakanlığı",
+      "kurumKisa": "Tarım ve Orman",
+      "kurumTuru": "Bakanlık",
+      "ikon": "building",
+      "baslik": "Taşra teşkilatına 4/B sözleşmeli personel (mühendis, veteriner hekim, büro, destek ve diğer)",
+      "kadroSayisi": 128,
+      "posterAlt": "sözleşmeli personel",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3",
+          "P93",
+          "P94"
+        ],
+        "yil": "2026 KPSS (B)",
+        "aciklama": "Sınavsız; lisans P3, önlisans P93, ortaöğretim P94 puan üstünlüğüyle Kariyer Kapısı yerleştirmesi."
+      },
+      "yas": {
+        "aciklama": "İlanda alt/üst yaş sınırı belirtilmemiş; 65 yaşını dolduranlar atanamaz.",
+        "kurallar": []
+      },
+      "bolumTags": [
+        "ziraat",
+        "gida",
+        "veteriner",
+        "muhendislik"
+      ],
+      "bolumAciklama": "Pozisyona göre: ziraat, gıda, su ürünleri, balıkçılık teknolojisi ve harita mühendisliği; veterinerlik; kimya; büro, koruma-güvenlik ve destek (şoför, aşçı, temizlik) pozisyonları. Bölüm ve belge şartları özel nitelikler tablosunda.",
+      "sartlar": [
+        "Yalnız bir il ve öğrenim durumuna göre tek pozisyona başvurulabilir; birden fazla başvuru yapanların hiçbir başvurusu kabul edilmez.",
+        "Emeklilik/yaşlılık aylığı alanlar ve 65 yaşını dolduranlar atanamaz.",
+        "Pozisyona özel bölüm, sertifika ve ehliyet şartları için özel nitelikler tablosuna bakın."
+      ],
+      "dagilim": [
+        "Mühendis (ziraat, gıda, su ürünleri, balıkçılık teknolojisi, harita)",
+        "Veteriner hekim",
+        "Diğer teknik hizmet personeli (kimyager)",
+        "Koruma ve güvenlik görevlisi (silahlı/silahsız)",
+        "Büro personeli",
+        "Destek personeli (şoför, aşçı, temizlik görevlisi)",
+        "Toplam 128 kadro; il ve birim dağılımı kontenjan tablosunda"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-14T00:01:00+03:00",
+        "bitis": "2026-12-20T23:59:00+03:00",
+        "yontem": "Kariyer Kapısı üzerinden e-Devlet şifresiyle; şahsen veya postayla başvuru kabul edilmez.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=43ffacf3-c573-4469-8108-08b63a69ae6d"
+      },
+      "secim": "Sınav yapılmaz; KPSS puan üstünlüğüne göre Kariyer Kapısı yerleştirmesi. Asil sayısının 3 katı yedek belirlenir.",
+      "takvim": [
+        {
+          "tarih": "2026-12-14T00:01:00+03:00",
+          "olay": "Başvuru başlıyor"
+        },
+        {
+          "tarih": "2026-12-20T23:59:00+03:00",
+          "olay": "Son başvuru"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lise, önlisans, lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 P3/P93/P94"
+        },
+        {
+          "e": "Sınav",
+          "d": "Yok"
+        },
+        {
+          "e": "Yer",
+          "d": "Birçok ilde taşra"
+        }
+      ],
+      "iller": [
+        "Türkiye geneli"
+      ],
+      "yerNot": "Tarım ve Orman Bakanlığı taşra birimleri; il ve ilçe dağılımı kontenjan tablosunda.",
+      "eklenme": "2026-12-11",
+      "resmi": {
+        "baslik": "Tarım ve Orman Bakanlığı 128 Sözleşmeli Personel Alım İlanı",
+        "yayin": "Kariyer Kapısı",
+        "tarih": "2026-12-11",
+        "metinUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=43ffacf3-c573-4469-8108-08b63a69ae6d",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=43ffacf3-c573-4469-8108-08b63a69ae6d",
+        "ilanNo": "ILN00003083",
+        "kontrol": "2026-12-11",
+        "ekler": [
+          {
+            "ad": "Kontenjan dağılımı (PDF)",
+            "url": "https://kariyerkapisi.gov.tr/Ups/Evraklar/tob111226-kontenjan.pdf"
+          },
+          {
+            "ad": "Özel nitelikler tablosu (PDF)",
+            "url": "https://kariyerkapisi.gov.tr/Ups/Evraklar/tob111226-nitelik.pdf"
+          }
+        ]
+      },
+      "resmiLink": "https://kariyerkapisi.gov.tr/IlanDetay?i=43ffacf3-c573-4469-8108-08b63a69ae6d",
+      "kaynaklar": [
+        {
+          "ad": "İlan ve başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=43ffacf3-c573-4469-8108-08b63a69ae6d"
+        },
+        {
+          "ad": "Kontenjan dağılımı (PDF)",
+          "url": "https://kariyerkapisi.gov.tr/Ups/Evraklar/tob111226-kontenjan.pdf"
+        },
+        {
+          "ad": "Özel nitelikler tablosu (PDF)",
+          "url": "https://kariyerkapisi.gov.tr/Ups/Evraklar/tob111226-nitelik.pdf"
         }
       ]
     }
