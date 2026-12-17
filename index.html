@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İlankuşu'na taşındık</title>
+<meta http-equiv="refresh" content="0;url=https://ilankusu.github.io/">
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #FFFDF6; color: #1E1B4B; display: grid; place-items: center; min-height: 100dvh; padding: 24px; text-align: center; }
+  .kutu { max-width: 420px; background: #fff; border: 1px solid #E5E7EB; border-radius: 18px; padding: 28px 22px; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+  h1 { font-size: 1.35rem; margin: 0 0 10px; }
+  p { color: #4B5563; line-height: 1.5; margin: 0 0 18px; }
+  a { display: inline-block; background: #2F5FD0; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px; }
+</style>
+<script>
+(function () {
+  var hedef = 'https://ilankusu.github.io' + location.pathname + location.search + location.hash;
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function (regs) {
+      return Promise.all(regs.map(function (r) { return r.unregister(); }));
+    }).catch(function () {}).finally(function () {
+      location.replace(hedef);
+    });
+  } else {
+    location.replace(hedef);
+  }
+})();
+</script>
+</head>
+<body>
+  <div class="kutu">
+    <h1>KadroVar artık İlankuşu oldu!</h1>
+    <p>Yeni adresimize yönlendiriliyorsunuz. Otomatik açılmazsa aşağıdaki düğmeye dokunun.</p>
+    <a href="https://ilankusu.github.io/">İlankuşu'na Git</a>
+  </div>
+</body>
+</html>
